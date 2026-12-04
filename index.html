@@ -1,11 +1,27 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-everest-bootstrap="true">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Everest - Climb to Fluency</title>
     <link rel="shortcut icon" type="image/png" href="Logo - Everest.png">
-    <link rel="stylesheet" href="style.css">
+    <style>
+    html[data-everest-bootstrap="true"],
+    html[data-everest-bootstrap="true"] body {
+        background: #ffffff !important;
+    }
+    html[data-everest-bootstrap="true"] body > * {
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+    </style>
+    <script>
+    (function () {
+        document.documentElement.removeAttribute('data-everest-bootstrap');
+
+    }());
+    </script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body data-theme-mode="light">
     <div class="loading-screen" id="loadingScreen" aria-hidden="true">
@@ -101,8 +117,9 @@
                             <h2 id="welcomeTitle">Welcome back to the ridge.</h2>
                             <p id="welcomeSubtitle">Build points, clear themed stages, and keep your route moving toward fluency.</p>
                             <div class="hero-card__actions">
-                                <button class="surface-button surface-button--primary" id="heroStartButton" type="button">Start current stage</button>
-                                <button class="surface-button" id="heroExploreButton" type="button">Open explorer</button>
+                                <button class="surface-button surface-button--ghost" id="heroLearnButton" type="button">Learn</button>
+                                <button class="surface-button surface-button--primary" id="heroStartButton" type="button">Start stage</button>
+                                <button class="surface-button surface-button--ghost" id="heroAssessButton" type="button">Assess</button>
                             </div>
                         </div>
 
@@ -166,33 +183,6 @@
 
                 <section class="content-grid">
                     <div class="content-main">
-                        <article class="panel stage-card">
-                            <div class="section-head">
-                                <div>
-                                    <span class="panel-badge">Stage routes</span>
-                                    <h3 id="stageSectionTitle">Basic Communication stages</h3>
-                                </div>
-                                <div class="section-head__meta">
-                                    <span id="stageThemeFocus">Vocabulary ridge</span>
-                                </div>
-                            </div>
-                            <button class="panel-toggle" id="stageToggle" type="button" aria-expanded="true" aria-controls="stageBody">
-                                <span class="panel-toggle__copy">
-                                    <strong>Stage route board</strong>
-                                    <span>Open the route list, choose one stage, then jump into the challenge.</span>
-                                </span>
-                                <span class="panel-toggle__icon" aria-hidden="true"></span>
-                            </button>
-                            <div class="panel-collapsible" id="stageBody">
-                            <div class="section-guide">
-                                <span class="section-guide__step">1. Select a stage</span>
-                                <span class="section-guide__step">2. Press play</span>
-                                <span class="section-guide__step">3. Climb for points</span>
-                            </div>
-                            <div class="stage-list" id="stageList"></div>
-                            </div>
-                        </article>
-
                         <article class="panel game-card" id="gameCard">
                             <div class="game-card__head">
                                 <div class="game-card__intro">
@@ -201,6 +191,24 @@
                                     <p id="gameThemeDescription">Pick a stage, sharpen your English, and push your score upward.</p>
                                 </div>
                             </div>
+
+                            <section class="stage-journey" id="stageJourney">
+                                <div class="stage-journey__head">
+                                    <div>
+                                        <span class="panel-badge">Stage routes</span>
+                                        <h3 id="stageSectionTitle">Basic Communication stages</h3>
+                                    </div>
+                                    <div class="section-head__meta">
+                                        <span id="stageThemeFocus">Vocabulary ridge</span>
+                                    </div>
+                                </div>
+                                <div class="section-guide stage-journey__guide">
+                                    <span class="section-guide__step">1. Select a stage</span>
+                                    <span class="section-guide__step">2. Start with Learn</span>
+                                    <span class="section-guide__step">3. Complete Play and Assess</span>
+                                </div>
+                                <div class="stage-list" id="stageList"></div>
+                            </section>
 
                             <div class="progress-line">
                                 <span id="progressBar"></span>
@@ -231,16 +239,6 @@
                                 <span id="feedbackText">It is cold at the top, but your next answer can warm the route.</span>
                             </div>
 
-                            <form class="typing-shell" id="typingForm">
-                                <label class="typing-shell__field" for="typingInput">
-                                    <span>Type the English answer</span>
-                                    <div class="typing-shell__controls">
-                                        <input id="typingInput" type="text" autocomplete="off" placeholder="Type the answer in English">
-                                        <button class="surface-button surface-button--primary" id="typingSubmitButton" type="submit">Check answer</button>
-                                    </div>
-                                </label>
-                            </form>
-
                             <div class="choice-grid" id="choiceGrid"></div>
 
                             <div class="game-footer">
@@ -255,29 +253,6 @@
                             </div>
                         </article>
 
-                        <article class="panel theme-overview-card">
-                            <div class="section-head">
-                                <div>
-                                    <span class="panel-badge">Theme deck</span>
-                                    <h3>Choose the route you want to climb</h3>
-                                </div>
-                                <button class="surface-button surface-button--ghost" id="scrollThemeIntoViewButton" type="button">Focus current route</button>
-                            </div>
-                            <div class="section-guide section-guide--soft">
-                                <span class="section-guide__step">Use the sidebar for fast switching</span>
-                                <span class="section-guide__step">Open this deck only when you want the full route map</span>
-                            </div>
-                            <button class="deck-toggle" id="themeDeckToggle" type="button" aria-expanded="true" aria-controls="themeDeckBody">
-                                <span class="deck-toggle__copy">
-                                    <strong id="themeDeckToggleTitle">Open theme deck</strong>
-                                    <span id="themeDeckToggleText">Reveal every route and keep space free when you only want the game.</span>
-                                </span>
-                                <span class="deck-toggle__icon" aria-hidden="true"></span>
-                            </button>
-                            <div class="deck-collapsible" id="themeDeckBody">
-                                <div class="theme-grid" id="themeGrid"></div>
-                            </div>
-                        </article>
                     </div>
 
                     <aside class="content-side">
@@ -292,44 +267,6 @@
                             <div class="leaderboard-preview" id="leaderboardPreview"></div>
                         </article>
 
-                        <article class="panel explorer-card">
-                            <div class="section-head">
-                                <div>
-                                    <span class="panel-badge">Explore natively</span>
-                                    <h3>English explorer</h3>
-                                </div>
-                                <button class="surface-button surface-button--ghost" id="openExplorerInlineButton" type="button">Open library</button>
-                            </div>
-                            <button class="panel-toggle panel-toggle--soft" id="explorerToggle" type="button" aria-expanded="false" aria-controls="explorerBody">
-                                <span class="panel-toggle__copy">
-                                    <strong>Explorer preview</strong>
-                                    <span>Keep this folded and open the full library from the header when you need depth.</span>
-                                </span>
-                                <span class="panel-toggle__icon" aria-hidden="true"></span>
-                            </button>
-                            <div class="panel-collapsible panel-collapsible--collapsed" id="explorerBody">
-                                <div class="explorer-featured" id="explorerFeatured"></div>
-                            </div>
-                        </article>
-
-                        <article class="panel options-card">
-                            <div class="section-head">
-                                <div>
-                                    <span class="panel-badge">Climb controls</span>
-                                    <h3>Quick options</h3>
-                                </div>
-                            </div>
-                            <button class="panel-toggle panel-toggle--soft" id="optionsToggle" type="button" aria-expanded="false" aria-controls="optionsBody">
-                                <span class="panel-toggle__copy">
-                                    <strong>Controls preview</strong>
-                                    <span>Use the header button for the full options panel or unfold this quick control strip.</span>
-                                </span>
-                                <span class="panel-toggle__icon" aria-hidden="true"></span>
-                            </button>
-                            <div class="panel-collapsible panel-collapsible--collapsed" id="optionsBody">
-                                <div class="quick-options" id="quickOptions"></div>
-                            </div>
-                        </article>
                     </aside>
                 </section>
             </main>
@@ -382,25 +319,7 @@
                     <span class="sidebar-search__icon" aria-hidden="true"></span>
                     <input type="search" id="explorerSearchInput" placeholder="Search a term, tip or theme">
                     <button class="search-clear" id="explorerSearchClear" type="button" aria-label="Clear explorer search" hidden>&times;</button>
-                </label>
-                <div class="course-select explorer-theme-select" id="explorerThemeSelectShell">
-                    <input type="hidden" id="explorerThemeSelect" value="all">
-                    <button type="button" class="course-select-trigger explorer-theme-trigger" id="explorerThemeTrigger" aria-expanded="false" aria-controls="explorerThemeDropdown">
-                        <span class="course-trigger-label" id="explorerThemeTriggerLabel">All themes</span>
-                        <span class="course-trigger-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" class="course-trigger-svg">
-                                <path d="M7 10l5 5 5-5"></path>
-                            </svg>
-                        </span>
-                    </button>
-                    <div class="course-dropdown explorer-theme-dropdown" id="explorerThemeDropdown" hidden>
-                        <div class="course-search-wrap">
-                            <input type="text" id="explorerThemeSearch" class="course-search explorer-theme-search" placeholder="Search a theme..." autocomplete="off">
-                        </div>
-                        <div class="course-options explorer-theme-options" id="explorerThemeOptions" role="listbox" aria-label="Explorer theme list"></div>
-                    </div>
-                </div>
-            </div>
+                </label>            </div>
             <div class="explorer-grid" id="explorerGrid"></div>
         </section>
     </div>
@@ -412,7 +331,7 @@
                 <div class="modal__head-copy">
                     <span class="panel-badge">Options</span>
                     <h3>Summit controls</h3>
-                    <p>Shape the route, language, atmosphere and advanced control tools from one clear command point.</p>
+                    <p>Adjust only the core climb support tools for this demo route.</p>
                 </div>
                 <button class="modal__close" type="button" data-close-modal="optionsModal" aria-label="Close options">&times;</button>
             </div>
@@ -438,12 +357,6 @@
     </div>
 
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
-
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
-
-
-

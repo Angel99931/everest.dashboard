@@ -1,4 +1,4133 @@
-﻿const STORAGE_KEYS = {
+// Dirección del Login: en GitHub Pages usa la URL publicada; en tu PC, la carpeta vecina.
+const LOGIN_FALLBACK_URL = window.location.hostname.endsWith('github.io')
+    ? 'https://angel99931.github.io/everest.start/'
+    : '../Login - Everest/index.html';
+
+window.__EVEREST_THEME_DATA__ = {
+    "themes":  [
+                   {
+                       "id":  "basic-communication",
+                       "title":  "Basic Communication",
+                       "summary":  "Greetings, quick replies and confident social starts.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Trail Talk",
+                                          "focus":  "Greetings and polite basics",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "hello",
+                                                            "hola",
+                                                            "👋",
+                                                            "A friendly greeting"
+                                                        ],
+                                                        [
+                                                            "goodbye",
+                                                            "adios",
+                                                            "🌤️",
+                                                            "Used when leaving"
+                                                        ],
+                                                        [
+                                                            "please",
+                                                            "por favor",
+                                                            "🙏",
+                                                            "Polite request word"
+                                                        ],
+                                                        [
+                                                            "thanks",
+                                                            "gracias",
+                                                            "✨",
+                                                            "Used after help"
+                                                        ],
+                                                        [
+                                                            "sorry",
+                                                            "lo siento",
+                                                            "💬",
+                                                            "Used to apologize"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "hi",
+                                                                 "hola",
+                                                                 "👋",
+                                                                 "Short casual greeting"
+                                                             ],
+                                                             [
+                                                                 "welcome",
+                                                                 "bienvenido",
+                                                                 "🎉",
+                                                                 "Invite someone in kindly"
+                                                             ],
+                                                             [
+                                                                 "excuse me",
+                                                                 "disculpa",
+                                                                 "🙋",
+                                                                 "Use it to get attention politely"
+                                                             ],
+                                                             [
+                                                                 "good morning",
+                                                                 "buenos dias",
+                                                                 "🌅",
+                                                                 "Greeting for early hours"
+                                                             ],
+                                                             [
+                                                                 "good night",
+                                                                 "buenas noches",
+                                                                 "🌙",
+                                                                 "Used before sleeping or leaving late"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Quick Replies",
+                                          "focus":  "Fast answers and support words",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "yes",
+                                                            "si",
+                                                            "👍",
+                                                            "Positive answer"
+                                                        ],
+                                                        [
+                                                            "no",
+                                                            "no",
+                                                            "👎",
+                                                            "Negative answer"
+                                                        ],
+                                                        [
+                                                            "question",
+                                                            "pregunta",
+                                                            "❓",
+                                                            "Something you ask"
+                                                        ],
+                                                        [
+                                                            "answer",
+                                                            "respuesta",
+                                                            "💡",
+                                                            "Something you give back"
+                                                        ],
+                                                        [
+                                                            "help",
+                                                            "ayuda",
+                                                            "🛟",
+                                                            "Support for someone"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "okay",
+                                                                 "vale",
+                                                                 "👌",
+                                                                 "Shows agreement"
+                                                             ],
+                                                             [
+                                                                 "sure",
+                                                                 "claro",
+                                                                 "✅",
+                                                                 "Confident positive answer"
+                                                             ],
+                                                             [
+                                                                 "maybe",
+                                                                 "quizas",
+                                                                 "🤔",
+                                                                 "Not fully certain"
+                                                             ],
+                                                             [
+                                                                 "wait",
+                                                                 "espera",
+                                                                 "✋",
+                                                                 "Ask for a pause"
+                                                             ],
+                                                             [
+                                                                 "understand",
+                                                                 "entender",
+                                                                 "🧠",
+                                                                 "Know the meaning clearly"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Social Spark",
+                                          "focus":  "Friends, speaking and listening",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "friend",
+                                                            "amigo",
+                                                            "🤝",
+                                                            "A person close to you"
+                                                        ],
+                                                        [
+                                                            "invite",
+                                                            "invitar",
+                                                            "📩",
+                                                            "Ask someone to join"
+                                                        ],
+                                                        [
+                                                            "listen",
+                                                            "escuchar",
+                                                            "👂",
+                                                            "Pay attention with your ears"
+                                                        ],
+                                                        [
+                                                            "speak",
+                                                            "hablar",
+                                                            "🗣️",
+                                                            "Use your voice"
+                                                        ],
+                                                        [
+                                                            "repeat",
+                                                            "repetir",
+                                                            "🔁",
+                                                            "Say it again"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "talk",
+                                                                 "conversar",
+                                                                 "🗣️",
+                                                                 "Speak with another person"
+                                                             ],
+                                                             [
+                                                                 "ask",
+                                                                 "preguntar",
+                                                                 "❔",
+                                                                 "Request information"
+                                                             ],
+                                                             [
+                                                                 "call",
+                                                                 "llamar",
+                                                                 "📞",
+                                                                 "Use your voice or phone"
+                                                             ],
+                                                             [
+                                                                 "message",
+                                                                 "mensaje",
+                                                                 "💬",
+                                                                 "Short written communication"
+                                                             ],
+                                                             [
+                                                                 "meet",
+                                                                 "conocer",
+                                                                 "🤝",
+                                                                 "See someone in person"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "grammar-language",
+                       "title":  "Grammar \u0026 Language",
+                       "summary":  "Action words, describing words and logic connectors.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Action Ridge",
+                                          "focus":  "Core verbs",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "run",
+                                                            "correr",
+                                                            "🏃",
+                                                            "Move quickly"
+                                                        ],
+                                                        [
+                                                            "walk",
+                                                            "caminar",
+                                                            "🚶",
+                                                            "Move step by step"
+                                                        ],
+                                                        [
+                                                            "eat",
+                                                            "comer",
+                                                            "🍽️",
+                                                            "Have food"
+                                                        ],
+                                                        [
+                                                            "read",
+                                                            "leer",
+                                                            "📖",
+                                                            "Look at words"
+                                                        ],
+                                                        [
+                                                            "write",
+                                                            "escribir",
+                                                            "✍️",
+                                                            "Make words on paper"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "open",
+                                                                 "abrir",
+                                                                 "🚪",
+                                                                 "Move something to let entry happen"
+                                                             ],
+                                                             [
+                                                                 "close",
+                                                                 "cerrar",
+                                                                 "🔒",
+                                                                 "Shut something completely"
+                                                             ],
+                                                             [
+                                                                 "make",
+                                                                 "hacer",
+                                                                 "🛠️",
+                                                                 "Create or do something"
+                                                             ],
+                                                             [
+                                                                 "study",
+                                                                 "estudiar",
+                                                                 "📘",
+                                                                 "Spend time learning"
+                                                             ],
+                                                             [
+                                                                 "use",
+                                                                 "usar",
+                                                                 "🧰",
+                                                                 "Take something for a purpose"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Describe the View",
+                                          "focus":  "Adjectives and qualities",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "big",
+                                                            "grande",
+                                                            "📦",
+                                                            "Large in size"
+                                                        ],
+                                                        [
+                                                            "small",
+                                                            "pequeño",
+                                                            "🔹",
+                                                            "Little in size"
+                                                        ],
+                                                        [
+                                                            "fast",
+                                                            "rápido",
+                                                            "⚡",
+                                                            "High speed"
+                                                        ],
+                                                        [
+                                                            "slow",
+                                                            "lento",
+                                                            "🐌",
+                                                            "Low speed"
+                                                        ],
+                                                        [
+                                                            "happy",
+                                                            "feliz",
+                                                            "😄",
+                                                            "Feeling good"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "soft",
+                                                                 "suave",
+                                                                 "🧸",
+                                                                 "Not hard to touch"
+                                                             ],
+                                                             [
+                                                                 "hard",
+                                                                 "duro",
+                                                                 "🪨",
+                                                                 "Firm and difficult to press"
+                                                             ],
+                                                             [
+                                                                 "clean",
+                                                                 "limpio",
+                                                                 "🧼",
+                                                                 "Without dirt"
+                                                             ],
+                                                             [
+                                                                 "warm",
+                                                                 "calido",
+                                                                 "🔥",
+                                                                 "A little hot"
+                                                             ],
+                                                             [
+                                                                 "cold",
+                                                                 "frio",
+                                                                 "❄️",
+                                                                 "Low in temperature"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Logic Steps",
+                                          "focus":  "Connecting ideas",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "before",
+                                                            "antes",
+                                                            "⏮️",
+                                                            "Earlier in time"
+                                                        ],
+                                                        [
+                                                            "after",
+                                                            "despues",
+                                                            "⏭️",
+                                                            "Later in time"
+                                                        ],
+                                                        [
+                                                            "more",
+                                                            "mas",
+                                                            "➕",
+                                                            "A greater amount"
+                                                        ],
+                                                        [
+                                                            "less",
+                                                            "menos",
+                                                            "➖",
+                                                            "A smaller amount"
+                                                        ],
+                                                        [
+                                                            "same",
+                                                            "igual",
+                                                            "🪞",
+                                                            "Not different"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "because",
+                                                                 "porque",
+                                                                 "🔗",
+                                                                 "Gives a reason"
+                                                             ],
+                                                             [
+                                                                 "between",
+                                                                 "entre",
+                                                                 "↔️",
+                                                                 "In the middle of two things"
+                                                             ],
+                                                             [
+                                                                 "different",
+                                                                 "diferente",
+                                                                 "🔀",
+                                                                 "Not the same"
+                                                             ],
+                                                             [
+                                                                 "together",
+                                                                 "juntos",
+                                                                 "🤝",
+                                                                 "Joined in one action"
+                                                             ],
+                                                             [
+                                                                 "enough",
+                                                                 "suficiente",
+                                                                 "✅",
+                                                                 "As much as needed"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "human-body-identity",
+                       "title":  "Human Body \u0026 Identity",
+                       "summary":  "Body basics, feelings and personal identity.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Body Basics",
+                                          "focus":  "Visible body words",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "hand",
+                                                            "mano",
+                                                            "✋",
+                                                            "Used to hold things"
+                                                        ],
+                                                        [
+                                                            "eye",
+                                                            "ojo",
+                                                            "👁️",
+                                                            "Used to see"
+                                                        ],
+                                                        [
+                                                            "face",
+                                                            "cara",
+                                                            "🙂",
+                                                            "Front part of the head"
+                                                        ],
+                                                        [
+                                                            "mouth",
+                                                            "boca",
+                                                            "👄",
+                                                            "Used to speak and eat"
+                                                        ],
+                                                        [
+                                                            "hair",
+                                                            "cabello",
+                                                            "💇",
+                                                            "It grows on your head"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "head",
+                                                                 "cabeza",
+                                                                 "🙂",
+                                                                 "Top part of the body"
+                                                             ],
+                                                             [
+                                                                 "nose",
+                                                                 "nariz",
+                                                                 "👃",
+                                                                 "Used to smell"
+                                                             ],
+                                                             [
+                                                                 "ear",
+                                                                 "oreja",
+                                                                 "👂",
+                                                                 "Used to hear"
+                                                             ],
+                                                             [
+                                                                 "arm",
+                                                                 "brazo",
+                                                                 "💪",
+                                                                 "Upper limb of the body"
+                                                             ],
+                                                             [
+                                                                 "leg",
+                                                                 "pierna",
+                                                                 "🦵",
+                                                                 "Used to walk and stand"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Feeling Weather",
+                                          "focus":  "Emotions and states",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "happy",
+                                                            "feliz",
+                                                            "😄",
+                                                            "Full of joy"
+                                                        ],
+                                                        [
+                                                            "sad",
+                                                            "triste",
+                                                            "😢",
+                                                            "Feeling low"
+                                                        ],
+                                                        [
+                                                            "angry",
+                                                            "enojado",
+                                                            "😠",
+                                                            "Feeling mad"
+                                                        ],
+                                                        [
+                                                            "tired",
+                                                            "cansado",
+                                                            "😴",
+                                                            "Without energy"
+                                                        ],
+                                                        [
+                                                            "hungry",
+                                                            "hambriento",
+                                                            "🍽️",
+                                                            "You need food"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "scared",
+                                                                 "asustado",
+                                                                 "😨",
+                                                                 "Feeling fear"
+                                                             ],
+                                                             [
+                                                                 "calm",
+                                                                 "tranquilo",
+                                                                 "😌",
+                                                                 "Feeling peaceful"
+                                                             ],
+                                                             [
+                                                                 "sick",
+                                                                 "enfermo",
+                                                                 "🤒",
+                                                                 "Not feeling well"
+                                                             ],
+                                                             [
+                                                                 "sleepy",
+                                                                 "soñoliento",
+                                                                 "😪",
+                                                                 "Ready to sleep"
+                                                             ],
+                                                             [
+                                                                 "excited",
+                                                                 "emocionado",
+                                                                 "🤩",
+                                                                 "Full of strong positive energy"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Who You Are",
+                                          "focus":  "Identity vocabulary",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "name",
+                                                            "nombre",
+                                                            "🪪",
+                                                            "How people call you"
+                                                        ],
+                                                        [
+                                                            "age",
+                                                            "edad",
+                                                            "🎂",
+                                                            "How old you are"
+                                                        ],
+                                                        [
+                                                            "family",
+                                                            "familia",
+                                                            "🏡",
+                                                            "Your closest people"
+                                                        ],
+                                                        [
+                                                            "dream",
+                                                            "sueño",
+                                                            "🌠",
+                                                            "A future wish for your life"
+                                                        ],
+                                                        [
+                                                            "identity",
+                                                            "identidad",
+                                                            "✨",
+                                                            "Who you are as a person"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "person",
+                                                                 "persona",
+                                                                 "🧍",
+                                                                 "A human being"
+                                                             ],
+                                                             [
+                                                                 "identity",
+                                                                 "identidad",
+                                                                 "✨",
+                                                                 "Who someone is"
+                                                             ],
+                                                             [
+                                                                 "nickname",
+                                                                 "apodo",
+                                                                 "🏷️",
+                                                                 "An informal personal name"
+                                                             ],
+                                                             [
+                                                                 "birthday",
+                                                                 "cumpleaños",
+                                                                 "🎉",
+                                                                 "The day you were born"
+                                                             ],
+                                                             [
+                                                                 "future",
+                                                                 "futuro",
+                                                                 "🌟",
+                                                                 "Time that comes later in life"
+                                                             ],
+                                                             [
+                                                                 "surname",
+                                                                 "apellido",
+                                                                 "🪪",
+                                                                 "Your family name"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "personal-social-life",
+                       "title":  "Personal \u0026 Social Life",
+                       "summary":  "Home rhythm, celebrations and daily connections.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Home Rhythm",
+                                          "focus":  "Objects around everyday life",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "bed",
+                                                            "cama",
+                                                            "🛏️",
+                                                            "You sleep here"
+                                                        ],
+                                                        [
+                                                            "house",
+                                                            "casa",
+                                                            "🏠",
+                                                            "Place where you live"
+                                                        ],
+                                                        [
+                                                            "door",
+                                                            "puerta",
+                                                            "🚪",
+                                                            "Entry to a room"
+                                                        ],
+                                                        [
+                                                            "chair",
+                                                            "silla",
+                                                            "🪑",
+                                                            "You sit on it"
+                                                        ],
+                                                        [
+                                                            "table",
+                                                            "mesa",
+                                                            "🪑",
+                                                            "You place things on it"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "window",
+                                                                 "ventana",
+                                                                 "🪟",
+                                                                 "Lets light and air enter"
+                                                             ],
+                                                             [
+                                                                 "lamp",
+                                                                 "lampara",
+                                                                 "💡",
+                                                                 "Gives light in a room"
+                                                             ],
+                                                             [
+                                                                 "sofa",
+                                                                 "sofa",
+                                                                 "🛋️",
+                                                                 "Soft seat for resting"
+                                                             ],
+                                                             [
+                                                                 "room",
+                                                                 "habitacion",
+                                                                 "🚪",
+                                                                 "A space inside a house"
+                                                             ],
+                                                             [
+                                                                 "kitchen",
+                                                                 "cocina",
+                                                                 "🍽️",
+                                                                 "Place where food is prepared"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Social Moments",
+                                          "focus":  "People and events",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "birthday",
+                                                            "cumpleaños",
+                                                            "🎉",
+                                                            "Celebration for age"
+                                                        ],
+                                                        [
+                                                            "party",
+                                                            "fiesta",
+                                                            "🥳",
+                                                            "A social event"
+                                                        ],
+                                                        [
+                                                            "laugh",
+                                                            "reír",
+                                                            "😂",
+                                                            "Sound of joy"
+                                                        ],
+                                                        [
+                                                            "share",
+                                                            "compartir",
+                                                            "🤲",
+                                                            "Give part to others"
+                                                        ],
+                                                        [
+                                                            "weekend",
+                                                            "fin de semana",
+                                                            "🗓️",
+                                                            "Saturday and Sunday"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "guest",
+                                                                 "invitado",
+                                                                 "🧑",
+                                                                 "Person invited to an event"
+                                                             ],
+                                                             [
+                                                                 "gift",
+                                                                 "regalo",
+                                                                 "🎁",
+                                                                 "Something given to someone"
+                                                             ],
+                                                             [
+                                                                 "music",
+                                                                 "musica",
+                                                                 "🎵",
+                                                                 "Organized sound for listening"
+                                                             ],
+                                                             [
+                                                                 "dance",
+                                                                 "bailar",
+                                                                 "💃",
+                                                                 "Move to music"
+                                                             ],
+                                                             [
+                                                                 "celebrate",
+                                                                 "celebrar",
+                                                                 "🎉",
+                                                                 "Do something special for an event"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Daily Loop",
+                                          "focus":  "Routine and neighborhood",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "breakfast",
+                                                            "desayuno",
+                                                            "🍳",
+                                                            "Morning meal"
+                                                        ],
+                                                        [
+                                                            "dinner",
+                                                            "cena",
+                                                            "🍲",
+                                                            "Evening meal"
+                                                        ],
+                                                        [
+                                                            "visit",
+                                                            "visitar",
+                                                            "🏡",
+                                                            "Go to see someone"
+                                                        ],
+                                                        [
+                                                            "hobby",
+                                                            "pasatiempo",
+                                                            "🎨",
+                                                            "Fun activity"
+                                                        ],
+                                                        [
+                                                            "neighbor",
+                                                            "vecino",
+                                                            "🏘️",
+                                                            "Person living nearby"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "morning",
+                                                                 "mañana",
+                                                                 "🌅",
+                                                                 "Early part of the day"
+                                                             ],
+                                                             [
+                                                                 "evening",
+                                                                 "tarde",
+                                                                 "🌆",
+                                                                 "Later part of the day"
+                                                             ],
+                                                             [
+                                                                 "street",
+                                                                 "calle",
+                                                                 "🛣️",
+                                                                 "Road inside a town"
+                                                             ],
+                                                             [
+                                                                 "park",
+                                                                 "parque",
+                                                                 "🏞️",
+                                                                 "Green public place"
+                                                             ],
+                                                             [
+                                                                 "store",
+                                                                 "tienda",
+                                                                 "🏪",
+                                                                 "Place where you buy things"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "education-work",
+                       "title":  "Education \u0026 Work",
+                       "summary":  "Classroom tools, jobs and skill growth.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Classroom Camp",
+                                          "focus":  "School basics",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "book",
+                                                            "libro",
+                                                            "📚",
+                                                            "You read it"
+                                                        ],
+                                                        [
+                                                            "pencil",
+                                                            "lapiz",
+                                                            "✏️",
+                                                            "Used to write"
+                                                        ],
+                                                        [
+                                                            "ruler",
+                                                            "regla",
+                                                            "📏",
+                                                            "Used to measure"
+                                                        ],
+                                                        [
+                                                            "school",
+                                                            "escuela",
+                                                            "🏫",
+                                                            "Place to learn"
+                                                        ],
+                                                        [
+                                                            "student",
+                                                            "estudiante",
+                                                            "🧑‍🎓",
+                                                            "Person who studies"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "notebook",
+                                                                 "cuaderno",
+                                                                 "📓",
+                                                                 "Used for class notes"
+                                                             ],
+                                                             [
+                                                                 "eraser",
+                                                                 "borrador",
+                                                                 "🧽",
+                                                                 "Removes pencil marks"
+                                                             ],
+                                                             [
+                                                                 "classroom",
+                                                                 "aula",
+                                                                 "🏫",
+                                                                 "Room where lessons happen"
+                                                             ],
+                                                             [
+                                                                 "lesson",
+                                                                 "leccion",
+                                                                 "📘",
+                                                                 "A part of class learning"
+                                                             ],
+                                                             [
+                                                                 "homework",
+                                                                 "tarea",
+                                                                 "📝",
+                                                                 "Work done after class"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Career Ridge",
+                                          "focus":  "Common jobs",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "teacher",
+                                                            "maestro",
+                                                            "👩‍🏫",
+                                                            "Teaches students"
+                                                        ],
+                                                        [
+                                                            "doctor",
+                                                            "doctor",
+                                                            "🩺",
+                                                            "Treats people"
+                                                        ],
+                                                        [
+                                                            "nurse",
+                                                            "enfermera",
+                                                            "💉",
+                                                            "Cares for patients"
+                                                        ],
+                                                        [
+                                                            "chef",
+                                                            "chef",
+                                                            "👨‍🍳",
+                                                            "Cooks professionally"
+                                                        ],
+                                                        [
+                                                            "pilot",
+                                                            "piloto",
+                                                            "✈️",
+                                                            "Flies planes"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "pilot",
+                                                                 "piloto",
+                                                                 "✈️",
+                                                                 "Flies an airplane"
+                                                             ],
+                                                             [
+                                                                 "farmer",
+                                                                 "granjero",
+                                                                 "🚜",
+                                                                 "Works with crops or animals"
+                                                             ],
+                                                             [
+                                                                 "artist",
+                                                                 "artista",
+                                                                 "🎨",
+                                                                 "Creates visual work"
+                                                             ],
+                                                             [
+                                                                 "driver",
+                                                                 "conductor",
+                                                                 "🧑‍✈️",
+                                                                 "Operates a vehicle"
+                                                             ],
+                                                             [
+                                                                 "worker",
+                                                                 "trabajador",
+                                                                 "🧰",
+                                                                 "Person doing a job"
+                                                             ],
+                                                             [
+                                                                 "engineer",
+                                                                 "ingeniero",
+                                                                 "🧰",
+                                                                 "Builds and solves technical problems"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Skill Summit",
+                                          "focus":  "Projects and growth",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "project",
+                                                            "proyecto",
+                                                            "📁",
+                                                            "A planned task"
+                                                        ],
+                                                        [
+                                                            "office",
+                                                            "oficina",
+                                                            "🏢",
+                                                            "Place for work"
+                                                        ],
+                                                        [
+                                                            "leader",
+                                                            "lider",
+                                                            "🧑‍💼",
+                                                            "Guides a team"
+                                                        ],
+                                                        [
+                                                            "report",
+                                                            "reporte",
+                                                            "📄",
+                                                            "Formal information text"
+                                                        ],
+                                                        [
+                                                            "skill",
+                                                            "habilidad",
+                                                            "🛠️",
+                                                            "Ability you develop"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "project",
+                                                                 "proyecto",
+                                                                 "📁",
+                                                                 "Work with a clear goal"
+                                                             ],
+                                                             [
+                                                                 "practice",
+                                                                 "practicar",
+                                                                 "🎯",
+                                                                 "Repeat to improve skill"
+                                                             ],
+                                                             [
+                                                                 "skill",
+                                                                 "habilidad",
+                                                                 "🛠️",
+                                                                 "Ability developed over time"
+                                                             ],
+                                                             [
+                                                                 "office",
+                                                                 "oficina",
+                                                                 "🏢",
+                                                                 "Place for professional work"
+                                                             ],
+                                                             [
+                                                                 "training",
+                                                                 "entrenamiento",
+                                                                 "🛠️",
+                                                                 "Practice for better performance"
+                                                             ],
+                                                             [
+                                                                 "meeting",
+                                                                 "reunion",
+                                                                 "🤝",
+                                                                 "People gather to discuss work"
+                                                             ],
+                                                             [
+                                                                 "schedule",
+                                                                 "horario",
+                                                                 "🗓️",
+                                                                 "Plan for tasks and time"
+                                                             ],
+                                                             [
+                                                                 "goal",
+                                                                 "meta",
+                                                                 "🎯",
+                                                                 "Target you want to achieve"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "places-environment",
+                       "title":  "Places \u0026 Environment",
+                       "summary":  "Familiar places, landscapes and the wider world.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Nearby Places",
+                                          "focus":  "Places you visit often",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "house",
+                                                            "casa",
+                                                            "🏠",
+                                                            "Your living place"
+                                                        ],
+                                                        [
+                                                            "school",
+                                                            "escuela",
+                                                            "🏫",
+                                                            "Learning place"
+                                                        ],
+                                                        [
+                                                            "hospital",
+                                                            "hospital",
+                                                            "🏥",
+                                                            "Medical building"
+                                                        ],
+                                                        [
+                                                            "park",
+                                                            "parque",
+                                                            "🏞️",
+                                                            "Open green place"
+                                                        ],
+                                                        [
+                                                            "store",
+                                                            "tienda",
+                                                            "🏪",
+                                                            "Place to buy things"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "hospital",
+                                                                 "hospital",
+                                                                 "🏥",
+                                                                 "Place for medical care"
+                                                             ],
+                                                             [
+                                                                 "market",
+                                                                 "mercado",
+                                                                 "🛒",
+                                                                 "Place to buy food or goods"
+                                                             ],
+                                                             [
+                                                                 "bank",
+                                                                 "banco",
+                                                                 "🏦",
+                                                                 "Place for money services"
+                                                             ],
+                                                             [
+                                                                 "library",
+                                                                 "biblioteca",
+                                                                 "📚",
+                                                                 "Place full of books"
+                                                             ],
+                                                             [
+                                                                 "restaurant",
+                                                                 "restaurante",
+                                                                 "🍽️",
+                                                                 "Place where meals are served"
+                                                             ],
+                                                             [
+                                                                 "pharmacy",
+                                                                 "farmacia",
+                                                                 "💊",
+                                                                 "Place for medicine"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Landscape Trail",
+                                          "focus":  "Nature around you",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "river",
+                                                            "río",
+                                                            "🏞️",
+                                                            "Long moving water"
+                                                        ],
+                                                        [
+                                                            "beach",
+                                                            "playa",
+                                                            "🏖️",
+                                                            "Sand by the sea"
+                                                        ],
+                                                        [
+                                                            "mountain",
+                                                            "montaña",
+                                                            "⛰️",
+                                                            "Very high land"
+                                                        ],
+                                                        [
+                                                            "forest",
+                                                            "bosque",
+                                                            "🌳",
+                                                            "Many trees together"
+                                                        ],
+                                                        [
+                                                            "lake",
+                                                            "lago",
+                                                            "🏞️",
+                                                            "Large still water"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "tree",
+                                                                 "arbol",
+                                                                 "🌳",
+                                                                 "Tall plant with a trunk"
+                                                             ],
+                                                             [
+                                                                 "river",
+                                                                 "rio",
+                                                                 "🏞️",
+                                                                 "Natural flowing water"
+                                                             ],
+                                                             [
+                                                                 "mountain",
+                                                                 "montaña",
+                                                                 "⛰️",
+                                                                 "Very high natural land"
+                                                             ],
+                                                             [
+                                                                 "forest",
+                                                                 "bosque",
+                                                                 "🌳",
+                                                                 "Large area full of trees"
+                                                             ],
+                                                             [
+                                                                 "flower",
+                                                                 "flor",
+                                                                 "🌸",
+                                                                 "Colorful part of a plant"
+                                                             ],
+                                                             [
+                                                                 "hill",
+                                                                 "colina",
+                                                                 "⛰️",
+                                                                 "Small raised landform"
+                                                             ],
+                                                             [
+                                                                 "valley",
+                                                                 "valle",
+                                                                 "🏞️",
+                                                                 "Land between mountains"
+                                                             ],
+                                                             [
+                                                                 "waterfall",
+                                                                 "cascada",
+                                                                 "🌊",
+                                                                 "Water falling from high rocks"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "World View",
+                                          "focus":  "Settlements and routes",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "country",
+                                                            "pais",
+                                                            "🌍",
+                                                            "A nation"
+                                                        ],
+                                                        [
+                                                            "city",
+                                                            "ciudad",
+                                                            "🏙️",
+                                                            "Large urban place"
+                                                        ],
+                                                        [
+                                                            "village",
+                                                            "pueblo",
+                                                            "🏘️",
+                                                            "Small community"
+                                                        ],
+                                                        [
+                                                            "market",
+                                                            "mercado",
+                                                            "🛒",
+                                                            "Place to trade goods"
+                                                        ],
+                                                        [
+                                                            "station",
+                                                            "estacion",
+                                                            "🚉",
+                                                            "Transport stop"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "city",
+                                                                 "ciudad",
+                                                                 "🏙️",
+                                                                 "Large populated place"
+                                                             ],
+                                                             [
+                                                                 "village",
+                                                                 "pueblo",
+                                                                 "🏘️",
+                                                                 "Small populated place"
+                                                             ],
+                                                             [
+                                                                 "road",
+                                                                 "carretera",
+                                                                 "🛣️",
+                                                                 "Long path for vehicles"
+                                                             ],
+                                                             [
+                                                                 "bridge",
+                                                                 "puente",
+                                                                 "🌉",
+                                                                 "Structure over water or land"
+                                                             ],
+                                                             [
+                                                                 "station",
+                                                                 "estacion",
+                                                                 "🚉",
+                                                                 "Stop for transport"
+                                                             ],
+                                                             [
+                                                                 "capital",
+                                                                 "capital",
+                                                                 "🏛️",
+                                                                 "Main city of a country"
+                                                             ],
+                                                             [
+                                                                 "airport",
+                                                                 "aeropuerto",
+                                                                 "🛫",
+                                                                 "Place for planes and flights"
+                                                             ],
+                                                             [
+                                                                 "harbor",
+                                                                 "puerto",
+                                                                 "⚓",
+                                                                 "Place where boats arrive"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "movement-navigation",
+                       "title":  "Movement \u0026 Navigation",
+                       "summary":  "Motion, transport and route control.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Move Now",
+                                          "focus":  "Basic movement words",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "run",
+                                                            "correr",
+                                                            "🏃",
+                                                            "Move fast"
+                                                        ],
+                                                        [
+                                                            "climb",
+                                                            "subir",
+                                                            "🧗",
+                                                            "Go upward"
+                                                        ],
+                                                        [
+                                                            "jump",
+                                                            "saltar",
+                                                            "🦘",
+                                                            "Push off the ground"
+                                                        ],
+                                                        [
+                                                            "turn",
+                                                            "girar",
+                                                            "↩️",
+                                                            "Change direction"
+                                                        ],
+                                                        [
+                                                            "stop",
+                                                            "parar",
+                                                            "🛑",
+                                                            "Do not continue"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "walk",
+                                                                 "caminar",
+                                                                 "🚶",
+                                                                 "Move step by step"
+                                                             ],
+                                                             [
+                                                                 "move",
+                                                                 "mover",
+                                                                 "↔️",
+                                                                 "Change position"
+                                                             ],
+                                                             [
+                                                                 "step",
+                                                                 "paso",
+                                                                 "👣",
+                                                                 "A single movement of the foot"
+                                                             ],
+                                                             [
+                                                                 "return",
+                                                                 "regresar",
+                                                                 "↩️",
+                                                                 "Go back to a place"
+                                                             ],
+                                                             [
+                                                                 "go",
+                                                                 "ir",
+                                                                 "➡️",
+                                                                 "Move toward a place"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Transport Line",
+                                          "focus":  "Vehicles and travel",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "car",
+                                                            "carro",
+                                                            "🚗",
+                                                            "Road vehicle"
+                                                        ],
+                                                        [
+                                                            "bus",
+                                                            "autobus",
+                                                            "🚌",
+                                                            "Carries many people"
+                                                        ],
+                                                        [
+                                                            "train",
+                                                            "tren",
+                                                            "🚆",
+                                                            "Runs on rails"
+                                                        ],
+                                                        [
+                                                            "bicycle",
+                                                            "bicicleta",
+                                                            "🚲",
+                                                            "Two wheels"
+                                                        ],
+                                                        [
+                                                            "airplane",
+                                                            "avion",
+                                                            "✈️",
+                                                            "Flies in the sky"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "taxi",
+                                                                 "taxi",
+                                                                 "🚕",
+                                                                 "Small car for passengers"
+                                                             ],
+                                                             [
+                                                                 "motorcycle",
+                                                                 "motocicleta",
+                                                                 "🏍️",
+                                                                 "Two wheel motor vehicle"
+                                                             ],
+                                                             [
+                                                                 "boat",
+                                                                 "bote",
+                                                                 "🚤",
+                                                                 "Vehicle for water"
+                                                             ],
+                                                             [
+                                                                 "subway",
+                                                                 "metro",
+                                                                 "🚇",
+                                                                 "Train under a city"
+                                                             ],
+                                                             [
+                                                                 "truck",
+                                                                 "camion",
+                                                                 "🚚",
+                                                                 "Large vehicle for cargo"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Route Sense",
+                                          "focus":  "Direction and travel tools",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "map",
+                                                            "mapa",
+                                                            "🗺️",
+                                                            "Shows a route"
+                                                        ],
+                                                        [
+                                                            "ticket",
+                                                            "boleto",
+                                                            "🎫",
+                                                            "Needed to travel"
+                                                        ],
+                                                        [
+                                                            "driver",
+                                                            "conductor",
+                                                            "🧑‍✈️",
+                                                            "Controls a vehicle"
+                                                        ],
+                                                        [
+                                                            "travel",
+                                                            "viajar",
+                                                            "🧳",
+                                                            "Go to another place"
+                                                        ],
+                                                        [
+                                                            "destination",
+                                                            "destino",
+                                                            "📍",
+                                                            "Where you are going"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "left",
+                                                                 "izquierda",
+                                                                 "⬅️",
+                                                                 "Direction opposite to right"
+                                                             ],
+                                                             [
+                                                                 "right",
+                                                                 "derecha",
+                                                                 "➡️",
+                                                                 "Direction opposite to left"
+                                                             ],
+                                                             [
+                                                                 "north",
+                                                                 "norte",
+                                                                 "🧭",
+                                                                 "Main map direction"
+                                                             ],
+                                                             [
+                                                                 "compass",
+                                                                 "brujula",
+                                                                 "🧭",
+                                                                 "Tool that shows direction"
+                                                             ],
+                                                             [
+                                                                 "guide",
+                                                                 "guia",
+                                                                 "🗺️",
+                                                                 "Helps someone follow a route"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "shopping-daily-life",
+                       "title":  "Shopping \u0026 Daily Life",
+                       "summary":  "Useful items, market words and routine needs.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Handy Pack",
+                                          "focus":  "Daily objects",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "bag",
+                                                            "bolso",
+                                                            "👜",
+                                                            "Carries things"
+                                                        ],
+                                                        [
+                                                            "key",
+                                                            "llave",
+                                                            "🔑",
+                                                            "Opens a lock"
+                                                        ],
+                                                        [
+                                                            "bottle",
+                                                            "botella",
+                                                            "🫙",
+                                                            "Holds liquids"
+                                                        ],
+                                                        [
+                                                            "basket",
+                                                            "canasta",
+                                                            "🧺",
+                                                            "Open container"
+                                                        ],
+                                                        [
+                                                            "soap",
+                                                            "jabon",
+                                                            "🧼",
+                                                            "Used to wash"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "wallet",
+                                                                 "cartera",
+                                                                 "👛",
+                                                                 "Holds money and cards"
+                                                             ],
+                                                             [
+                                                                 "coin",
+                                                                 "moneda",
+                                                                 "🪙",
+                                                                 "Small round money piece"
+                                                             ],
+                                                             [
+                                                                 "phone",
+                                                                 "telefono",
+                                                                 "📱",
+                                                                 "Personal communication device"
+                                                             ],
+                                                             [
+                                                                 "notebook",
+                                                                 "libreta",
+                                                                 "📒",
+                                                                 "Small book for notes"
+                                                             ],
+                                                             [
+                                                                 "umbrella",
+                                                                 "paraguas",
+                                                                 "☂️",
+                                                                 "Protects from rain"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Market Words",
+                                          "focus":  "Buying and paying",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "money",
+                                                            "dinero",
+                                                            "💵",
+                                                            "Used to pay"
+                                                        ],
+                                                        [
+                                                            "price",
+                                                            "precio",
+                                                            "💵",
+                                                            "Cost of something"
+                                                        ],
+                                                        [
+                                                            "buy",
+                                                            "comprar",
+                                                            "🛒",
+                                                            "Get by paying"
+                                                        ],
+                                                        [
+                                                            "sell",
+                                                            "vender",
+                                                            "🤝",
+                                                            "Offer for money"
+                                                        ],
+                                                        [
+                                                            "receipt",
+                                                            "recibo",
+                                                            "🧾",
+                                                            "Paper after payment"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "price",
+                                                                 "precio",
+                                                                 "💵",
+                                                                 "How much something costs"
+                                                             ],
+                                                             [
+                                                                 "money",
+                                                                 "dinero",
+                                                                 "💵",
+                                                                 "Used to pay"
+                                                             ],
+                                                             [
+                                                                 "buy",
+                                                                 "comprar",
+                                                                 "🛒",
+                                                                 "Get something with money"
+                                                             ],
+                                                             [
+                                                                 "sell",
+                                                                 "vender",
+                                                                 "🤝",
+                                                                 "Give something for money"
+                                                             ],
+                                                             [
+                                                                 "change",
+                                                                 "cambio",
+                                                                 "💱",
+                                                                 "Money returned after paying"
+                                                             ],
+                                                             [
+                                                                 "customer",
+                                                                 "cliente",
+                                                                 "🧍",
+                                                                 "Person who buys things"
+                                                             ],
+                                                             [
+                                                                 "cashier",
+                                                                 "cajero",
+                                                                 "💵",
+                                                                 "Person who receives payment"
+                                                             ],
+                                                             [
+                                                                 "discount",
+                                                                 "descuento",
+                                                                 "🏷️",
+                                                                 "Lower special price"
+                                                             ],
+                                                             [
+                                                                 "cart",
+                                                                 "carrito",
+                                                                 "🛒",
+                                                                 "Used to carry products in a store"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Routine Shelf",
+                                          "focus":  "Everyday needs",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "towel",
+                                                            "toalla",
+                                                            "🧻",
+                                                            "Used to dry"
+                                                        ],
+                                                        [
+                                                            "clock",
+                                                            "reloj",
+                                                            "⏰",
+                                                            "Shows time"
+                                                        ],
+                                                        [
+                                                            "package",
+                                                            "paquete",
+                                                            "📦",
+                                                            "Wrapped item"
+                                                        ],
+                                                        [
+                                                            "breakfast",
+                                                            "desayuno",
+                                                            "🍳",
+                                                            "Morning meal"
+                                                        ],
+                                                        [
+                                                            "snack",
+                                                            "merienda",
+                                                            "🥐",
+                                                            "Small food between meals"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "soap",
+                                                                 "jabon",
+                                                                 "🧼",
+                                                                 "Used to wash"
+                                                             ],
+                                                             [
+                                                                 "towel",
+                                                                 "toalla",
+                                                                 "🧻",
+                                                                 "Used to dry the body"
+                                                             ],
+                                                             [
+                                                                 "toothbrush",
+                                                                 "cepillo",
+                                                                 "🪥",
+                                                                 "Used to clean teeth"
+                                                             ],
+                                                             [
+                                                                 "mirror",
+                                                                 "espejo",
+                                                                 "🪞",
+                                                                 "Shows your reflection"
+                                                             ],
+                                                             [
+                                                                 "toothpaste",
+                                                                 "pasta dental",
+                                                                 "🦷",
+                                                                 "Cream used with a toothbrush"
+                                                             ],
+                                                             [
+                                                                 "shampoo",
+                                                                 "champu",
+                                                                 "🧴",
+                                                                 "Liquid used to wash hair"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "clothing-style",
+                       "title":  "Clothing \u0026 Style",
+                       "summary":  "Clothes, accessories and visual identity.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Closet Base",
+                                          "focus":  "Main clothing pieces",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "shirt",
+                                                            "camisa",
+                                                            "👕",
+                                                            "Upper body clothing"
+                                                        ],
+                                                        [
+                                                            "pants",
+                                                            "pantalones",
+                                                            "👖",
+                                                            "Clothing for legs"
+                                                        ],
+                                                        [
+                                                            "hat",
+                                                            "sombrero",
+                                                            "👒",
+                                                            "Worn on the head"
+                                                        ],
+                                                        [
+                                                            "shoes",
+                                                            "zapatos",
+                                                            "👟",
+                                                            "Worn on feet"
+                                                        ],
+                                                        [
+                                                            "dress",
+                                                            "vestido",
+                                                            "👗",
+                                                            "One-piece clothing"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "shirt",
+                                                                 "camisa",
+                                                                 "👕",
+                                                                 "Upper body clothing"
+                                                             ],
+                                                             [
+                                                                 "pants",
+                                                                 "pantalones",
+                                                                 "👖",
+                                                                 "Clothing for the legs"
+                                                             ],
+                                                             [
+                                                                 "dress",
+                                                                 "vestido",
+                                                                 "👗",
+                                                                 "One-piece clothing"
+                                                             ],
+                                                             [
+                                                                 "shoes",
+                                                                 "zapatos",
+                                                                 "👟",
+                                                                 "Worn on the feet"
+                                                             ],
+                                                             [
+                                                                 "hat",
+                                                                 "sombrero",
+                                                                 "👒",
+                                                                 "Worn on the head"
+                                                             ],
+                                                             [
+                                                                 "socks",
+                                                                 "calcetines",
+                                                                 "🧦",
+                                                                 "Clothing for your feet"
+                                                             ],
+                                                             [
+                                                                 "skirt",
+                                                                 "falda",
+                                                                 "👗",
+                                                                 "Clothing worn around the waist"
+                                                             ],
+                                                             [
+                                                                 "sweater",
+                                                                 "sueter",
+                                                                 "🧥",
+                                                                 "Warm clothing for the upper body"
+                                                             ],
+                                                             [
+                                                                 "coat",
+                                                                 "abrigo",
+                                                                 "🧥",
+                                                                 "Outer clothing for cold weather"
+                                                             ],
+                                                             [
+                                                                 "shorts",
+                                                                 "pantalones cortos",
+                                                                 "🩳",
+                                                                 "Short pants for warm days"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Style Notes",
+                                          "focus":  "Visual qualities",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "color",
+                                                            "color",
+                                                            "🎨",
+                                                            "Visual tone"
+                                                        ],
+                                                        [
+                                                            "pattern",
+                                                            "patron",
+                                                            "🧩",
+                                                            "Repeated design"
+                                                        ],
+                                                        [
+                                                            "soft",
+                                                            "suave",
+                                                            "🧸",
+                                                            "Not rough"
+                                                        ],
+                                                        [
+                                                            "elegant",
+                                                            "elegante",
+                                                            "💎",
+                                                            "Stylish and refined"
+                                                        ],
+                                                        [
+                                                            "casual",
+                                                            "casual",
+                                                            "🧢",
+                                                            "Relaxed style"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "formal",
+                                                                 "formal",
+                                                                 "👔",
+                                                                 "Suitable for elegant situations"
+                                                             ],
+                                                             [
+                                                                 "modern",
+                                                                 "moderno",
+                                                                 "🆕",
+                                                                 "Current and up to date"
+                                                             ],
+                                                             [
+                                                                 "loose",
+                                                                 "holgado",
+                                                                 "🧥",
+                                                                 "Not tight on the body"
+                                                             ],
+                                                             [
+                                                                 "warm",
+                                                                 "abrigado",
+                                                                 "🧣",
+                                                                 "Good for cold weather"
+                                                             ],
+                                                             [
+                                                                 "clean",
+                                                                 "limpio",
+                                                                 "🧼",
+                                                                 "Without stains or dirt"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Outfit Finish",
+                                          "focus":  "Accessories and final look",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "jacket",
+                                                            "chaqueta",
+                                                            "🧥",
+                                                            "Outer clothing layer"
+                                                        ],
+                                                        [
+                                                            "scarf",
+                                                            "bufanda",
+                                                            "🧣",
+                                                            "Worn around the neck"
+                                                        ],
+                                                        [
+                                                            "belt",
+                                                            "cinturon",
+                                                            "🪢",
+                                                            "Holds clothes in place"
+                                                        ],
+                                                        [
+                                                            "outfit",
+                                                            "atuendo",
+                                                            "✨",
+                                                            "Complete set of clothes"
+                                                        ],
+                                                        [
+                                                            "favorite",
+                                                            "favorito",
+                                                            "⭐",
+                                                            "The one you like most"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "watch",
+                                                                 "reloj",
+                                                                 "⌚",
+                                                                 "Accessory worn on the wrist"
+                                                             ],
+                                                             [
+                                                                 "ring",
+                                                                 "anillo",
+                                                                 "💍",
+                                                                 "Small circle worn on a finger"
+                                                             ],
+                                                             [
+                                                                 "necklace",
+                                                                 "collar",
+                                                                 "📿",
+                                                                 "Accessory worn around the neck"
+                                                             ],
+                                                             [
+                                                                 "gloves",
+                                                                 "guantes",
+                                                                 "🧤",
+                                                                 "Clothing for the hands"
+                                                             ],
+                                                             [
+                                                                 "style",
+                                                                 "estilo",
+                                                                 "🌟",
+                                                                 "The overall fashion look"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "food-drinks",
+                       "title":  "Food \u0026 Drinks",
+                       "summary":  "Daily food, favorite meals and kitchen words.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Kitchen Base",
+                                          "focus":  "Simple food words",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "apple",
+                                                            "manzana",
+                                                            "🍎",
+                                                            "Red or green fruit"
+                                                        ],
+                                                        [
+                                                            "bread",
+                                                            "pan",
+                                                            "🍞",
+                                                            "Baked food"
+                                                        ],
+                                                        [
+                                                            "milk",
+                                                            "leche",
+                                                            "🥛",
+                                                            "White drink"
+                                                        ],
+                                                        [
+                                                            "water",
+                                                            "agua",
+                                                            "💧",
+                                                            "Basic drink"
+                                                        ],
+                                                        [
+                                                            "egg",
+                                                            "huevo",
+                                                            "🥚",
+                                                            "Comes from a chicken"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "banana",
+                                                                 "banana",
+                                                                 "🍌",
+                                                                 "Long yellow fruit"
+                                                             ],
+                                                             [
+                                                                 "rice",
+                                                                 "arroz",
+                                                                 "🍚",
+                                                                 "Common grain food"
+                                                             ],
+                                                             [
+                                                                 "cheese",
+                                                                 "queso",
+                                                                 "🧀",
+                                                                 "Food made from milk"
+                                                             ],
+                                                             [
+                                                                 "juice",
+                                                                 "jugo",
+                                                                 "🧃",
+                                                                 "Fruit drink"
+                                                             ],
+                                                             [
+                                                                 "chicken",
+                                                                 "pollo",
+                                                                 "🍗",
+                                                                 "Common meat food"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Favorite Meals",
+                                          "focus":  "Common dishes",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "pizza",
+                                                            "pizza",
+                                                            "🍕",
+                                                            "Round baked meal"
+                                                        ],
+                                                        [
+                                                            "soup",
+                                                            "sopa",
+                                                            "🥣",
+                                                            "Liquid food"
+                                                        ],
+                                                        [
+                                                            "salad",
+                                                            "ensalada",
+                                                            "🥗",
+                                                            "Mixed vegetables"
+                                                        ],
+                                                        [
+                                                            "sandwich",
+                                                            "sandwich",
+                                                            "🥪",
+                                                            "Food between bread"
+                                                        ],
+                                                        [
+                                                            "tea",
+                                                            "te",
+                                                            "🍵",
+                                                            "Warm drink"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "burger",
+                                                                 "hamburguesa",
+                                                                 "🍔",
+                                                                 "Popular bread and meat meal"
+                                                             ],
+                                                             [
+                                                                 "pasta",
+                                                                 "pasta",
+                                                                 "🍝",
+                                                                 "Food made from noodles"
+                                                             ],
+                                                             [
+                                                                 "cake",
+                                                                 "pastel",
+                                                                 "🍰",
+                                                                 "Sweet baked dessert"
+                                                             ],
+                                                             [
+                                                                 "coffee",
+                                                                 "cafe",
+                                                                 "☕",
+                                                                 "Hot dark drink"
+                                                             ],
+                                                             [
+                                                                 "rice dish",
+                                                                 "plato de arroz",
+                                                                 "🍛",
+                                                                 "Cooked rice meal"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Menu Peak",
+                                          "focus":  "Cooking and menu ideas",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "dessert",
+                                                            "postre",
+                                                            "🍰",
+                                                            "Sweet final dish"
+                                                        ],
+                                                        [
+                                                            "recipe",
+                                                            "receta",
+                                                            "📜",
+                                                            "Instructions for cooking"
+                                                        ],
+                                                        [
+                                                            "cook",
+                                                            "cocinar",
+                                                            "👨‍🍳",
+                                                            "Prepare food"
+                                                        ],
+                                                        [
+                                                            "delicious",
+                                                            "delicioso",
+                                                            "😋",
+                                                            "Very tasty"
+                                                        ],
+                                                        [
+                                                            "breakfast",
+                                                            "desayuno",
+                                                            "🍳",
+                                                            "First meal of the day"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "ingredient",
+                                                                 "ingrediente",
+                                                                 "🥣",
+                                                                 "Item used in a recipe"
+                                                             ],
+                                                             [
+                                                                 "menu",
+                                                                 "menu",
+                                                                 "📋",
+                                                                 "List of food choices"
+                                                             ],
+                                                             [
+                                                                 "flavor",
+                                                                 "sabor",
+                                                                 "😋",
+                                                                 "Taste of food or drink"
+                                                             ],
+                                                             [
+                                                                 "portion",
+                                                                 "porcion",
+                                                                 "🍽️",
+                                                                 "Amount served to one person"
+                                                             ],
+                                                             [
+                                                                 "plate",
+                                                                 "plato",
+                                                                 "🍽️",
+                                                                 "Dish used to serve food"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "nature-weather",
+                       "title":  "Nature \u0026 Weather",
+                       "summary":  "Sky words, animals and earth scenes.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Sky Signals",
+                                          "focus":  "Weather basics",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "sun",
+                                                            "sol",
+                                                            "☀️",
+                                                            "Daylight star"
+                                                        ],
+                                                        [
+                                                            "moon",
+                                                            "luna",
+                                                            "🌙",
+                                                            "Seen at night"
+                                                        ],
+                                                        [
+                                                            "cloud",
+                                                            "nube",
+                                                            "☁️",
+                                                            "Floating in the sky"
+                                                        ],
+                                                        [
+                                                            "rain",
+                                                            "lluvia",
+                                                            "🌧️",
+                                                            "Water from the sky"
+                                                        ],
+                                                        [
+                                                            "wind",
+                                                            "viento",
+                                                            "💨",
+                                                            "Moving air"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "sun",
+                                                                 "sol",
+                                                                 "☀️",
+                                                                 "Bright star seen in daytime"
+                                                             ],
+                                                             [
+                                                                 "rain",
+                                                                 "lluvia",
+                                                                 "🌧️",
+                                                                 "Water that falls from clouds"
+                                                             ],
+                                                             [
+                                                                 "cloud",
+                                                                 "nube",
+                                                                 "☁️",
+                                                                 "Visible mass in the sky"
+                                                             ],
+                                                             [
+                                                                 "wind",
+                                                                 "viento",
+                                                                 "💨",
+                                                                 "Moving air"
+                                                             ],
+                                                             [
+                                                                 "snow",
+                                                                 "nieve",
+                                                                 "❄️",
+                                                                 "Frozen white weather"
+                                                             ],
+                                                             [
+                                                                 "storm",
+                                                                 "tormenta",
+                                                                 "⛈️",
+                                                                 "Strong weather with rain and wind"
+                                                             ],
+                                                             [
+                                                                 "rainbow",
+                                                                 "arcoiris",
+                                                                 "🌈",
+                                                                 "Colors in the sky after rain"
+                                                             ],
+                                                             [
+                                                                 "thunder",
+                                                                 "trueno",
+                                                                 "⚡",
+                                                                 "Loud sound during a storm"
+                                                             ],
+                                                             [
+                                                                 "fog",
+                                                                 "niebla",
+                                                                 "🌫️",
+                                                                 "Cloud close to the ground"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Wild Friends",
+                                          "focus":  "Animals and creatures",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "lion",
+                                                            "leon",
+                                                            "🦁",
+                                                            "King of the jungle"
+                                                        ],
+                                                        [
+                                                            "turtle",
+                                                            "tortuga",
+                                                            "🐢",
+                                                            "Animal with a shell"
+                                                        ],
+                                                        [
+                                                            "bee",
+                                                            "abeja",
+                                                            "🐝",
+                                                            "Makes honey"
+                                                        ],
+                                                        [
+                                                            "fox",
+                                                            "zorro",
+                                                            "🦊",
+                                                            "Orange wild animal"
+                                                        ],
+                                                        [
+                                                            "dolphin",
+                                                            "delfin",
+                                                            "🐬",
+                                                            "Smart sea animal"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "bird",
+                                                                 "pajaro",
+                                                                 "🐦",
+                                                                 "Animal with wings"
+                                                             ],
+                                                             [
+                                                                 "dog",
+                                                                 "perro",
+                                                                 "🐶",
+                                                                 "Common pet animal"
+                                                             ],
+                                                             [
+                                                                 "cat",
+                                                                 "gato",
+                                                                 "🐱",
+                                                                 "Small pet with whiskers"
+                                                             ],
+                                                             [
+                                                                 "fish",
+                                                                 "pez",
+                                                                 "🐟",
+                                                                 "Animal that lives in water"
+                                                             ],
+                                                             [
+                                                                 "horse",
+                                                                 "caballo",
+                                                                 "🐴",
+                                                                 "Large animal used for riding"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Earth Scale",
+                                          "focus":  "Land and seasonal change",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "season",
+                                                            "estacion",
+                                                            "🍂",
+                                                            "Part of the year"
+                                                        ],
+                                                        [
+                                                            "flower",
+                                                            "flor",
+                                                            "🌸",
+                                                            "Colorful plant"
+                                                        ],
+                                                        [
+                                                            "tree",
+                                                            "arbol",
+                                                            "🌳",
+                                                            "Tall plant with trunk"
+                                                        ],
+                                                        [
+                                                            "ocean",
+                                                            "oceano",
+                                                            "🌊",
+                                                            "Huge salt water"
+                                                        ],
+                                                        [
+                                                            "volcano",
+                                                            "volcan",
+                                                            "🌋",
+                                                            "Mountain with fire inside"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "beach",
+                                                                 "playa",
+                                                                 "🏖️",
+                                                                 "Sandy place by the sea"
+                                                             ],
+                                                             [
+                                                                 "desert",
+                                                                 "desierto",
+                                                                 "🏜️",
+                                                                 "Very dry land"
+                                                             ],
+                                                             [
+                                                                 "island",
+                                                                 "isla",
+                                                                 "🏝️",
+                                                                 "Land surrounded by water"
+                                                             ],
+                                                             [
+                                                                 "season",
+                                                                 "estacion",
+                                                                 "🍂",
+                                                                 "Part of the year with typical weather"
+                                                             ],
+                                                             [
+                                                                 "spring",
+                                                                 "primavera",
+                                                                 "🌱",
+                                                                 "Season of new plant growth"
+                                                             ],
+                                                             [
+                                                                 "autumn",
+                                                                 "otoño",
+                                                                 "🍂",
+                                                                 "Season after summer"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "culture-leisure",
+                       "title":  "Culture \u0026 Leisure",
+                       "summary":  "Fun, sports and creative expression.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Free Time",
+                                          "focus":  "Leisure starters",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "game",
+                                                            "juego",
+                                                            "🎮",
+                                                            "Activity with rules"
+                                                        ],
+                                                        [
+                                                            "music",
+                                                            "musica",
+                                                            "🎵",
+                                                            "Organized sound"
+                                                        ],
+                                                        [
+                                                            "dance",
+                                                            "bailar",
+                                                            "💃",
+                                                            "Move to music"
+                                                        ],
+                                                        [
+                                                            "movie",
+                                                            "pelicula",
+                                                            "🎬",
+                                                            "Story on screen"
+                                                        ],
+                                                        [
+                                                            "art",
+                                                            "arte",
+                                                            "🎨",
+                                                            "Creative expression"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "movie",
+                                                                 "pelicula",
+                                                                 "🎬",
+                                                                 "Story shown on a screen"
+                                                             ],
+                                                             [
+                                                                 "game",
+                                                                 "juego",
+                                                                 "🎮",
+                                                                 "Activity done for fun"
+                                                             ],
+                                                             [
+                                                                 "book",
+                                                                 "libro",
+                                                                 "📚",
+                                                                 "Something you read for pleasure"
+                                                             ],
+                                                             [
+                                                                 "music",
+                                                                 "musica",
+                                                                 "🎵",
+                                                                 "Sound organized with rhythm"
+                                                             ],
+                                                             [
+                                                                 "dance",
+                                                                 "danza",
+                                                                 "💃",
+                                                                 "Movement performed to music"
+                                                             ],
+                                                             [
+                                                                 "theater",
+                                                                 "teatro",
+                                                                 "🎭",
+                                                                 "Place for plays and performances"
+                                                             ],
+                                                             [
+                                                                 "museum",
+                                                                 "museo",
+                                                                 "🏛️",
+                                                                 "Place with art and history"
+                                                             ],
+                                                             [
+                                                                 "drawing",
+                                                                 "dibujo",
+                                                                 "✏️",
+                                                                 "Making pictures with a pencil"
+                                                             ],
+                                                             [
+                                                                 "singing",
+                                                                 "cantar",
+                                                                 "🎤",
+                                                                 "Making music with your voice"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Sport Pulse",
+                                          "focus":  "Play and competition",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "soccer",
+                                                            "futbol",
+                                                            "⚽",
+                                                            "Popular field sport"
+                                                        ],
+                                                        [
+                                                            "basketball",
+                                                            "baloncesto",
+                                                            "🏀",
+                                                            "Sport with hoops"
+                                                        ],
+                                                        [
+                                                            "tennis",
+                                                            "tenis",
+                                                            "🎾",
+                                                            "Sport with rackets"
+                                                        ],
+                                                        [
+                                                            "team",
+                                                            "equipo",
+                                                            "🧑‍🤝‍🧑",
+                                                            "People working together"
+                                                        ],
+                                                        [
+                                                            "score",
+                                                            "marcador",
+                                                            "🏆",
+                                                            "Points in a game"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "team",
+                                                                 "equipo",
+                                                                 "🧑‍🤝‍🧑",
+                                                                 "Group playing together"
+                                                             ],
+                                                             [
+                                                                 "goal",
+                                                                 "gol",
+                                                                 "🎯",
+                                                                 "Point scored in a sport"
+                                                             ],
+                                                             [
+                                                                 "ball",
+                                                                 "pelota",
+                                                                 "⚽",
+                                                                 "Round object used in games"
+                                                             ],
+                                                             [
+                                                                 "player",
+                                                                 "jugador",
+                                                                 "🏃",
+                                                                 "Person taking part in a game"
+                                                             ],
+                                                             [
+                                                                 "score",
+                                                                 "marcador",
+                                                                 "🏆",
+                                                                 "Result of a match"
+                                                             ],
+                                                             [
+                                                                 "referee",
+                                                                 "arbitro",
+                                                                 "🧑‍⚖️",
+                                                                 "Person who controls the rules"
+                                                             ],
+                                                             [
+                                                                 "stadium",
+                                                                 "estadio",
+                                                                 "🏟️",
+                                                                 "Large place for sports events"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Creative Peak",
+                                          "focus":  "Performance and events",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "guitar",
+                                                            "guitarra",
+                                                            "🎸",
+                                                            "String instrument"
+                                                        ],
+                                                        [
+                                                            "camera",
+                                                            "camara",
+                                                            "📷",
+                                                            "Takes pictures"
+                                                        ],
+                                                        [
+                                                            "story",
+                                                            "historia",
+                                                            "📖",
+                                                            "Tells events"
+                                                        ],
+                                                        [
+                                                            "festival",
+                                                            "festival",
+                                                            "🎪",
+                                                            "Big cultural event"
+                                                        ],
+                                                        [
+                                                            "performance",
+                                                            "presentacion",
+                                                            "🎭",
+                                                            "Live artistic act"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "stage",
+                                                                 "escenario",
+                                                                 "🎭",
+                                                                 "Place where people perform"
+                                                             ],
+                                                             [
+                                                                 "audience",
+                                                                 "audiencia",
+                                                                 "👏",
+                                                                 "People watching a show"
+                                                             ],
+                                                             [
+                                                                 "festival",
+                                                                 "festival",
+                                                                 "🎪",
+                                                                 "Large cultural event"
+                                                             ],
+                                                             [
+                                                                 "art",
+                                                                 "arte",
+                                                                 "🎨",
+                                                                 "Creative visual expression"
+                                                             ],
+                                                             [
+                                                                 "song",
+                                                                 "cancion",
+                                                                 "🎤",
+                                                                 "Piece of music you sing"
+                                                             ],
+                                                             [
+                                                                 "painting",
+                                                                 "pintura",
+                                                                 "🖼️",
+                                                                 "Art made with color on a surface"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "tools-objects",
+                       "title":  "Tools \u0026 Objects",
+                       "summary":  "Useful tools, home objects and material words.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Useful Basics",
+                                          "focus":  "Simple objects",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "cup",
+                                                            "taza",
+                                                            "☕",
+                                                            "Used for drinking"
+                                                        ],
+                                                        [
+                                                            "plate",
+                                                            "plato",
+                                                            "🍽️",
+                                                            "Used for food"
+                                                        ],
+                                                        [
+                                                            "map",
+                                                            "mapa",
+                                                            "🗺️",
+                                                            "Shows places"
+                                                        ],
+                                                        [
+                                                            "clock",
+                                                            "reloj",
+                                                            "⏰",
+                                                            "Shows time"
+                                                        ],
+                                                        [
+                                                            "lamp",
+                                                            "lampara",
+                                                            "💡",
+                                                            "Gives light"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "cup",
+                                                                 "taza",
+                                                                 "☕",
+                                                                 "Used for drinking"
+                                                             ],
+                                                             [
+                                                                 "box",
+                                                                 "caja",
+                                                                 "📦",
+                                                                 "Container for objects"
+                                                             ],
+                                                             [
+                                                                 "lamp",
+                                                                 "lampara",
+                                                                 "💡",
+                                                                 "Object that gives light"
+                                                             ],
+                                                             [
+                                                                 "clock",
+                                                                 "reloj",
+                                                                 "⏰",
+                                                                 "Shows the time"
+                                                             ],
+                                                             [
+                                                                 "mirror",
+                                                                 "espejo",
+                                                                 "🪞",
+                                                                 "Reflects what is in front of it"
+                                                             ],
+                                                             [
+                                                                 "spoon",
+                                                                 "cuchara",
+                                                                 "🥄",
+                                                                 "Tool used to eat or serve food"
+                                                             ],
+                                                             [
+                                                                 "fork",
+                                                                 "tenedor",
+                                                                 "🍴",
+                                                                 "Tool with points for eating"
+                                                             ],
+                                                             [
+                                                                 "key",
+                                                                 "llave",
+                                                                 "🗝️",
+                                                                 "Used to open a lock"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Tool Bench",
+                                          "focus":  "Practical tools",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "hammer",
+                                                            "martillo",
+                                                            "🔨",
+                                                            "Hits nails"
+                                                        ],
+                                                        [
+                                                            "rope",
+                                                            "cuerda",
+                                                            "🪢",
+                                                            "Long thick string"
+                                                        ],
+                                                        [
+                                                            "ladder",
+                                                            "escalera",
+                                                            "🪜",
+                                                            "Used to go up"
+                                                        ],
+                                                        [
+                                                            "shovel",
+                                                            "pala",
+                                                            "🪏",
+                                                            "Used to dig"
+                                                        ],
+                                                        [
+                                                            "brush",
+                                                            "cepillo",
+                                                            "🖌️",
+                                                            "Used to paint or clean"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "hammer",
+                                                                 "martillo",
+                                                                 "🔨",
+                                                                 "Tool used to hit nails"
+                                                             ],
+                                                             [
+                                                                 "scissors",
+                                                                 "tijeras",
+                                                                 "✂️",
+                                                                 "Tool used for cutting"
+                                                             ],
+                                                             [
+                                                                 "brush",
+                                                                 "brocha",
+                                                                 "🖌️",
+                                                                 "Tool used to paint or clean"
+                                                             ],
+                                                             [
+                                                                 "screwdriver",
+                                                                 "destornillador",
+                                                                 "🪛",
+                                                                 "Tool used for screws"
+                                                             ],
+                                                             [
+                                                                 "shovel",
+                                                                 "pala",
+                                                                 "🪏",
+                                                                 "Tool used to dig"
+                                                             ],
+                                                             [
+                                                                 "wrench",
+                                                                 "llave inglesa",
+                                                                 "🔧",
+                                                                 "Tool for turning bolts"
+                                                             ],
+                                                             [
+                                                                 "drill",
+                                                                 "taladro",
+                                                                 "🛠️",
+                                                                 "Tool used to make holes"
+                                                             ],
+                                                             [
+                                                                 "tape measure",
+                                                                 "cinta metrica",
+                                                                 "📏",
+                                                                 "Tool used to measure length"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Material Lab",
+                                          "focus":  "Object language",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "metal",
+                                                            "metal",
+                                                            "⚙️",
+                                                            "Hard shiny material"
+                                                        ],
+                                                        [
+                                                            "wood",
+                                                            "madera",
+                                                            "🪵",
+                                                            "Material from trees"
+                                                        ],
+                                                        [
+                                                            "glass",
+                                                            "vidrio",
+                                                            "🪟",
+                                                            "Transparent material"
+                                                        ],
+                                                        [
+                                                            "button",
+                                                            "botón",
+                                                            "🔘",
+                                                            "Small press control"
+                                                        ],
+                                                        [
+                                                            "machine",
+                                                            "máquina",
+                                                            "⚙️",
+                                                            "Mechanical device"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "wood",
+                                                                 "madera",
+                                                                 "🪵",
+                                                                 "Material from trees"
+                                                             ],
+                                                             [
+                                                                 "metal",
+                                                                 "metal",
+                                                                 "⚙️",
+                                                                 "Hard shiny material"
+                                                             ],
+                                                             [
+                                                                 "glass",
+                                                                 "vidrio",
+                                                                 "🪟",
+                                                                 "Clear fragile material"
+                                                             ],
+                                                             [
+                                                                 "plastic",
+                                                                 "plastico",
+                                                                 "🧴",
+                                                                 "Light synthetic material"
+                                                             ],
+                                                             [
+                                                                 "paper",
+                                                                 "papel",
+                                                                 "📄",
+                                                                 "Thin material for writing"
+                                                             ],
+                                                             [
+                                                                 "stone",
+                                                                 "piedra",
+                                                                 "🪨",
+                                                                 "Hard natural material"
+                                                             ],
+                                                             [
+                                                                 "fabric",
+                                                                 "tela",
+                                                                 "🧵",
+                                                                 "Soft material used for clothes"
+                                                             ],
+                                                             [
+                                                                 "clay",
+                                                                 "arcilla",
+                                                                 "🟤",
+                                                                 "Soft earth used to shape objects"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "technology",
+                       "title":  "Technology",
+                       "summary":  "Devices, digital tools and future-facing vocabulary.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Device Deck",
+                                          "focus":  "Modern hardware",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "phone",
+                                                            "telefono",
+                                                            "📱",
+                                                            "Portable communication device"
+                                                        ],
+                                                        [
+                                                            "laptop",
+                                                            "portatil",
+                                                            "💻",
+                                                            "Foldable computer"
+                                                        ],
+                                                        [
+                                                            "screen",
+                                                            "pantalla",
+                                                            "🖥️",
+                                                            "Visual display"
+                                                        ],
+                                                        [
+                                                            "speaker",
+                                                            "altavoz",
+                                                            "🔊",
+                                                            "Makes sound"
+                                                        ],
+                                                        [
+                                                            "keyboard",
+                                                            "teclado",
+                                                            "⌨️",
+                                                            "Type on it"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "screen",
+                                                                 "pantalla",
+                                                                 "🖥️",
+                                                                 "Shows digital information"
+                                                             ],
+                                                             [
+                                                                 "keyboard",
+                                                                 "teclado",
+                                                                 "⌨️",
+                                                                 "Used to type"
+                                                             ],
+                                                             [
+                                                                 "charger",
+                                                                 "cargador",
+                                                                 "🔌",
+                                                                 "Gives power to a device"
+                                                             ],
+                                                             [
+                                                                 "camera",
+                                                                 "camara",
+                                                                 "📷",
+                                                                 "Used to take photos"
+                                                             ],
+                                                             [
+                                                                 "mouse",
+                                                                 "raton",
+                                                                 "🖱️",
+                                                                 "Small device to control a computer"
+                                                             ],
+                                                             [
+                                                                 "tablet",
+                                                                 "tableta",
+                                                                 "📱",
+                                                                 "Flat touchscreen device"
+                                                             ],
+                                                             [
+                                                                 "smartwatch",
+                                                                 "reloj inteligente",
+                                                                 "⌚",
+                                                                 "Watch with digital functions"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Digital Trail",
+                                          "focus":  "Online words",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "internet",
+                                                            "internet",
+                                                            "🌐",
+                                                            "Global digital network"
+                                                        ],
+                                                        [
+                                                            "message",
+                                                            "mensaje",
+                                                            "💬",
+                                                            "Digital text or note"
+                                                        ],
+                                                        [
+                                                            "video",
+                                                            "video",
+                                                            "🎥",
+                                                            "Moving images"
+                                                        ],
+                                                        [
+                                                            "battery",
+                                                            "bateria",
+                                                            "🔋",
+                                                            "Stores energy"
+                                                        ],
+                                                        [
+                                                            "charger",
+                                                            "cargador",
+                                                            "🔌",
+                                                            "Gives power to devices"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "internet",
+                                                                 "internet",
+                                                                 "🌐",
+                                                                 "Global digital network"
+                                                             ],
+                                                             [
+                                                                 "app",
+                                                                 "aplicacion",
+                                                                 "📲",
+                                                                 "Software for a device"
+                                                             ],
+                                                             [
+                                                                 "email",
+                                                                 "correo",
+                                                                 "📧",
+                                                                 "Digital letter sent online"
+                                                             ],
+                                                             [
+                                                                 "password",
+                                                                 "contraseña",
+                                                                 "🔐",
+                                                                 "Secret word for access"
+                                                             ],
+                                                             [
+                                                                 "website",
+                                                                 "sitio web",
+                                                                 "🖥️",
+                                                                 "Page or place on the internet"
+                                                             ],
+                                                             [
+                                                                 "file",
+                                                                 "archivo",
+                                                                 "📄",
+                                                                 "Digital document stored on a device"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Future Lab",
+                                          "focus":  "Advanced tech concepts",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "robot",
+                                                            "robot",
+                                                            "🤖",
+                                                            "Programmable machine"
+                                                        ],
+                                                        [
+                                                            "data",
+                                                            "datos",
+                                                            "📊",
+                                                            "Digital information"
+                                                        ],
+                                                        [
+                                                            "network",
+                                                            "red",
+                                                            "🖧",
+                                                            "Connected system"
+                                                        ],
+                                                        [
+                                                            "digital",
+                                                            "digital",
+                                                            "💻",
+                                                            "Based on electronics"
+                                                        ],
+                                                        [
+                                                            "innovation",
+                                                            "innovacion",
+                                                            "🚀",
+                                                            "New useful idea"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "robot",
+                                                                 "robot",
+                                                                 "🤖",
+                                                                 "Machine that acts automatically"
+                                                             ],
+                                                             [
+                                                                 "data",
+                                                                 "datos",
+                                                                 "📊",
+                                                                 "Information used by systems"
+                                                             ],
+                                                             [
+                                                                 "storage",
+                                                                 "almacenamiento",
+                                                                 "💾",
+                                                                 "Space where files are kept"
+                                                             ],
+                                                             [
+                                                                 "update",
+                                                                 "actualizar",
+                                                                 "⬆️",
+                                                                 "Bring something to a newer version"
+                                                             ],
+                                                             [
+                                                                 "innovation",
+                                                                 "innovacion",
+                                                                 "🚀",
+                                                                 "New useful technological idea"
+                                                             ],
+                                                             [
+                                                                 "code",
+                                                                 "codigo",
+                                                                 "💻",
+                                                                 "Instructions written for computers"
+                                                             ],
+                                                             [
+                                                                 "cloud",
+                                                                 "nube digital",
+                                                                 "☁️",
+                                                                 "Online storage and services"
+                                                             ],
+                                                             [
+                                                                 "chip",
+                                                                 "chip",
+                                                                 "🔌",
+                                                                 "Small component inside devices"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   },
+                   {
+                       "id":  "concepts-academic",
+                       "title":  "Concepts \u0026 Academic",
+                       "summary":  "Qualities, comparisons and reasoning vocabulary.",
+                       "stages":  [
+                                      {
+                                          "id":  1,
+                                          "name":  "Size and Time",
+                                          "focus":  "Core comparison words",
+                                          "points":  120,
+                                          "terms":  [
+                                                        [
+                                                            "big",
+                                                            "grande",
+                                                            "📦",
+                                                            "Large size"
+                                                        ],
+                                                        [
+                                                            "small",
+                                                            "pequeño",
+                                                            "🔹",
+                                                            "Little size"
+                                                        ],
+                                                        [
+                                                            "long",
+                                                            "largo",
+                                                            "📏",
+                                                            "Great length"
+                                                        ],
+                                                        [
+                                                            "short",
+                                                            "corto",
+                                                            "📐",
+                                                            "Small length"
+                                                        ],
+                                                        [
+                                                            "early",
+                                                            "temprano",
+                                                            "⏰",
+                                                            "Before expected time"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "early",
+                                                                 "temprano",
+                                                                 "⏰",
+                                                                 "Before the usual time"
+                                                             ],
+                                                             [
+                                                                 "late",
+                                                                 "tarde",
+                                                                 "⌛",
+                                                                 "After the expected time"
+                                                             ],
+                                                             [
+                                                                 "near",
+                                                                 "cerca",
+                                                                 "📍",
+                                                                 "At a short distance"
+                                                             ],
+                                                             [
+                                                                 "far",
+                                                                 "lejos",
+                                                                 "🛰️",
+                                                                 "At a long distance"
+                                                             ],
+                                                             [
+                                                                 "equal",
+                                                                 "igual",
+                                                                 "⚖️",
+                                                                 "Exactly the same in value"
+                                                             ],
+                                                             [
+                                                                 "minute",
+                                                                 "minuto",
+                                                                 "⏱️",
+                                                                 "A short unit of time"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  2,
+                                          "name":  "Quality Markers",
+                                          "focus":  "Descriptive ideas",
+                                          "points":  160,
+                                          "terms":  [
+                                                        [
+                                                            "clean",
+                                                            "limpio",
+                                                            "🧼",
+                                                            "Not dirty"
+                                                        ],
+                                                        [
+                                                            "dirty",
+                                                            "sucio",
+                                                            "🧽",
+                                                            "Not clean"
+                                                        ],
+                                                        [
+                                                            "bright",
+                                                            "brillante",
+                                                            "✨",
+                                                            "Full of light"
+                                                        ],
+                                                        [
+                                                            "dark",
+                                                            "oscuro",
+                                                            "🌑",
+                                                            "Without much light"
+                                                        ],
+                                                        [
+                                                            "quiet",
+                                                            "silencioso",
+                                                            "🤫",
+                                                            "Low sound"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "simple",
+                                                                 "simple",
+                                                                 "🧩",
+                                                                 "Easy to understand"
+                                                             ],
+                                                             [
+                                                                 "complex",
+                                                                 "complejo",
+                                                                 "🧠",
+                                                                 "Made of many connected parts"
+                                                             ],
+                                                             [
+                                                                 "bright",
+                                                                 "brillante",
+                                                                 "✨",
+                                                                 "Full of light"
+                                                             ],
+                                                             [
+                                                                 "dark",
+                                                                 "oscuro",
+                                                                 "🌑",
+                                                                 "With little or no light"
+                                                             ],
+                                                             [
+                                                                 "quiet",
+                                                                 "silencioso",
+                                                                 "🤫",
+                                                                 "Without much sound"
+                                                             ],
+                                                             [
+                                                                 "heavy",
+                                                                 "pesado",
+                                                                 "🏋️",
+                                                                 "Has a lot of weight"
+                                                             ],
+                                                             [
+                                                                 "light",
+                                                                 "ligero",
+                                                                 "🪶",
+                                                                 "Has little weight"
+                                                             ],
+                                                             [
+                                                                 "sharp",
+                                                                 "afilado",
+                                                                 "🔺",
+                                                                 "Has a fine cutting edge"
+                                                             ]
+                                                         ]
+                                      },
+                                      {
+                                          "id":  3,
+                                          "name":  "Reason Path",
+                                          "focus":  "Logic and relation",
+                                          "points":  220,
+                                          "terms":  [
+                                                        [
+                                                            "compare",
+                                                            "comparar",
+                                                            "⚖️",
+                                                            "Look at differences and similarities"
+                                                        ],
+                                                        [
+                                                            "reason",
+                                                            "razón",
+                                                            "🧠",
+                                                            "Cause or explanation"
+                                                        ],
+                                                        [
+                                                            "result",
+                                                            "resultado",
+                                                            "🏁",
+                                                            "What comes after an action"
+                                                        ],
+                                                        [
+                                                            "inside",
+                                                            "dentro",
+                                                            "📥",
+                                                            "In the interior"
+                                                        ],
+                                                        [
+                                                            "outside",
+                                                            "fuera",
+                                                            "📤",
+                                                            "In the exterior"
+                                                        ]
+                                                    ],
+                                          "extraTerms":  [
+                                                             [
+                                                                 "cause",
+                                                                 "causa",
+                                                                 "🧠",
+                                                                 "Why something happens"
+                                                             ],
+                                                             [
+                                                                 "effect",
+                                                                 "efecto",
+                                                                 "🎯",
+                                                                 "What happens after a cause"
+                                                             ],
+                                                             [
+                                                                 "proof",
+                                                                 "prueba",
+                                                                 "📚",
+                                                                 "Something that supports an idea"
+                                                             ],
+                                                             [
+                                                                 "relation",
+                                                                 "relacion",
+                                                                 "🔗",
+                                                                 "Connection between two ideas"
+                                                             ],
+                                                             [
+                                                                 "idea",
+                                                                 "idea",
+                                                                 "💡",
+                                                                 "Thought or concept in the mind"
+                                                             ]
+                                                         ]
+                                      }
+                                  ]
+                   }
+               ]
+}
+;
+window.__EVEREST_LIBRARY_DATA__ = {
+    "entries":  [
+                    {
+                        "theme":  "basic-communication",
+                        "term":  "greet",
+                        "type":  "verb",
+                        "meaning":  "say hello or welcome someone",
+                        "example":  "Greet your partner before the round begins.",
+                        "tip":  "Strong openings make conversations easier.",
+                        "emoji":  "🤝"
+                    },
+                    {
+                        "theme":  "basic-communication",
+                        "term":  "reply",
+                        "type":  "verb",
+                        "meaning":  "answer after someone speaks",
+                        "example":  "Reply with a short clear sentence.",
+                        "tip":  "Quick replies build confidence.",
+                        "emoji":  "💬"
+                    },
+                    {
+                        "theme":  "basic-communication",
+                        "term":  "introduce",
+                        "type":  "verb",
+                        "meaning":  "tell someone your name or present a person",
+                        "example":  "Introduce yourself before the activity starts.",
+                        "tip":  "Useful in first meetings.",
+                        "emoji":  "👋"
+                    },
+                    {
+                        "theme":  "basic-communication",
+                        "term":  "conversation",
+                        "type":  "noun",
+                        "meaning":  "a talk between two or more people",
+                        "example":  "A good conversation starts with a simple hello.",
+                        "tip":  "Think of turns, questions and replies.",
+                        "emoji":  "🗣️"
+                    },
+                    {
+                        "theme":  "grammar-language",
+                        "term":  "compare",
+                        "type":  "verb",
+                        "meaning":  "look at two things and notice differences",
+                        "example":  "Compare the two words before you choose.",
+                        "tip":  "Useful for adjectives and logic.",
+                        "emoji":  "⚖️"
+                    },
+                    {
+                        "theme":  "grammar-language",
+                        "term":  "sequence",
+                        "type":  "noun",
+                        "meaning":  "an order of steps",
+                        "example":  "First, listen. Then, answer.",
+                        "tip":  "Words like before and after show sequence.",
+                        "emoji":  "🪜"
+                    },
+                    {
+                        "theme":  "grammar-language",
+                        "term":  "connector",
+                        "type":  "noun",
+                        "meaning":  "a word that links ideas together",
+                        "example":  "Because is a connector that gives a reason.",
+                        "tip":  "Connectors make speaking smoother.",
+                        "emoji":  "🔗"
+                    },
+                    {
+                        "theme":  "grammar-language",
+                        "term":  "pattern",
+                        "type":  "noun",
+                        "meaning":  "a repeated form or structure",
+                        "example":  "This sentence pattern uses subject plus verb.",
+                        "tip":  "Grammar becomes easier when you notice patterns.",
+                        "emoji":  "🧩"
+                    },
+                    {
+                        "theme":  "human-body-identity",
+                        "term":  "identity",
+                        "type":  "noun",
+                        "meaning":  "who a person is",
+                        "example":  "Your identity card shows your name and age.",
+                        "tip":  "Useful when speaking about yourself.",
+                        "emoji":  "✨"
+                    },
+                    {
+                        "theme":  "human-body-identity",
+                        "term":  "emotion",
+                        "type":  "noun",
+                        "meaning":  "a feeling like joy or anger",
+                        "example":  "Happy is a positive emotion.",
+                        "tip":  "Link emotions to facial expressions.",
+                        "emoji":  "😊"
+                    },
+                    {
+                        "theme":  "human-body-identity",
+                        "term":  "health",
+                        "type":  "noun",
+                        "meaning":  "the condition of your body and mind",
+                        "example":  "Sleep and water are important for good health.",
+                        "tip":  "Use it often with body and habits.",
+                        "emoji":  "🩺"
+                    },
+                    {
+                        "theme":  "human-body-identity",
+                        "term":  "personality",
+                        "type":  "noun",
+                        "meaning":  "the way someone usually thinks and acts",
+                        "example":  "Her personality is calm and kind.",
+                        "tip":  "Useful for describing people.",
+                        "emoji":  "✨"
+                    },
+                    {
+                        "theme":  "personal-social-life",
+                        "term":  "routine",
+                        "type":  "noun",
+                        "meaning":  "the usual things you do every day",
+                        "example":  "Breakfast is part of my morning routine.",
+                        "tip":  "Daily life words sound better in sequences.",
+                        "emoji":  "🗓️"
+                    },
+                    {
+                        "theme":  "personal-social-life",
+                        "term":  "celebrate",
+                        "type":  "verb",
+                        "meaning":  "do something special for an event",
+                        "example":  "We celebrate birthdays with cake.",
+                        "tip":  "Use it with events and achievements.",
+                        "emoji":  "🎉"
+                    },
+                    {
+                        "theme":  "personal-social-life",
+                        "term":  "neighbor",
+                        "type":  "noun",
+                        "meaning":  "a person who lives near you",
+                        "example":  "My neighbor always says good morning.",
+                        "tip":  "Useful for home and community topics.",
+                        "emoji":  "🏘️"
+                    },
+                    {
+                        "theme":  "personal-social-life",
+                        "term":  "invite",
+                        "type":  "verb",
+                        "meaning":  "ask someone to join you",
+                        "example":  "Invite your friend to the weekend party.",
+                        "tip":  "Common in social English.",
+                        "emoji":  "📩"
+                    },
+                    {
+                        "theme":  "education-work",
+                        "term":  "lesson",
+                        "type":  "noun",
+                        "meaning":  "a unit of teaching",
+                        "example":  "Today\u0027s lesson is about food words.",
+                        "tip":  "A lesson can be short but focused.",
+                        "emoji":  "📘"
+                    },
+                    {
+                        "theme":  "education-work",
+                        "term":  "career",
+                        "type":  "noun",
+                        "meaning":  "the professional path of a person",
+                        "example":  "A doctor may choose a medical career.",
+                        "tip":  "Use it when speaking about the future.",
+                        "emoji":  "🧭"
+                    },
+                    {
+                        "theme":  "education-work",
+                        "term":  "assignment",
+                        "type":  "noun",
+                        "meaning":  "a task given by a teacher or manager",
+                        "example":  "Finish the assignment before tomorrow.",
+                        "tip":  "Useful at school and work.",
+                        "emoji":  "📄"
+                    },
+                    {
+                        "theme":  "education-work",
+                        "term":  "training",
+                        "type":  "noun",
+                        "meaning":  "practice that improves skill for a job or task",
+                        "example":  "Training helps new workers feel confident.",
+                        "tip":  "Connect it with growth and improvement.",
+                        "emoji":  "🛠️"
+                    },
+                    {
+                        "theme":  "places-environment",
+                        "term":  "landscape",
+                        "type":  "noun",
+                        "meaning":  "the visible features of an area",
+                        "example":  "The mountain landscape looks cold and high.",
+                        "tip":  "Useful for nature descriptions.",
+                        "emoji":  "🏔️"
+                    },
+                    {
+                        "theme":  "places-environment",
+                        "term":  "neighborhood",
+                        "type":  "noun",
+                        "meaning":  "the area where people live near each other",
+                        "example":  "My neighborhood has a park and a market.",
+                        "tip":  "Good for talking about home and routes.",
+                        "emoji":  "🏘️"
+                    },
+                    {
+                        "theme":  "places-environment",
+                        "term":  "bridge",
+                        "type":  "noun",
+                        "meaning":  "a structure that goes over water or a road",
+                        "example":  "The bridge connects the two sides of the town.",
+                        "tip":  "Common in city and travel topics.",
+                        "emoji":  "🌉"
+                    },
+                    {
+                        "theme":  "places-environment",
+                        "term":  "valley",
+                        "type":  "noun",
+                        "meaning":  "low land between hills or mountains",
+                        "example":  "Clouds covered the valley this morning.",
+                        "tip":  "Pairs well with mountain vocabulary.",
+                        "emoji":  "🏞️"
+                    },
+                    {
+                        "theme":  "movement-navigation",
+                        "term":  "route",
+                        "type":  "noun",
+                        "meaning":  "the path from one place to another",
+                        "example":  "This route takes us to the station.",
+                        "tip":  "Maps and routes often appear together.",
+                        "emoji":  "🗺️"
+                    },
+                    {
+                        "theme":  "movement-navigation",
+                        "term":  "arrive",
+                        "type":  "verb",
+                        "meaning":  "reach a place",
+                        "example":  "We arrive at school at eight.",
+                        "tip":  "The opposite idea is depart or leave.",
+                        "emoji":  "📍"
+                    },
+                    {
+                        "theme":  "movement-navigation",
+                        "term":  "direction",
+                        "type":  "noun",
+                        "meaning":  "the way you should go",
+                        "example":  "Ask for directions before you walk alone.",
+                        "tip":  "Essential for navigation English.",
+                        "emoji":  "🧭"
+                    },
+                    {
+                        "theme":  "movement-navigation",
+                        "term":  "signal",
+                        "type":  "noun",
+                        "meaning":  "a sign or light that gives information",
+                        "example":  "The traffic signal changed to green.",
+                        "tip":  "Useful in transport vocabulary.",
+                        "emoji":  "🚦"
+                    },
+                    {
+                        "theme":  "shopping-daily-life",
+                        "term":  "receipt",
+                        "type":  "noun",
+                        "meaning":  "a paper that proves a purchase",
+                        "example":  "Keep the receipt after you buy the book.",
+                        "tip":  "Great word for real-life shopping English.",
+                        "emoji":  "🧾"
+                    },
+                    {
+                        "theme":  "shopping-daily-life",
+                        "term":  "delivery",
+                        "type":  "noun",
+                        "meaning":  "bringing a product to someone",
+                        "example":  "The delivery arrives in the afternoon.",
+                        "tip":  "Modern daily English uses this a lot.",
+                        "emoji":  "📦"
+                    },
+                    {
+                        "theme":  "shopping-daily-life",
+                        "term":  "discount",
+                        "type":  "noun",
+                        "meaning":  "a lower price than usual",
+                        "example":  "This shirt has a twenty percent discount.",
+                        "tip":  "Very useful for shopping English.",
+                        "emoji":  "🏷️"
+                    },
+                    {
+                        "theme":  "shopping-daily-life",
+                        "term":  "customer",
+                        "type":  "noun",
+                        "meaning":  "a person who buys something",
+                        "example":  "The customer asked about the price.",
+                        "tip":  "Important in market conversations.",
+                        "emoji":  "🛍️"
+                    },
+                    {
+                        "theme":  "clothing-style",
+                        "term":  "outfit",
+                        "type":  "noun",
+                        "meaning":  "a full combination of clothes",
+                        "example":  "Her outfit is casual and bright.",
+                        "tip":  "Useful when combining colors and style.",
+                        "emoji":  "✨"
+                    },
+                    {
+                        "theme":  "clothing-style",
+                        "term":  "texture",
+                        "type":  "noun",
+                        "meaning":  "how a material feels",
+                        "example":  "The scarf has a soft texture.",
+                        "tip":  "Helpful for more advanced description.",
+                        "emoji":  "🧶"
+                    },
+                    {
+                        "theme":  "clothing-style",
+                        "term":  "fabric",
+                        "type":  "noun",
+                        "meaning":  "cloth material used to make clothes",
+                        "example":  "Cotton is a light fabric for hot days.",
+                        "tip":  "Useful when describing clothing quality.",
+                        "emoji":  "🪡"
+                    },
+                    {
+                        "theme":  "clothing-style",
+                        "term":  "accessory",
+                        "type":  "noun",
+                        "meaning":  "a small extra item worn with clothes",
+                        "example":  "A watch is a useful accessory.",
+                        "tip":  "Adds detail to style descriptions.",
+                        "emoji":  "💍"
+                    },
+                    {
+                        "theme":  "food-drinks",
+                        "term":  "ingredient",
+                        "type":  "noun",
+                        "meaning":  "one item used to make a dish",
+                        "example":  "Milk is an ingredient in the recipe.",
+                        "tip":  "Recipes always depend on ingredients.",
+                        "emoji":  "🥣"
+                    },
+                    {
+                        "theme":  "food-drinks",
+                        "term":  "flavor",
+                        "type":  "noun",
+                        "meaning":  "the taste of something",
+                        "example":  "This tea has a sweet flavor.",
+                        "tip":  "Use flavor for food and drinks opinions.",
+                        "emoji":  "😋"
+                    },
+                    {
+                        "theme":  "food-drinks",
+                        "term":  "menu",
+                        "type":  "noun",
+                        "meaning":  "a list of food and drinks available",
+                        "example":  "Look at the menu before you order.",
+                        "tip":  "Very practical restaurant English.",
+                        "emoji":  "📋"
+                    },
+                    {
+                        "theme":  "food-drinks",
+                        "term":  "portion",
+                        "type":  "noun",
+                        "meaning":  "an amount of food for one person",
+                        "example":  "That portion is large enough to share.",
+                        "tip":  "Good for talking about quantity.",
+                        "emoji":  "🍽️"
+                    },
+                    {
+                        "theme":  "nature-weather",
+                        "term":  "forecast",
+                        "type":  "noun",
+                        "meaning":  "a report about future weather",
+                        "example":  "The forecast says rain tomorrow.",
+                        "tip":  "Very useful with weather vocabulary.",
+                        "emoji":  "🌦️"
+                    },
+                    {
+                        "theme":  "nature-weather",
+                        "term":  "habitat",
+                        "type":  "noun",
+                        "meaning":  "the natural home of an animal",
+                        "example":  "The ocean is the dolphin\u0027s habitat.",
+                        "tip":  "Link animals with where they live.",
+                        "emoji":  "🐾"
+                    },
+                    {
+                        "theme":  "nature-weather",
+                        "term":  "storm",
+                        "type":  "noun",
+                        "meaning":  "bad weather with strong wind or rain",
+                        "example":  "The storm made the sky very dark.",
+                        "tip":  "Strong weather word for speaking practice.",
+                        "emoji":  "⛈️"
+                    },
+                    {
+                        "theme":  "nature-weather",
+                        "term":  "temperature",
+                        "type":  "noun",
+                        "meaning":  "how hot or cold something is",
+                        "example":  "The temperature dropped at night.",
+                        "tip":  "Essential for weather descriptions.",
+                        "emoji":  "🌡️"
+                    },
+                    {
+                        "theme":  "culture-leisure",
+                        "term":  "festival",
+                        "type":  "noun",
+                        "meaning":  "a large cultural celebration",
+                        "example":  "The city hosts a music festival every year.",
+                        "tip":  "Excellent word for culture topics.",
+                        "emoji":  "🎪"
+                    },
+                    {
+                        "theme":  "culture-leisure",
+                        "term":  "audience",
+                        "type":  "noun",
+                        "meaning":  "the people watching a performance",
+                        "example":  "The audience clapped after the song.",
+                        "tip":  "Pairs well with performance.",
+                        "emoji":  "👏"
+                    },
+                    {
+                        "theme":  "culture-leisure",
+                        "term":  "instrument",
+                        "type":  "noun",
+                        "meaning":  "a tool used to make music",
+                        "example":  "The guitar is a popular instrument.",
+                        "tip":  "Useful in music and arts topics.",
+                        "emoji":  "🎻"
+                    },
+                    {
+                        "theme":  "culture-leisure",
+                        "term":  "perform",
+                        "type":  "verb",
+                        "meaning":  "play music, act or present for people",
+                        "example":  "They perform on stage every weekend.",
+                        "tip":  "Connect it with audience and festival.",
+                        "emoji":  "🎤"
+                    },
+                    {
+                        "theme":  "tools-objects",
+                        "term":  "material",
+                        "type":  "noun",
+                        "meaning":  "what an object is made of",
+                        "example":  "Glass is the material of the bottle.",
+                        "tip":  "Use it to describe objects clearly.",
+                        "emoji":  "🧱"
+                    },
+                    {
+                        "theme":  "tools-objects",
+                        "term":  "function",
+                        "type":  "noun",
+                        "meaning":  "the job something is meant to do",
+                        "example":  "The function of a lamp is to give light.",
+                        "tip":  "Useful in technical descriptions.",
+                        "emoji":  "⚙️"
+                    },
+                    {
+                        "theme":  "tools-objects",
+                        "term":  "device",
+                        "type":  "noun",
+                        "meaning":  "an object made for a special purpose",
+                        "example":  "This device helps measure temperature.",
+                        "tip":  "Common in object descriptions.",
+                        "emoji":  "🔧"
+                    },
+                    {
+                        "theme":  "tools-objects",
+                        "term":  "repair",
+                        "type":  "verb",
+                        "meaning":  "fix something that is broken",
+                        "example":  "We repair the lamp before using it again.",
+                        "tip":  "Useful in practical English.",
+                        "emoji":  "🛠️"
+                    },
+                    {
+                        "theme":  "technology",
+                        "term":  "network",
+                        "type":  "noun",
+                        "meaning":  "a group of connected systems",
+                        "example":  "The school network is offline.",
+                        "tip":  "Works in internet and system topics.",
+                        "emoji":  "🖧"
+                    },
+                    {
+                        "theme":  "technology",
+                        "term":  "innovation",
+                        "type":  "noun",
+                        "meaning":  "a new useful idea or invention",
+                        "example":  "Robots are a sign of innovation.",
+                        "tip":  "Great word for future-facing English.",
+                        "emoji":  "🚀"
+                    },
+                    {
+                        "theme":  "technology",
+                        "term":  "update",
+                        "type":  "verb",
+                        "meaning":  "bring software or information to a newer version",
+                        "example":  "Update the app before class.",
+                        "tip":  "Very common in digital life.",
+                        "emoji":  "⬆️"
+                    },
+                    {
+                        "theme":  "technology",
+                        "term":  "storage",
+                        "type":  "noun",
+                        "meaning":  "space where digital files are kept",
+                        "example":  "The phone storage is almost full.",
+                        "tip":  "Useful with devices and apps.",
+                        "emoji":  "💾"
+                    },
+                    {
+                        "theme":  "concepts-academic",
+                        "term":  "reason",
+                        "type":  "noun",
+                        "meaning":  "the cause that explains something",
+                        "example":  "What is the reason for your answer?",
+                        "tip":  "Good for academic speaking.",
+                        "emoji":  "🧠"
+                    },
+                    {
+                        "theme":  "concepts-academic",
+                        "term":  "result",
+                        "type":  "noun",
+                        "meaning":  "what happens after an action",
+                        "example":  "Practice leads to a better result.",
+                        "tip":  "Reason and result work well together.",
+                        "emoji":  "🏁"
+                    },
+                    {
+                        "theme":  "concepts-academic",
+                        "term":  "evidence",
+                        "type":  "noun",
+                        "meaning":  "facts or details that support an idea",
+                        "example":  "Use evidence to explain your opinion.",
+                        "tip":  "Excellent for academic responses.",
+                        "emoji":  "📚"
+                    },
+                    {
+                        "theme":  "concepts-academic",
+                        "term":  "conclusion",
+                        "type":  "noun",
+                        "meaning":  "the final idea reached after thinking",
+                        "example":  "Your conclusion should match the evidence.",
+                        "tip":  "Important in formal speaking and writing.",
+                        "emoji":  "🎯"
+                    }
+                ]
+}
+;
+
+const STORAGE_KEYS = {
     activeUser: 'everest_active_user',
     users: 'everest_temp_users',
     progress: 'everest_dashboard_progress',
@@ -10,19 +4139,6 @@
 };
 
 const SESSION_MS = 60 * 60 * 1000;
-const CONTROL_MODE_HASH = '7797e2a91f350ba257658afea4fd03a5ff63793c7abdb4ac01efb422debc6b15';
-const CONTROL_SESSION_KEY = 'everest_control_mode_unlocked';
-const LOGIN_FALLBACK_URL = 'https://astroversed.github.io/everest.start/';
-const FIRESTORE_LEADERBOARD_COLLECTION = 'leaderboard';
-const FIREBASE_CONFIG = {
-    apiKey: 'AIzaSyCVb6UZ48mcD8tAW67LMMVPi2SMNiemcUY',
-    authDomain: 'everest-dashboard-e58a5.firebaseapp.com',
-    projectId: 'everest-dashboard-e58a5',
-    storageBucket: 'everest-dashboard-e58a5.firebasestorage.app',
-    messagingSenderId: '36464478604',
-    appId: '1:36464478604:web:b8dfacd61af6c80aa3eea9',
-    measurementId: 'G-EBP09MWQRD'
-};
 const THEME_ICONS = {
     'basic-communication': 'assets/icons/Communication.png',
     'grammar-language': 'assets/icons/Grammar.png',
@@ -41,47 +4157,6 @@ const THEME_ICONS = {
     'concepts-academic': 'assets/icons/Colors.png'
 
 };
-
-const CONTROL_FORGE_EMOJIS = [
-    '\uD83D\uDCD8', '\uD83D\uDCDA', '\uD83E\uDDE0', '\uD83D\uDCAC', '\uD83D\uDDE3\uFE0F', '\u270D\uFE0F',
-    '\uD83C\uDFAF', '\uD83E\uDDED', '\u26F0\uFE0F', '\u2744\uFE0F', '\uD83C\uDF24\uFE0F', '\uD83C\uDF3F',
-    '\uD83C\uDF0A', '\uD83C\uDFD9\uFE0F', '\uD83D\uDE8F', '\uD83C\uDF4E', '\u2615', '\uD83E\uDDF0',
-    '\uD83D\uDCBB', '\uD83C\uDF93', '\uD83E\uDE7A', '\uD83C\uDFC3', '\uD83D\uDC4B', '\u2764\uFE0F',
-    '\uD83C\uDF89', '\uD83D\uDCA1', '\uD83D\uDE80', '\uD83D\uDEB2', '\uD83C\uDFB5', '\uD83D\uDCCD'
-];
-
-const CONTROL_FORGE_EMOJI_CATEGORIES = [
-    {
-        id: 'study',
-        title: 'Study',
-        emojis: ['\uD83D\uDCD8', '\uD83D\uDCDA', '\uD83E\uDDE0', '\uD83D\uDCDD', '\u270F\uFE0F', '\uD83D\uDCD6', '\uD83C\uDF93', '\uD83E\uDDE9', '\uD83D\uDCA1', '\uD83D\uDCCC', '\uD83D\uDCCE', '\uD83D\uDCC2']
-    },
-    {
-        id: 'people',
-        title: 'People',
-        emojis: ['\uD83D\uDC4B', '\uD83E\uDDD1', '\uD83D\uDC68\u200D\uD83C\uDFEB', '\uD83D\uDC69\u200D\uD83C\uDFEB', '\uD83E\uDDD1\u200D\uD83D\uDCBB', '\uD83D\uDC68\u200D\uD83D\uDCBB', '\uD83D\uDC69\u200D\uD83D\uDCBB', '\uD83E\uDD1D', '\uD83E\uDEF6', '\uD83D\uDE4C', '\uD83D\uDC4F', '\uD83D\uDDE3\uFE0F']
-    },
-    {
-        id: 'nature',
-        title: 'Nature',
-        emojis: ['\u26F0\uFE0F', '\u2744\uFE0F', '\uD83C\uDF24\uFE0F', '\uD83C\uDF27\uFE0F', '\uD83C\uDF08', '\uD83C\uDF0A', '\uD83C\uDF3F', '\uD83C\uDF33', '\uD83C\uDF3B', '\uD83C\uDF43', '\uD83D\uDD25', '\u2B50']
-    },
-    {
-        id: 'travel',
-        title: 'Travel',
-        emojis: ['\uD83D\uDE8C', '\uD83D\uDE97', '\uD83D\uDEB2', '\u2708\uFE0F', '\uD83D\uDE80', '\uD83E\uDDED', '\uD83D\uDCCD', '\uD83D\uDDFA\uFE0F', '\uD83C\uDFD9\uFE0F', '\uD83C\uDFE0', '\uD83C\uDFEB', '\uD83C\uDFDE\uFE0F']
-    },
-    {
-        id: 'food',
-        title: 'Food',
-        emojis: ['\uD83C\uDF4E', '\uD83C\uDF49', '\uD83C\uDF53', '\uD83C\uDF55', '\uD83C\uDF54', '\uD83C\uDF5F', '\uD83C\uDF2E', '\uD83C\uDF5E', '\u2615', '\uD83E\uDDC3', '\uD83C\uDF7D\uFE0F', '\uD83E\uDD57']
-    },
-    {
-        id: 'fun',
-        title: 'Fun',
-        emojis: ['\uD83C\uDFAF', '\uD83C\uDFAE', '\uD83C\uDFB5', '\uD83C\uDFA7', '\uD83C\uDFAC', '\uD83C\uDFA8', '\uD83C\uDFC6', '\u26BD', '\uD83C\uDFC0', '\uD83C\uDF89', '\u2764\uFE0F', '\uD83D\uDE0A']
-    }
-];
 
 const EVEREST_LINES = {
     success: [
@@ -104,136 +4179,6 @@ const EVEREST_LINES = {
     ]
 };
 
-const controlUi = {
-    en: {
-        title: 'Control mode',
-        subtitle: 'Unlock Everest administration tools for this dashboard session only.',
-        unlockLabel: 'Control key',
-        unlockPlaceholder: 'Enter the control key',
-        unlockButton: 'Unlock control mode',
-        unlockedBadge: 'Control mode active',
-        lockedHint: 'Only the final options block can open this route.',
-        managedUser: 'Managed user',
-        managedUserText: 'Choose the climber you want to manage.',
-        allManagedUsers: 'All active climbers',
-        selectedUsersCount: '{count} climbers selected',
-        selectedUsersEmpty: 'No climbers selected',
-        selectedUsersLabel: 'Selected climbers',
-        usersRemoved: 'The selected climbers were removed from the live ranking.',
-        sessionsClosed: 'The selected sessions were closed successfully.',
-        statsAppliedMany: 'The selected climbers were updated successfully.',
-        userSelect: 'Select a climber',
-        rankTools: 'Ranking and session actions',
-        rankToolsText: 'Remove a climber from the ridge or close the session completely.',
-        removeRanking: 'Remove from ranking',
-        closeSession: 'Close session',
-        statTools: 'Points, wins, loses and session time',
-        statToolsText: 'Adjust the current stored values and session minutes remaining.',
-        sessionMinutes: 'Minutes left',
-        applyStats: 'Apply changes',
-        explorerTools: 'Explorer word forge',
-        explorerToolsText: 'Create, update or remove native-learning words directly inside the Explorer.',
-        wordTheme: 'Theme',
-        wordTerm: 'English term',
-        wordType: 'Type',
-        wordMeaning: 'Meaning',
-        wordExample: 'Example',
-        wordTip: 'Everest tip',
-        wordEmoji: 'Emoji',
-        wordPicker: 'Explorer word',
-        wordPickerText: 'Load an existing Explorer word to edit it, or keep the forge clear to create a new one.',
-        wordPickerPlaceholder: 'Choose an Explorer word',
-        wordPickerSearch: 'Search an Explorer word...',
-        addWord: 'Add explorer word',
-        saveWord: 'Save explorer word',
-        deleteWord: 'Delete explorer word',
-        clearWord: 'New word',
-        unlockSuccess: 'Control mode unlocked. The ridge now answers to your commands.',
-        unlockFail: 'That key could not open Control mode.',
-        userRemoved: 'The climber was removed from the live ranking.',
-        sessionClosed: 'The selected session was closed from the ridge.',
-        statsApplied: 'User stats and session time were updated.',
-        wordAdded: 'The new explorer word was added to the route.',
-        wordUpdated: 'The explorer word was updated successfully.',
-        wordDeleted: 'The explorer word was removed from the route.',
-        wordLoaded: 'The explorer word is ready in the forge.',
-        noManagedUser: 'Choose a climber before using Control mode.',
-        selfClosed: 'Your session was closed from Control mode.',
-        wordIncomplete: 'Complete every explorer field before saving the word.',
-        wordNeedSelection: 'Choose an existing Explorer word before trying to delete it.',
-        currentStageTag: 'Current route',
-        deactivateButton: 'Deactivate control mode',
-        deactivateSuccess: 'Control mode was closed and your pending changes were secured.',
-        managedSearchPlaceholder: 'Search a climber...',
-        themeSearchPlaceholder: 'Search a theme...',
-        wordThemePlaceholder: 'Choose a route',
-        emojiGridHint: 'Choose an emoji for the new Explorer word.'
-    },
-    es: {
-        title: 'Modo de control',
-        subtitle: 'Activa las herramientas de administraci\u00F3n de Everest solo para esta sesi\u00F3n del panel.',
-        unlockLabel: 'Clave de control',
-        unlockPlaceholder: 'Introduce la clave de control',
-        unlockButton: 'Desbloquear modo de control',
-        unlockedBadge: 'Modo de control activo',
-        lockedHint: 'Este acceso solo se habilita desde el \u00FAltimo bloque de opciones.',
-        managedUser: 'Usuario administrado',
-        managedUserText: 'Elige el escalador que quieres gestionar.',
-        allManagedUsers: 'Todos los escaladores activos',
-        selectedUsersCount: '{count} escaladores seleccionados',
-        selectedUsersEmpty: 'Ningún escalador seleccionado',
-        selectedUsersLabel: 'Escaladores seleccionados',
-        usersRemoved: 'Los escaladores seleccionados fueron retirados de la tabla en vivo.',
-        sessionsClosed: 'Las sesiones seleccionadas se cerraron correctamente.',
-        statsAppliedMany: 'Los escaladores seleccionados fueron actualizados correctamente.',
-        userSelect: 'Selecciona un escalador',
-        rankTools: 'Acciones sobre ranking y sesi\u00F3n',
-        rankToolsText: 'Quita a un escalador de la tabla o cierra su sesi\u00F3n por completo.',
-        removeRanking: 'Eliminar del ranking',
-        closeSession: 'Cerrar sesi\u00F3n',
-        statTools: 'Puntos, victorias, derrotas y tiempo de sesi\u00F3n',
-        statToolsText: 'Ajusta los valores guardados y los minutos restantes de la sesi\u00F3n.',
-        sessionMinutes: 'Minutos restantes',
-        applyStats: 'Aplicar cambios',
-        explorerTools: 'Editor de palabras del Explorer',
-        explorerToolsText: 'Crea, edita o elimina palabras del aprendizaje natural directamente desde el Explorer.',
-        wordTheme: 'Tema',
-        wordTerm: 'T\u00E9rmino en ingl\u00E9s',
-        wordType: 'Tipo',
-        wordMeaning: 'Significado',
-        wordExample: 'Ejemplo',
-        wordTip: 'Consejo Everest',
-        wordEmoji: 'Emoji',
-        wordPicker: 'Palabra del Explorer',
-        wordPickerText: 'Carga una palabra existente del Explorer para editarla, o deja la forja limpia para crear una nueva.',
-        wordPickerPlaceholder: 'Elige una palabra del Explorer',
-        wordPickerSearch: 'Buscar una palabra del Explorer...',
-        addWord: 'Agregar palabra al Explorer',
-        saveWord: 'Guardar palabra del Explorer',
-        deleteWord: 'Eliminar palabra del Explorer',
-        clearWord: 'Nueva palabra',
-        unlockSuccess: 'Modo de control activado. Ya puedes administrar Everest.',
-        unlockFail: 'Esa clave no pudo activar el modo de control.',
-        userRemoved: 'El escalador fue retirado de la tabla en vivo.',
-        sessionClosed: 'La sesi\u00F3n seleccionada se cerr\u00F3 correctamente.',
-        statsApplied: 'Los datos del usuario y su tiempo de sesi\u00F3n fueron actualizados.',
-        wordAdded: 'La nueva palabra del Explorer se agreg\u00F3 a la ruta.',
-        wordUpdated: 'La palabra del Explorer fue actualizada correctamente.',
-        wordDeleted: 'La palabra del Explorer fue eliminada de la ruta.',
-        wordLoaded: 'La palabra del Explorer ya est\u00E1 lista en el editor.',
-        noManagedUser: 'Elige un escalador antes de usar el modo de control.',
-        selfClosed: 'Tu sesi\u00F3n fue cerrada desde el modo de control.',
-        wordIncomplete: 'Completa todos los campos del Explorer antes de guardar la palabra.',
-        wordNeedSelection: 'Elige primero una palabra existente del Explorer antes de intentar eliminarla.',
-        currentStageTag: 'Ruta activa',
-        deactivateButton: 'Desactivar modo de control',
-        deactivateSuccess: 'El modo de control se cerr\u00F3 y tus cambios pendientes quedaron guardados.',
-        managedSearchPlaceholder: 'Buscar un escalador...',
-        themeSearchPlaceholder: 'Buscar un tema...',
-        wordThemePlaceholder: 'Elige una ruta',
-        emojiGridHint: 'Elige un emoji para la palabra del Explorer.'
-    }
-};
 
 const ui = {
     en: {
@@ -291,10 +4236,29 @@ const ui = {
         noChallenge: 'Pick a stage and start the climb to receive your first prompt.',
         noUser: 'No active climb pass was found. Everest created a temporary guest ridge.',
         logoutDone: 'Your climb pass was closed. See you on the next ascent.',
-        timeoutText: 'The route ran out of time, but you can still climb the next step.',
+        timeoutText: 'Time is up. Try the next one.',
         rankLine: 'Current ridge rank: #{rank}', rankUnknown: 'Rank will appear after the leaderboard settles.',
         topRoute: 'Current route', stageBadge: 'Stage {stage}', pointsBadge: '{points} clear bonus',
         clearBonus: 'Clear bonus',
+        learn: 'Learn',
+        assess: 'Assess',
+        startStageShort: 'Start stage',
+        learnTitle: 'Learn before the climb',
+        learnText: 'Review the route terms, swipe through each placeholder card, and take your notes before Word Match begins.',
+        learnNext: 'Next card',
+        learnPrevious: 'Previous',
+        learnStartPlay: 'Start Word Match',
+        learnProgress: '{current} / {total} cards',
+        learnPlaceholder: 'Image placeholder',
+        learnSwipeHint: 'Tap or swipe to move through the route cards.',
+        assessTitle: 'Assess the route',
+        assessText: 'Use the answer bank and write each English word beside its emoji.',
+        assessAnswers: 'Answer bank',
+        assessCheck: 'Check assessment',
+        assessRetry: 'Reset assessment',
+        assessPlaceholder: 'Write the English word',
+        assessScore: 'Assessment score',
+        assessPrompt: 'Complete the ten emoji routes with the correct English words.',
         modeBlockTitle: 'Game mode', modeBlockText: 'Keep the original Everest spirit, but choose how you want to answer.',
         animationBlockTitle: 'Dashboard motion', animationBlockText: 'Keep Everest fully animated, or reduce motion when a device needs a lighter experience.',
         themeBlockTitle: 'Summit look', themeBlockText: 'Switch between light and dark atmosphere without losing clarity.',
@@ -359,130 +4323,6 @@ const ui = {
         clearExplorerSearch: 'Clear explorer search',
         toggleSidebar: 'Toggle sidebar',
         refreshEverest: 'Refresh Everest'
-    },
-    es: {
-        welcome: 'Bienvenido, {name}.',
-        subtitle: 'Suma puntos, supera etapas tem\u00E1ticas y sigue avanzando hacia la fluidez.',
-        points: 'Puntos', wins: 'Victorias', losses: 'Derrotas', time: 'Tiempo',
-        summitChoice: 'Respuesta de opci\u00F3n m\u00FAltiple', summitTyping: 'Respuesta escrita', summitMatch: 'Emparejar palabras', summitContext: 'Completar contexto',
-        chooseEnglish: 'Elige la palabra en ingl\u00E9s para "{word}".',
-        typeEnglish: 'Escribe la palabra en ingl\u00E9s para "{word}".',
-        matchPairPrompt: 'Elige el emoji que mejor representa "{word}".',
-        matchPairHelp: 'Lee la tarjeta de la palabra a la izquierda y luego elige, a la derecha, la ruta de emoji que mejor la representa.',
-        matchSignalLabel: 'Tarjeta de palabra',
-        matchEmojiLabel: 'Ruta de emoji',
-        challengeWord: 'Palabra objetivo',
-        matchSignalStep: 'Palabra guía',
-        matchEmojiStep: 'Elige el mejor emoji',
-        matchSelectionIdle: 'Elige una sola ruta de emoji para responder.',
-        matchSelectionSignal: 'Tarjeta lista',
-        matchSelectionEmoji: 'Emoji elegido',
-        matchSignalPending: 'Palabra lista',
-        matchMeaningPending: 'Emoji pendiente',
-        contextPrompt: 'Completa la oraci\u00F3n de la ruta con la palabra que mejor encaja.',
-        contextHelp: 'Lee la oraci\u00F3n, sigue la pista y elige la palabra en ingl\u00E9s que completa mejor el contexto.',
-        contextBadge: 'Oraci\u00F3n en contexto',
-        contextBlank: 'Palabra faltante',
-        contextChoiceStep: 'Elige la mejor palabra',
-        contextClueLabel: 'Pista de ruta',
-        hintPrefix: 'Pista', examplePrefix: 'Uso en ruta',
-        idleTitle: 'Campamento base listo.',
-        idleText: 'Hace fr\u00EDo en la cima, pero tu siguiente respuesta puede calentar la ruta.',
-        correctTitle: 'Paso limpio.', wrongTitle: 'Hay otro paso esperando.', timeoutTitle: 'El tiempo se acab\u00F3.',
-        stageClear: 'Etapa completada', stageRetry: 'La etapa necesita un intento m\u00E1s',
-        nextChallenge: 'Siguiente desaf\u00EDo', checkAnswer: 'Verificar respuesta', typePlaceholder: 'Escribe la respuesta en ingl\u00E9s',
-        stagePoints: 'Puntos de la etapa', accuracy: 'Precisi\u00F3n', routeFocus: 'Objetivo de la ruta',
-        startStage: 'Iniciar etapa actual', replay: 'Repetir etapa', continue: 'Seguir la escalada',
-        openLibrary: 'Abrir biblioteca', focusRoute: 'Ir a la ruta activa', searchThemes: 'Buscar rutas, modos o temas',
-        searchLibrary: 'Buscar un t\u00E9rmino, pista o tema', topRidge: 'Top 20', quickOptions: 'Ajustes r\u00E1pidos',
-        darkMode: 'Modo oscuro', lightMode: 'Modo claro', language: 'Idioma', sound: 'Sonido', voice: 'Voz', animations: 'Animaciones', options: 'Opciones', logout: 'Cerrar sesión',
-        statusOn: 'Activado', statusOff: 'Desactivado',
-        gameMode: 'Modo de juego',
-        play: 'Jugar', select: 'Seleccionar', edit: 'Editar', allThemes: 'Todos los temas', activeClimber: 'Escalador activo',
-        coursePending: 'Curso pendiente', routePending: 'Ruta pendiente',
-        themeClearedLabel: '{count}/3 superadas',
-        openDeckTitle: 'Abrir panel de {theme}',
-        hideDeckTitle: 'Ocultar panel de {theme}',
-        openDeckText: 'Ruta actual: {theme}. Abre este panel cuando quieras ver el mapa completo.',
-        hideDeckText: 'La barra lateral ya te deja cambiar de ruta r\u00E1pidamente. Cierra este panel para aligerar la vista.',
-        themeStagesTitle: 'Etapas de {theme}',
-        stageBest: '{value}% mejor marca',
-        stageClears: '{value} completadas',
-        youHere: 'Est\u00E1s escalando aqu\u00ED', languageHelp: 'Cambia el idioma de la interfaz de Everest entre ingl\u00E9s y espa\u00F1ol.',
-        noLeaderboard: 'Aqu\u00ED solo aparecen los escaladores que siguen activos durante este pase de 1 hora.',
-        noExplorer: 'Abre una ruta y Everest te mostrar\u00E1 aqu\u00ED vocabulario relacionado con ese tema.',
-        noThemeResults: 'Ninguna ruta coincide con esa b\u00FAsqueda.',
-        noChallenge: 'Elige una etapa y empieza la subida para recibir tu primer desaf\u00EDo.',
-        noUser: 'No se encontr\u00F3 una sesi\u00F3n activa. Everest abri\u00F3 un acceso temporal de invitado.',
-        logoutDone: 'Tu pase de escalada se cerr\u00F3. Nos vemos en la pr\u00F3xima subida.',
-        timeoutText: 'La ruta se qued\u00F3 sin tiempo, pero a\u00FAn puedes subir el siguiente paso.',
-        rankLine: 'Posici\u00F3n actual: #{rank}', rankUnknown: 'La posici\u00F3n aparecer\u00E1 cuando la tabla se actualice.',
-        topRoute: 'Ruta actual', stageBadge: 'Etapa {stage}', pointsBadge: '{points} puntos extra',
-        clearBonus: 'Bono por completar',
-        modeBlockTitle: 'Modo de juego', modeBlockText: 'Conserva la esencia de Everest, pero te deja elegir c\u00F3mo quieres responder.',
-        animationBlockTitle: 'Animaciones del panel', animationBlockText: 'Mant\u00E9n las animaciones normales de Everest o reduce el movimiento si el dispositivo necesita una experiencia m\u00E1s ligera.',
-        themeBlockTitle: 'Apariencia', themeBlockText: 'Cambia entre el modo claro y el modo oscuro sin perder claridad.',
-        audioBlockTitle: 'Apoyo durante la ruta', audioBlockText: 'Activa sonido y voz si quieres una ayuda extra durante la ruta.',
-        resultWinText: 'Superaste la etapa y seguiste avanzando en tu ascenso.',
-        resultLoseText: 'Esta vez la ruta se resisti\u00F3, pero ahora el camino est\u00E1 m\u00E1s claro.',
-        wordTermPlaceholder: 'glacier',
-        wordTypePlaceholder: 'sustantivo',
-        wordMeaningPlaceholder: 'glaciar',
-        wordExamplePlaceholder: 'The glacier is melting slowly.',
-        wordTipPlaceholder: '\u00DAsala para paisajes helados y temas de naturaleza fr\u00EDa.',
-        themeChallenge: 'Desafío temático',
-        appTitle: 'Everest - Escala hacia la fluidez',
-        brandSubtitle: 'Escala hacia la fluidez',
-        loadingPreparing: 'Preparando Everest. Tu ascenso casi est\u00E1 listo.',
-        routesLabel: 'Rutas',
-        themeMountainMap: 'Mapa de temas',
-        everestNote: 'Nota de Everest',
-        summitDashboard: 'Panel principal',
-        currentAscent: 'Ascenso actual',
-        sessionLabel: 'Sesi\u00F3n',
-        activeRouteLabel: 'Ruta activa',
-        climberProfile: 'Perfil del escalador',
-        ridgeRankLabel: 'Posici\u00F3n actual',
-        top20Pending: 'A\u00FAn sin puesto en el Top 20',
-        stageRoutes: 'Rutas de etapa',
-        stageRouteBoard: 'Panel de etapas',
-        stageRouteBoardText: 'Abre la lista, elige una etapa y entra directo al desaf\u00EDo.',
-        stageStep1: '1. Elige una etapa',
-        stageStep2: '2. Pulsa jugar',
-        stageStep3: '3. Escala por puntos',
-        themeDeck: 'Panel de temas',
-        chooseRouteDeck: 'Elige la ruta que quieres escalar',
-        deckGuide1: 'Usa la barra lateral para cambiar r\u00E1pido',
-        deckGuide2: 'Abre este panel solo cuando quieras el mapa completo',
-        ridgeBoard: 'Tabla de posiciones',
-        liveLeaderboard: 'Clasificaci\u00F3n en vivo',
-        openTop20: 'Abrir top 20',
-        exploreNatively: 'Aprende de forma natural',
-        englishExplorer: 'Explorador de ingl\u00E9s',
-        explorerPreview: 'Vista previa del explorador',
-        explorerPreviewText: 'Mantenlo cerrado y abre la biblioteca completa desde el encabezado cuando necesites m\u00E1s profundidad.',
-        climbControls: 'Controles de escalada',
-        controlsPreview: 'Vista previa de controles',
-        controlsPreviewText: 'Usa el bot\u00F3n del encabezado para abrir el panel completo o despliega esta vista r\u00E1pida.',
-        leaderboardModalTitle: 'Clasificaci\u00F3n de Everest',
-        leaderboardModalText: 'Observa c\u00F3mo cambia la tabla en tiempo real mientras los escaladores suman puntos, victorias y tiempo.',
-        rankHeader: 'Rango',
-        courseHeader: 'Curso',
-        profileNameHeader: 'Perfil y nombre',
-        nativeLearning: 'Aprendizaje nativo',
-        explorerModalTitle: 'Explorador de ingl\u00E9s Everest',
-        explorerModalText: 'Explora palabras, significados y ejemplos tem\u00E1ticos antes de volver al ascenso.',
-        searchThemePlaceholder: 'Buscar un tema...',
-        explorerThemeList: 'Lista de temas del explorador',
-        summitControls: 'Controles de Everest',
-        summitControlsText: 'Ajusta la ruta, el idioma, la apariencia y las herramientas avanzadas desde un solo panel claro.',
-        closeLeaderboard: 'Cerrar tabla',
-        closeExplorer: 'Cerrar explorador',
-        closeOptions: 'Cerrar opciones',
-        clearThemeSearch: 'Borrar b\u00FAsqueda de rutas',
-        clearExplorerSearch: 'Borrar b\u00FAsqueda del explorador',
-        toggleSidebar: 'Alternar barra lateral',
-        refreshEverest: 'Recargar Everest'
     }
 };
 
@@ -491,8 +4331,12 @@ const state = {
     activeThemeId: null, activeStageId: 1, searchTerm: '', explorerSearch: '', explorerTheme: 'all',
     stageLive: false, questions: [], questionIndex: 0, currentQuestion: null, questionResolved: false,
     secondsLeft: 15, timerId: null, stageStartedAt: 0, stagePoints: 0, stageCorrect: 0, stageWrong: 0,
-    streak: 0, bestStreak: 0, latestAccuracy: 0, matchSelection: { signal: '', emoji: '' }, lastResolvedAnswer: '', controlModeUnlocked: sessionStorage.getItem(CONTROL_SESSION_KEY) === '1', controlManagedUserId: '', controlManagedUserIds: [], controlManageAllUsers: false, controlManagedSelectionTouched: false, controlWordDraft: readStorage(STORAGE_KEYS.controlWordDraft, null), controlWordPanelOpen: false, controlEmojiPanelOpen: false, optionPulseKey: '', optionPulseTimer: null,
-    sharedLeaderboard: [], firestore: null, firestoreReady: false, firestoreListener: null, firestoreCleanupBusy: false
+    streak: 0, bestStreak: 0, latestAccuracy: 0, matchSelection: { signal: '', emoji: '' }, lastResolvedAnswer: '',
+    challengePhase: 'idle', learnDeck: [], learnIndex: 0, learnTouchStartX: 0,
+    assessItems: [], assessBank: [], assessAnswers: {}, assessChecked: false, pendingResultSummary: null,
+    stageTapMeta: { id: 0, time: 0 },
+    controlModeUnlocked: false, controlManagedUserId: '', controlManagedUserIds: [], controlManageAllUsers: false, controlManagedSelectionTouched: false, controlWordDraft: readStorage(STORAGE_KEYS.controlWordDraft, null), controlWordPanelOpen: false, controlEmojiPanelOpen: false, optionPulseKey: '', optionPulseTimer: null,
+    sharedLeaderboard: []
 };
 
 const elements = {
@@ -506,6 +4350,7 @@ const elements = {
     profileRankline: document.getElementById('profileRankline'), metaPoints: document.getElementById('metaPoints'), metaWins: document.getElementById('metaWins'),
     metaLosses: document.getElementById('metaLosses'), metaTime: document.getElementById('metaTime'),
     stageSectionTitle: document.getElementById('stageSectionTitle'), stageThemeFocus: document.getElementById('stageThemeFocus'), gameCard: document.getElementById('gameCard'), gameThemeTitle: document.getElementById('gameThemeTitle'),
+    stageJourney: document.getElementById('stageJourney'),
     gameThemeDescription: document.getElementById('gameThemeDescription'), questionCounter: document.getElementById('questionCounter'), timerBadge: document.getElementById('timerBadge'),
     streakBadge: document.getElementById('streakBadge'), progressBar: document.getElementById('progressBar'), challengeVisual: document.getElementById('challengeVisual'), challengeEmoji: document.getElementById('challengeEmoji'),
     challengeTypeLabel: document.getElementById('challengeTypeLabel'), challengePrompt: document.getElementById('challengePrompt'), challengeHint: document.getElementById('challengeHint'),
@@ -519,7 +4364,8 @@ const elements = {
     explorerThemeTriggerLabel: document.getElementById('explorerThemeTriggerLabel'), explorerThemeDropdown: document.getElementById('explorerThemeDropdown'),
     explorerThemeSearch: document.getElementById('explorerThemeSearch'), explorerThemeOptions: document.getElementById('explorerThemeOptions'),
     quickOptions: document.getElementById('quickOptions'), optionsSections: document.getElementById('optionsSections'), toastStack: document.getElementById('toastStack'),
-    sidebarSupportTitle: document.getElementById('sidebarSupportTitle'), sidebarSupportText: document.getElementById('sidebarSupportText'), heroStartButton: document.getElementById('heroStartButton'),
+    sidebarSupportTitle: document.getElementById('sidebarSupportTitle'), sidebarSupportText: document.getElementById('sidebarSupportText'),
+    heroLearnButton: document.getElementById('heroLearnButton'), heroStartButton: document.getElementById('heroStartButton'), heroAssessButton: document.getElementById('heroAssessButton'),
     heroExploreButton: document.getElementById('heroExploreButton'), scrollThemeIntoViewButton: document.getElementById('scrollThemeIntoViewButton'),
     themeDeckToggle: document.getElementById('themeDeckToggle'), themeDeckBody: document.getElementById('themeDeckBody'),
     themeDeckToggleTitle: document.getElementById('themeDeckToggleTitle'), themeDeckToggleText: document.getElementById('themeDeckToggleText'),
@@ -606,10 +4452,6 @@ function isLeaderboardVisible(entry = {}) {
     return hasRecordedResults(entry);
 }
 
-function getSharedLeaderboardCollection() {
-    return state.firestore ? state.firestore.collection(FIRESTORE_LEADERBOARD_COLLECTION) : null;
-}
-
 function buildSharedLeaderboardPayload(user) {
     const source = normalizeLeaderboardEntry(user);
     return {
@@ -631,65 +4473,12 @@ function buildSharedLeaderboardPayload(user) {
     };
 }
 
-function syncCurrentUserFromSharedRecord(record) {
-    if (!state.user || !record || getUserId(record) !== getUserId(state.user)) return;
-    const localCurrent = getCurrentUserLeaderboardEntry();
-    if (localCurrent && Number(record.updatedAt || 0) < Number(localCurrent.updatedAt || 0)) {
-        return;
-    }
-
-    if (record.sessionClosed || record.expiresAt <= Date.now()) {
-        const userId = getUserId(state.user);
-        const users = pruneUsers().filter((user) => getUserId(user) !== userId);
-        writeStorage(STORAGE_KEYS.users, users);
-        const allProgress = readAllProgress();
-        delete allProgress[userId];
-        writeAllProgress(allProgress);
-        localStorage.removeItem(STORAGE_KEYS.activeUser);
-        if (record.sessionClosed) {
-            pushToast(randomFrom(EVEREST_LINES.info), tc('selfClosed'), 'info');
-        }
-        window.location.href = LOGIN_FALLBACK_URL;
-        return;
-    }
-
-    state.user = { ...state.user, ...record };
-    writeStorage(STORAGE_KEYS.activeUser, state.user);
-
-    if (state.progress) {
-        state.progress = {
-            ...state.progress,
-            points: record.points,
-            wins: record.wins,
-            losses: record.losses,
-            totalPlayMs: record.totalPlayMs,
-            lastPlayedTheme: record.lastPlayedTheme || state.progress.lastPlayedTheme
-        };
-
-        const allProgress = readAllProgress();
-        allProgress[getUserId(state.user)] = {
-            ...getDefaultProgress(),
-            ...(allProgress[getUserId(state.user)] || {}),
-            ...state.progress
-        };
-        writeAllProgress(allProgress);
-    }
+function syncCurrentUserFromSharedRecord() {
+    return;
 }
 
 async function cleanupExpiredSharedLeaderboard() {
-    if (!state.firestoreReady || state.firestoreCleanupBusy) return;
-
-    const expired = state.sharedLeaderboard.filter((entry) => entry.expiresAt > 0 && entry.expiresAt <= Date.now());
-    if (!expired.length) return;
-
-    state.firestoreCleanupBusy = true;
-    try {
-        await Promise.allSettled(expired.map((entry) => getSharedLeaderboardCollection()?.doc(getUserId(entry)).delete()));
-    } catch (error) {
-        console.error('Failed to clean expired leaderboard entries', error);
-    } finally {
-        state.firestoreCleanupBusy = false;
-    }
+    return;
 }
 
 function refreshSharedUi() {
@@ -701,86 +4490,43 @@ function refreshSharedUi() {
 }
 
 function subscribeToSharedLeaderboard() {
-    const collection = getSharedLeaderboardCollection();
-    if (!collection) return;
-
-    if (typeof state.firestoreListener === 'function') {
-        state.firestoreListener();
-    }
-
-    state.firestoreListener = collection.onSnapshot((snapshot) => {
-        state.sharedLeaderboard = snapshot.docs.map((doc) => normalizeLeaderboardEntry({ id: doc.id, ...doc.data() }));
-        const currentRemoteUser = state.sharedLeaderboard.find((entry) => getUserId(entry) === getUserId(state.user));
-        if (currentRemoteUser) {
-            syncCurrentUserFromSharedRecord(currentRemoteUser);
-        }
-        void cleanupExpiredSharedLeaderboard();
-        refreshSharedUi();
-    }, (error) => {
-        console.error('Failed to subscribe to shared leaderboard', error);
-    });
+    return;
 }
 
 function setupSharedLeaderboard() {
-    if (!window.firebase || typeof window.firebase.initializeApp !== 'function' || typeof window.firebase.firestore !== 'function') {
-        console.warn('Firebase Firestore is unavailable. Everest will keep using local leaderboard sync.');
-        return;
-    }
-
-    try {
-        if (!window.firebase.apps.length) {
-            window.firebase.initializeApp(FIREBASE_CONFIG);
-        }
-        state.firestore = window.firebase.firestore();
-        state.firestoreReady = true;
-        subscribeToSharedLeaderboard();
-    } catch (error) {
-        console.error('Failed to initialize Firebase Firestore', error);
-        state.firestoreReady = false;
-        state.firestore = null;
-    }
+    state.sharedLeaderboard = [];
 }
 
 async function syncSharedLeaderboardUser(user) {
-    const collection = getSharedLeaderboardCollection();
-    if (!collection || !user) return;
-
-    try {
-        await collection.doc(getUserId(user)).set(buildSharedLeaderboardPayload(user), { merge: true });
-    } catch (error) {
-        console.error('Failed to sync leaderboard user', error);
-    }
+    if (!user) return;
+    const nextEntry = buildSharedLeaderboardPayload(user);
+    const userId = getUserId(nextEntry);
+    state.sharedLeaderboard = [
+        ...state.sharedLeaderboard.filter((entry) => getUserId(entry) !== userId),
+        nextEntry
+    ];
 }
 
 async function expireSharedLeaderboardUser(userId, overrides = {}) {
-    const collection = getSharedLeaderboardCollection();
-    if (!collection || !userId) return;
-
-    try {
-        await collection.doc(userId).set({
-            expiresAt: Date.now() - 1000,
-            hiddenFromLeaderboard: true,
-            updatedAt: Date.now(),
-            ...overrides
-        }, { merge: true });
-    } catch (error) {
-        console.error('Failed to expire leaderboard user', error);
-    }
+    if (!userId) return;
+    state.sharedLeaderboard = state.sharedLeaderboard.map((entry) => (
+        getUserId(entry) === userId
+            ? { ...entry, expiresAt: Date.now() - 1000, hiddenFromLeaderboard: true, updatedAt: Date.now(), ...overrides }
+            : entry
+    ));
 }
 
 async function deleteSharedLeaderboardUser(userId) {
-    const collection = getSharedLeaderboardCollection();
-    if (!collection || !userId) return;
-
-    try {
-        await collection.doc(userId).delete();
-    } catch (error) {
-        console.error('Failed to delete leaderboard user', error);
-    }
+    if (!userId) return;
+    state.sharedLeaderboard = state.sharedLeaderboard.filter((entry) => getUserId(entry) !== userId);
 }
 
 function normalizeWord(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+}
+
+function slugifyAssetName(value) {
+    return normalizeWord(value).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
 function repairPotentialMojibake(value) {
@@ -807,8 +4553,7 @@ function shuffle(list) {
 }
 
 function t(key, replacements = {}) {
-    const language = state.settings?.language || 'en';
-    let text = (ui[language] && ui[language][key]) || ui.en[key] || key;
+    let text = ui.en[key] || key;
     Object.entries(replacements).forEach(([token, value]) => { text = text.replace(`{${token}}`, value); });
     return text;
 }
@@ -820,28 +4565,19 @@ function tg(key, replacements = {}) {
 }
 
 function tc(key, replacements = {}) {
-    const language = state.settings?.language || 'en';
-    let text = (controlUi[language] && controlUi[language][key]) || controlUi.en[key] || key;
-    Object.entries(replacements).forEach(([token, value]) => { text = text.replace(`{${token}}`, value); });
-    return text;
+    return t(key, replacements);
 }
 
 function getStatusLabel(isActive) {
     return isActive ? t('statusOn') : t('statusOff');
 }
 
-function getGameModeLabel(mode = state.settings?.gameMode) {
-    if (mode === 'typing') return t('summitTyping');
-    if (mode === 'match') return t('summitMatch');
-    if (mode === 'context') return t('summitContext');
-    return t('summitChoice');
+function getGameModeLabel(mode = 'match') {
+    return t('summitMatch');
 }
 
-function getGameModeLabelEnglish(mode = state.settings?.gameMode) {
-    if (mode === 'typing') return tg('summitTyping');
-    if (mode === 'match') return tg('summitMatch');
-    if (mode === 'context') return tg('summitContext');
-    return tg('summitChoice');
+function getGameModeLabelEnglish(mode = 'match') {
+    return tg('summitMatch');
 }
 
 function getThemeMatchSignalEmoji(themeId = state.activeThemeId) {
@@ -867,7 +4603,7 @@ function formatSession(ms) {
 }
 
 function getUserId(user) { return user?.usernameNormalized || normalizeWord(user?.username || 'guest'); }
-function getDefaultSettings() { return { language: 'en', gameMode: 'multiple', soundOn: true, voiceOn: false, animationsOn: true, themeMode: 'light' }; }
+function getDefaultSettings() { return { soundOn: true, voiceOn: false, themeMode: 'light', gameMode: 'match', animationsOn: false }; }
 function getDefaultProgress() { return { points: 0, wins: 0, losses: 0, totalPlayMs: 0, lastPlayedTheme: null, stageResults: {} }; }
 
 const THEME_MATCH_SIGNAL_EMOJIS = {
@@ -888,6 +4624,43 @@ const THEME_MATCH_SIGNAL_EMOJIS = {
     'concepts-academic': '\uD83D\uDCD8'
 };
 
+const LEARN_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'avif'];
+const LEARN_IMAGE_CACHE = new Map();
+const LEARN_IMAGE_THEME_FOLDERS = {
+    'basic-communication': '1. Basic Communication',
+    'grammar-language': '2. Grammar & Language',
+    'human-body-identity': '3. Human Body & Identity',
+    'personal-social-life': '4. Personal & Social Life',
+    'education-work': '5. Education & Work',
+    'places-environment': '6. Places & Environment',
+    'movement-navigation': '7. Movement & Navegation',
+    'shopping-daily-life': '8. Shopping & Daily Life',
+    'clothing-style': '9. Clothing & Style',
+    'food-drinks': '10. Food & Drinks',
+    'nature-weather': '11. Nature & Weather',
+    'culture-leisure': '12. Culture & Leisure',
+    'tools-objects': '13. Tools & Objects',
+    technology: '14. Technology',
+    'concepts-academic': '15. Concepts & Academic'
+};
+const LEARN_IMAGE_STAGE_FOLDERS = {
+    'basic-communication': { 1: '1. Trail Talk', 2: '2. Quick Replies', 3: '3. Social Spark' },
+    'grammar-language': { 1: '1. Action Ridge', 2: '2. Describe the view', 3: '3. Logic Steps' },
+    'human-body-identity': { 1: '1. Body Basics', 2: '2. Feeling Weather', 3: '3. Who you are' },
+    'personal-social-life': { 1: '1. Home Rythm', 2: '2. Social Moments', 3: '3. Daily Loop' },
+    'education-work': { 1: '1. Classroom Camp', 2: '2. Career Ridge', 3: '3. Skill Summit' },
+    'places-environment': { 1: '1. Nearby Places', 2: '2. Landscape Trail', 3: '3. World View' },
+    'movement-navigation': { 1: '1. Move Now', 2: '2. Transport Line', 3: '3. Route Sense' },
+    'shopping-daily-life': { 1: '1. Handy Pack', 2: '2. Market Works', 3: '3. Routine Shelf' },
+    'clothing-style': { 1: '1. Closet Base', 2: '2. Style Notes', 3: '3. Outfit Finish' },
+    'food-drinks': { 1: '1. Kitchen Base', 2: '2. Favorite Meals', 3: '3. Menu Peak' },
+    'nature-weather': { 1: '1. Sky Signals', 2: '2. Wild Friends', 3: '3. Earth Scale' },
+    'culture-leisure': { 1: '1. Free Time', 2: '2. Sport Pulse', 3: '3. Creative Peak' },
+    'tools-objects': { 1: '1. Useful Basics', 2: '2. Tool Bench', 3: '3. Material Lab' },
+    technology: { 1: '1. Device Deck', 2: '2. Digital Trail', 3: '3. Future Lab' },
+    'concepts-academic': { 1: '1. Size and Time', 2: '2. Quality Markers', 3: '3. Reason Path' }
+};
+
 function pruneUsers() {
     const now = Date.now();
     const users = readStorage(STORAGE_KEYS.users, []).filter((user) => user && user.expiresAt > now);
@@ -896,15 +4669,23 @@ function pruneUsers() {
 }
 
 function loadSettings() {
-    state.settings = { ...getDefaultSettings(), ...readStorage(STORAGE_KEYS.settings, {}) };
+    const stored = readStorage(STORAGE_KEYS.settings, {});
+    state.settings = {
+        ...getDefaultSettings(),
+        soundOn: stored.soundOn ?? true,
+        voiceOn: stored.voiceOn ?? false,
+        themeMode: stored.themeMode === 'dark' ? 'dark' : 'light'
+    };
     document.body.dataset.themeMode = state.settings.themeMode;
-    document.body.dataset.motionMode = state.settings.animationsOn ? 'full' : 'reduced';
 }
 
 function saveSettings() {
-    writeStorage(STORAGE_KEYS.settings, state.settings);
+    writeStorage(STORAGE_KEYS.settings, {
+        soundOn: state.settings.soundOn,
+        voiceOn: state.settings.voiceOn,
+        themeMode: state.settings.themeMode
+    });
     document.body.dataset.themeMode = state.settings.themeMode;
-    document.body.dataset.motionMode = state.settings.animationsOn ? 'full' : 'reduced';
 }
 
 function loadProgress() {
@@ -1137,65 +4918,36 @@ function getManagedUserById(userId) {
 }
 
 function syncControlManagedSelectionState() {
-    const managedUsers = getManagedUsers();
-    const validIds = new Set(managedUsers.map((user) => getUserId(user)));
-    state.controlManagedUserIds = Array.from(new Set((state.controlManagedUserIds || []).filter((userId) => validIds.has(userId))));
-    if (state.controlManageAllUsers && !managedUsers.length) {
-        state.controlManageAllUsers = false;
-    }
-    state.controlManagedUserId = state.controlManagedUserIds[0] || '';
-    return managedUsers;
+    state.controlManageAllUsers = false;
+    state.controlManagedUserIds = [];
+    state.controlManagedUserId = '';
+    return [];
 }
 
 function getControlTargetUserIds() {
-    const managedUsers = syncControlManagedSelectionState();
-    if (state.controlManageAllUsers) {
-        return managedUsers.map((user) => getUserId(user));
-    }
-    return [...state.controlManagedUserIds];
+    return [];
 }
 
 function getControlSelectedUsers() {
-    const targetIds = new Set(getControlTargetUserIds());
-    return getManagedUsers().filter((user) => targetIds.has(getUserId(user)));
+    return [];
 }
 
 function getControlManagedReferenceUser() {
-    const selectedUsers = getControlSelectedUsers();
-    if (selectedUsers.length) return selectedUsers[0];
-    return state.user || getManagedUsers()[0] || null;
+    return null;
 }
 
 function getControlManagedSelectionLabel() {
-    const managedUsers = syncControlManagedSelectionState();
-    if (state.controlManageAllUsers && managedUsers.length) {
-        return tc('allManagedUsers');
-    }
-    if (state.controlManagedUserIds.length === 1) {
-        const selectedUser = getManagedUserById(state.controlManagedUserIds[0]);
-        return selectedUser ? `${selectedUser.profileEmoji || '\uD83E\uDDE0'} ${selectedUser.username}` : tc('userSelect');
-    }
-    if (state.controlManagedUserIds.length > 1) {
-        return tc('selectedUsersCount', { count: state.controlManagedUserIds.length });
-    }
-    return tc('userSelect');
+    return '';
 }
 
-function setControlManagedSelection(userIds = [], { selectAll = false, touched = true } = {}) {
-    state.controlManageAllUsers = selectAll;
-    state.controlManagedUserIds = Array.from(new Set((userIds || []).filter(Boolean)));
-    state.controlManagedSelectionTouched = touched || state.controlManagedSelectionTouched;
-    syncControlManagedSelectionState();
+function setControlManagedSelection() {
+    state.controlManageAllUsers = false;
+    state.controlManagedUserIds = [];
+    state.controlManagedUserId = '';
 }
 
-function toggleControlManagedUser(userId) {
-    const currentIds = new Set(state.controlManagedUserIds || []);
-    if (currentIds.has(userId)) {
-        currentIds.delete(userId);
-    } else {
-        currentIds.add(userId);
-    }
-    setControlManagedSelection(Array.from(currentIds), { selectAll: false, touched: true });
+function toggleControlManagedUser() {
+    return;
 }
 
 function cleanControlText(value, maxLength = 140) {
@@ -1208,14 +4960,9 @@ async function hashText(value) {
     return Array.from(new Uint8Array(hashBuffer)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-async function unlockControlMode(rawKey) {
-    const hash = await hashText(String(rawKey || '').trim());
-    const unlocked = hash === CONTROL_MODE_HASH;
-    state.controlModeUnlocked = unlocked;
-    if (unlocked) {
-        sessionStorage.setItem(CONTROL_SESSION_KEY, '1');
-    }
-    return unlocked;
+async function unlockControlMode() {
+    state.controlModeUnlocked = false;
+    return false;
 }
 
 function removeUserFromRanking(userId) {
@@ -1234,8 +4981,7 @@ async function closeManagedSession(userId) {
     writeAllProgress(allProgress);
 
     if (userId === getUserId(state.user)) {
-        sessionStorage.removeItem(CONTROL_SESSION_KEY);
-        state.controlModeUnlocked = false;
+                state.controlModeUnlocked = false;
         localStorage.removeItem(STORAGE_KEYS.activeUser);
         state.sharedLeaderboard = state.sharedLeaderboard.filter((user) => getUserId(user) !== userId);
         await expireSharedLeaderboardUser(userId, { sessionClosed: true, hiddenFromLeaderboard: true });
@@ -1244,16 +4990,8 @@ async function closeManagedSession(userId) {
         return true;
     }
 
-    state.controlManagedUserIds = (state.controlManagedUserIds || []).filter((id) => id !== userId);
-    if (state.controlManagedUserId === userId) {
-        state.controlManagedUserId = state.controlManagedUserIds[0] || '';
-    }
-
     state.sharedLeaderboard = state.sharedLeaderboard.filter((user) => getUserId(user) !== userId);
     await expireSharedLeaderboardUser(userId, { sessionClosed: true, hiddenFromLeaderboard: true });
-    if (!state.controlManagedUserIds.length) {
-        state.controlManageAllUsers = false;
-    }
     return false;
 }
 
@@ -1331,163 +5069,12 @@ function getStage(themeId = state.activeThemeId, stageId = state.activeStageId) 
     return theme ? theme.stages.find((stage) => stage.id === stageId) || null : null;
 }
 
-const THEME_UI_ES = {
-    'basic-communication': {
-        title: 'Comunicación básica',
-        summary: 'Saludos, respuestas rápidas y comienzos sociales con seguridad.',
-        stages: {
-            1: { name: 'Hablar en ruta', focus: 'Saludos y cortesía básica' },
-            2: { name: 'Respuestas rápidas', focus: 'Respuestas breves y palabras de apoyo' },
-            3: { name: 'Chispa social', focus: 'Amistad, expresión oral y escucha' }
-        }
-    },
-    'grammar-language': {
-        title: 'Gramática y lenguaje',
-        summary: 'Acciones, descripciones y conectores para expresar ideas con lógica.',
-        stages: {
-            1: { name: 'Acciones clave', focus: 'Verbos esenciales' },
-            2: { name: 'Describe el panorama', focus: 'Adjetivos y cualidades' },
-            3: { name: 'Pasos lógicos', focus: 'Conectar ideas' }
-        }
-    },
-    'human-body-identity': {
-        title: 'Cuerpo humano e identidad',
-        summary: 'Partes del cuerpo, emociones e identidad personal.',
-        stages: {
-            1: { name: 'Bases del cuerpo', focus: 'Vocabulario visible del cuerpo' },
-            2: { name: 'Clima emocional', focus: 'Emociones y estados' },
-            3: { name: 'Quién eres', focus: 'Vocabulario de identidad' }
-        }
-    },
-    'personal-social-life': {
-        title: 'Vida personal y social',
-        summary: 'Rutina del hogar, celebraciones y conexiones del día a día.',
-        stages: {
-            1: { name: 'Ritmo del hogar', focus: 'Objetos de la vida cotidiana' },
-            2: { name: 'Momentos sociales', focus: 'Personas y eventos' },
-            3: { name: 'Rutina diaria', focus: 'Rutina y entorno cercano' }
-        }
-    },
-    'education-work': {
-        title: 'Educación y trabajo',
-        summary: 'Herramientas de estudio, profesiones y crecimiento de habilidades.',
-        stages: {
-            1: { name: 'Base del aula', focus: 'Fundamentos escolares' },
-            2: { name: 'Camino profesional', focus: 'Trabajos comunes' },
-            3: { name: 'Cima de habilidades', focus: 'Proyectos y crecimiento' }
-        }
-    },
-    'places-environment': {
-        title: 'Lugares y entorno',
-        summary: 'Lugares familiares, paisajes y el mundo que te rodea.',
-        stages: {
-            1: { name: 'Lugares cercanos', focus: 'Sitios que visitas con frecuencia' },
-            2: { name: 'Ruta del paisaje', focus: 'Naturaleza a tu alrededor' },
-            3: { name: 'Visión del mundo', focus: 'Asentamientos y rutas' }
-        }
-    },
-    'movement-navigation': {
-        title: 'Movimiento y orientación',
-        summary: 'Movimiento, transporte y control del recorrido.',
-        stages: {
-            1: { name: 'Muévete ya', focus: 'Palabras básicas de movimiento' },
-            2: { name: 'Línea de transporte', focus: 'Vehículos y viajes' },
-            3: { name: 'Sentido de ruta', focus: 'Dirección y herramientas de viaje' }
-        }
-    },
-    'shopping-daily-life': {
-        title: 'Compras y vida diaria',
-        summary: 'Objetos útiles, palabras de mercado y necesidades cotidianas.',
-        stages: {
-            1: { name: 'Kit útil', focus: 'Objetos del día a día' },
-            2: { name: 'Palabras de mercado', focus: 'Comprar y pagar' },
-            3: { name: 'Estante diario', focus: 'Necesidades cotidianas' }
-        }
-    },
-    'clothing-style': {
-        title: 'Ropa y estilo',
-        summary: 'Prendas, accesorios e identidad visual.',
-        stages: {
-            1: { name: 'Base del clóset', focus: 'Prendas principales' },
-            2: { name: 'Notas de estilo', focus: 'Cualidades visuales' },
-            3: { name: 'Toque final', focus: 'Accesorios y acabado del atuendo' }
-        }
-    },
-    'food-drinks': {
-        title: 'Comida y bebidas',
-        summary: 'Alimentos diarios, comidas favoritas y vocabulario de cocina.',
-        stages: {
-            1: { name: 'Base de cocina', focus: 'Palabras simples de comida' },
-            2: { name: 'Comidas favoritas', focus: 'Platos comunes' },
-            3: { name: 'Cima del menú', focus: 'Cocina e ideas de menú' }
-        }
-    },
-    'nature-weather': {
-        title: 'Naturaleza y clima',
-        summary: 'Cielo, animales y escenas de la tierra.',
-        stages: {
-            1: { name: 'Señales del cielo', focus: 'Clima básico' },
-            2: { name: 'Amigos salvajes', focus: 'Animales y criaturas' },
-            3: { name: 'Escala terrestre', focus: 'Terreno y cambios estacionales' }
-        }
-    },
-    'culture-leisure': {
-        title: 'Cultura y ocio',
-        summary: 'Diversión, deportes y expresión creativa.',
-        stages: {
-            1: { name: 'Tiempo libre', focus: 'Inicio del ocio' },
-            2: { name: 'Pulso deportivo', focus: 'Juego y competencia' },
-            3: { name: 'Cima creativa', focus: 'Presentaciones y eventos' }
-        }
-    },
-    'tools-objects': {
-        title: 'Herramientas y objetos',
-        summary: 'Herramientas útiles, objetos del hogar y palabras de materiales.',
-        stages: {
-            1: { name: 'Básicos útiles', focus: 'Objetos simples' },
-            2: { name: 'Banco de herramientas', focus: 'Herramientas prácticas' },
-            3: { name: 'Laboratorio de materiales', focus: 'Lenguaje de objetos' }
-        }
-    },
-    technology: {
-        title: 'Tecnología',
-        summary: 'Dispositivos, herramientas digitales y vocabulario orientado al futuro.',
-        stages: {
-            1: { name: 'Base de dispositivos', focus: 'Hardware moderno' },
-            2: { name: 'Ruta digital', focus: 'Palabras del mundo en línea' },
-            3: { name: 'Laboratorio del futuro', focus: 'Conceptos avanzados de tecnología' }
-        }
-    },
-    'concepts-academic': {
-        title: 'Conceptos y academia',
-        summary: 'Cualidades, comparaciones y vocabulario de razonamiento.',
-        stages: {
-            1: { name: 'Tamaño y tiempo', focus: 'Comparaciones esenciales' },
-            2: { name: 'Indicadores de calidad', focus: 'Ideas descriptivas' },
-            3: { name: 'Ruta de la razón', focus: 'Lógica y relación' }
-        }
-    }
-};
-
 function localizeTheme(theme) {
-    if (!theme || state.settings?.language !== 'es') return theme;
-    const locale = THEME_UI_ES[theme.id];
-    if (!locale) return theme;
-    return {
-        ...theme,
-        title: locale.title || theme.title,
-        summary: locale.summary || theme.summary,
-        stages: theme.stages.map((stage) => {
-            const stageLocale = locale.stages?.[stage.id];
-            return stageLocale ? { ...stage, name: stageLocale.name, focus: stageLocale.focus } : stage;
-        })
-    };
+    return theme;
 }
 
 function localizeStage(themeId, stage) {
-    if (!stage || state.settings?.language !== 'es') return stage;
-    const stageLocale = THEME_UI_ES[themeId]?.stages?.[stage.id];
-    return stageLocale ? { ...stage, name: stageLocale.name, focus: stageLocale.focus } : stage;
+    return stage;
 }
 
 function getThemePalette(themeId) {
@@ -1527,6 +5114,84 @@ function applyThemePalette() {
 
 function convertTerm(raw) {
     return { en: repairPotentialMojibake(raw[0]), es: repairPotentialMojibake(raw[1]), emoji: repairPotentialMojibake(raw[2]), hint: repairPotentialMojibake(raw[3]) };
+}
+
+function getLearnImageCandidates(themeId, stageId, termEn) {
+    const themeFolder = LEARN_IMAGE_THEME_FOLDERS[themeId];
+    const stageFolder = LEARN_IMAGE_STAGE_FOLDERS[themeId]?.[stageId];
+    const assetSlug = slugifyAssetName(termEn);
+    if (!themeFolder || !stageFolder || !assetSlug) return [];
+    const basePath = `assets/images/${themeFolder}/${stageFolder}/${assetSlug}`;
+    return LEARN_IMAGE_EXTENSIONS.map((extension) => `${basePath}.${extension}`);
+}
+
+function hydrateLearnMedia(card) {
+    const media = document.querySelector('.learn-card__media');
+    const image = media?.querySelector('.learn-card__image');
+    const fallback = media?.querySelector('.learn-card__fallback');
+    if (!media || !image || !fallback) return;
+
+    const sources = Array.isArray(card?.imageCandidates) ? card.imageCandidates.filter(Boolean) : [];
+    if (!sources.length) {
+        media.classList.remove('learn-card__media--loaded');
+        image.hidden = true;
+        fallback.hidden = false;
+        return;
+    }
+
+    const applyLoadedMedia = (candidate) => {
+        image.src = candidate;
+        image.alt = card.imageAlt || card.en;
+        image.hidden = false;
+        fallback.hidden = true;
+        media.classList.add('learn-card__media--loaded');
+    };
+
+    media.classList.remove('learn-card__media--loaded');
+    image.hidden = true;
+    fallback.hidden = true;
+
+    let index = 0;
+    const tryNext = () => {
+        if (index >= sources.length) {
+            media.classList.remove('learn-card__media--loaded');
+            image.hidden = true;
+            fallback.hidden = false;
+            image.removeAttribute('src');
+            return;
+        }
+
+        const candidate = sources[index];
+        const cachedState = LEARN_IMAGE_CACHE.get(candidate);
+        if (cachedState === 'loaded') {
+            applyLoadedMedia(candidate);
+            return;
+        }
+        if (cachedState === 'missing') {
+            index += 1;
+            tryNext();
+            return;
+        }
+        image.onload = () => {
+            LEARN_IMAGE_CACHE.set(candidate, 'loaded');
+            image.alt = card.imageAlt || card.en;
+            image.hidden = false;
+            fallback.hidden = true;
+            media.classList.add('learn-card__media--loaded');
+        };
+        image.onerror = () => {
+            LEARN_IMAGE_CACHE.set(candidate, 'missing');
+            image.hidden = true;
+            image.removeAttribute('src');
+            index += 1;
+            tryNext();
+        };
+        image.hidden = false;
+        fallback.hidden = true;
+        image.src = candidate;
+    };
+
+    tryNext();
 }
 
 function buildChoices(answerTerm, pool) {
@@ -1716,15 +5381,321 @@ function buildContextQuestion(answerTerm, pool, themeId) {
 function buildQuestions(stage) {
     const theme = getTheme();
     const pool = theme.stages.flatMap((bucket) => bucket.terms.map(convertTerm));
-    return shuffle(stage.terms.map(convertTerm)).slice(0, 5).map((term) => {
-        if (state.settings.gameMode === 'match') {
-            return { term, ...buildMatchChoices(term, pool, theme.id) };
-        }
-        if (state.settings.gameMode === 'context') {
-            return { term, ...buildContextQuestion(term, pool, theme.id) };
-        }
-        return { term, options: buildChoices(term, pool) };
+    return shuffle(stage.terms.map(convertTerm)).slice(0, 5).map((term) => ({ term, ...buildMatchChoices(term, pool, theme.id) }));
+}
+
+function getStageTerms(stage = getStage()) {
+    const theme = getTheme();
+    if (!stage || !theme) return [];
+    const stagePool = [
+        ...(stage.terms || []),
+        ...(stage.extraTerms || [])
+    ].map(convertTerm);
+    const stageTerms = shuffle(stagePool);
+    const selected = [];
+    const seen = new Set();
+
+    const addTerm = (term) => {
+        const key = normalizeWord(term.en);
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        selected.push(term);
+    };
+
+    stageTerms.forEach(addTerm);
+
+    return selected.slice(0, 10);
+}
+
+function buildLearnDeck(stage = getStage()) {
+    return getStageTerms(stage).map((term, index) => ({
+        ...term,
+        cardIndex: index + 1,
+        placeholderLabel: t('learnPlaceholder'),
+        imageCandidates: getLearnImageCandidates(state.activeThemeId, stage.id, term.en),
+        imageAlt: `${term.en} - ${term.es}`
+    }));
+}
+
+function buildAssessItems(stage = getStage()) {
+    const items = getStageTerms(stage);
+    return {
+        items,
+        bank: shuffle(items.map((term) => term.en))
+    };
+}
+
+function isStageUnlocked(themeId, stageId) {
+    if (stageId <= 1) return true;
+    const results = state.progress.stageResults[themeId] || {};
+    const previous = results[stageId - 1];
+    return Boolean(previous && previous.clears > 0);
+}
+
+function getHighestUnlockedStageId(themeId = state.activeThemeId) {
+    const theme = getTheme(themeId);
+    if (!theme) return 1;
+    let highest = 1;
+    theme.stages.forEach((stage) => {
+        if (isStageUnlocked(theme.id, stage.id)) highest = stage.id;
     });
+    return highest;
+}
+
+function flashStageRequirement(lockedStageId) {
+    const requiredStageId = Math.max(1, lockedStageId - 1);
+    const neededOrb = elements.stageList?.querySelector(`[data-stage-orb="${requiredStageId}"]`);
+    const lockedOrb = elements.stageList?.querySelector(`[data-stage-orb="${lockedStageId}"]`);
+    if (!neededOrb || !lockedOrb) return;
+
+    neededOrb.classList.remove('is-fading-needed');
+    neededOrb.classList.add('is-needed');
+    lockedOrb.classList.add('is-blocked-press');
+    const lockedTooltip = lockedOrb.querySelector('.stage-orb__tooltip');
+    if (lockedTooltip) {
+        lockedTooltip.dataset.forceOpen = 'true';
+    }
+
+    window.setTimeout(() => {
+        neededOrb.classList.add('is-fading-needed');
+    }, 980);
+
+    window.setTimeout(() => {
+        neededOrb.classList.remove('is-needed');
+        neededOrb.classList.remove('is-fading-needed');
+        lockedOrb.classList.remove('is-blocked-press');
+        if (lockedTooltip) {
+            delete lockedTooltip.dataset.forceOpen;
+        }
+    }, 1400);
+}
+
+function startLearnPhase() {
+    const stage = getStage();
+    if (!stage) return;
+    resetActiveChallenge();
+    state.challengePhase = 'learn';
+    state.learnDeck = buildLearnDeck(stage);
+    state.learnIndex = 0;
+    state.assessChecked = false;
+    state.assessAnswers = {};
+    renderGame();
+    document.getElementById('gameCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function startAssessPhase() {
+    const stage = getStage();
+    if (!stage) return;
+    stopTimer();
+    state.stageLive = false;
+    state.challengePhase = 'assess';
+    const assess = buildAssessItems(stage);
+    state.assessItems = assess.items;
+    state.assessBank = assess.bank;
+    state.assessAnswers = {};
+    state.assessChecked = false;
+    state.currentQuestion = null;
+    renderGame();
+    document.getElementById('gameCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function stepLearnCard(direction) {
+    if (!state.learnDeck.length) return;
+    const nextIndex = state.learnIndex + direction;
+    if (nextIndex < 0) return;
+    if (nextIndex >= state.learnDeck.length) {
+        startStage();
+        return;
+    }
+    state.learnIndex = nextIndex;
+    renderGame();
+}
+
+function bindLearnInteractions() {
+    const learnDeck = elements.choiceGrid.querySelector('.learn-flow');
+    if (!learnDeck) return;
+
+    learnDeck.querySelector('[data-learn-action="prev"]')?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        stepLearnCard(-1);
+    });
+    learnDeck.querySelector('[data-learn-action="next"]')?.addEventListener('click', (event) => {
+        event.stopPropagation();
+        stepLearnCard(1);
+    });
+    learnDeck.querySelector('.learn-card__media')?.addEventListener('click', () => stepLearnCard(1));
+    learnDeck.querySelector('.learn-card__media')?.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        stepLearnCard(1);
+    });
+
+    learnDeck.addEventListener('touchstart', (event) => {
+        state.learnTouchStartX = event.touches[0]?.clientX || 0;
+    }, { passive: true });
+
+    learnDeck.addEventListener('touchend', (event) => {
+        const endX = event.changedTouches[0]?.clientX || 0;
+        const delta = endX - state.learnTouchStartX;
+        if (Math.abs(delta) < 40) return;
+        stepLearnCard(delta < 0 ? 1 : -1);
+    }, { passive: true });
+}
+
+function submitAssessment() {
+    if (!state.assessItems.length) return;
+
+    const nextAnswers = {};
+    let correctCount = 0;
+
+    state.assessItems.forEach((item, index) => {
+        const input = document.getElementById(`assessInput${index}`);
+        const value = input?.value?.trim() || '';
+        const correct = normalizeWord(value) === normalizeWord(item.en);
+        nextAnswers[item.en] = value;
+        input?.classList.toggle('is-correct', correct);
+        input?.classList.toggle('is-wrong', !correct);
+        input?.setAttribute('aria-invalid', correct ? 'false' : 'true');
+        if (correct) correctCount += 1;
+    });
+
+    state.assessAnswers = nextAnswers;
+    state.assessChecked = true;
+    const assessPoints = correctCount;
+
+    const score = `${correctCount}/${state.assessItems.length}`;
+    setFeedback(
+        correctCount === state.assessItems.length ? 'correct' : 'incorrect',
+        t('assessTitle'),
+        t('assessScore', { score })
+    );
+
+    const summary = state.pendingResultSummary;
+    if (summary) {
+        state.pendingResultSummary = null;
+        const totalEarned = summary.totalEarned + assessPoints;
+        state.progress.points += totalEarned;
+        saveProgress();
+        renderProfile();
+        renderLeaderboard();
+        openResultModal(summary.win, summary.accuracy, totalEarned, assessPoints);
+    }
+}
+
+function renderLearnPhase(theme, stage) {
+    const card = state.learnDeck[state.learnIndex];
+    const total = state.learnDeck.length;
+    if (!card) return;
+    const gameBadges = document.querySelector('.game-badges');
+
+    renderChallengeVisual(theme, { term: { emoji: card.emoji } }, false);
+    elements.challengeTypeLabel.textContent = t('learnTitle');
+    elements.challengePrompt.textContent = t('learnText');
+    elements.challengeHint.textContent = t('learnSwipeHint');
+    elements.challengeExample.textContent = t('learnProgress', { current: state.learnIndex + 1, total });
+    elements.questionCounter.textContent = `${state.learnIndex + 1} / ${total}`;
+    elements.questionCounter.hidden = false;
+    elements.questionCounter.style.display = '';
+    elements.timerBadge.hidden = true;
+    elements.timerBadge.style.display = 'none';
+    elements.streakBadge.hidden = false;
+    elements.streakBadge.style.display = '';
+    if (gameBadges) gameBadges.style.display = '';
+    elements.streakBadge.textContent = stage.name;
+    elements.progressBar.style.width = `${((state.learnIndex + 1) / total) * 100}%`;
+    setFeedback('idle', t('learnTitle'), `${stage.name} · ${stage.focus}`);
+    elements.nextQuestionButton.hidden = true;
+    document.querySelector('.game-footer__stats')?.setAttribute('hidden', 'hidden');
+    elements.choiceGrid.classList.remove('choice-grid--match');
+    elements.choiceGrid.classList.remove('choice-grid--assess');
+    elements.choiceGrid.classList.add('choice-grid--learn');
+
+    elements.choiceGrid.innerHTML = `
+        <div class="learn-flow">
+            <article class="learn-card" aria-label="${card.en}">
+                <div class="learn-card__header">
+                    <span class="learn-card__tag">${card.es}</span>
+                    <strong>${card.en}</strong>
+                    <span>${card.hint}</span>
+                </div>
+                <div class="learn-card__media" tabindex="0" role="button" aria-label="${t('learnNext')}">
+                    <span class="learn-card__nav">
+                        <button class="learn-card__arrow learn-card__arrow--prev" data-learn-action="prev" type="button" ${state.learnIndex === 0 ? 'disabled' : ''} aria-label="${t('learnPrevious')}">&#x2039;</button>
+                        <button class="learn-card__arrow learn-card__arrow--next" data-learn-action="next" type="button" aria-label="${state.learnIndex === total - 1 ? t('learnStartPlay') : t('learnNext')}">&#x203A;</button>
+                    </span>
+                    <img class="learn-card__image" hidden alt="${card.imageAlt}">
+                    <span class="learn-card__fallback"${card.imageCandidates?.length ? ' hidden' : ''}>
+                        <span class="learn-card__placeholder">${card.placeholderLabel}</span>
+                        <span class="learn-card__emoji" aria-hidden="true">${card.emoji}</span>
+                        <span class="learn-card__swipe">${t('learnSwipeHint')}</span>
+                    </span>
+                </div>
+            </article>
+        </div>
+    `;
+
+    hydrateLearnMedia(card);
+    bindLearnInteractions();
+}
+
+function renderAssessPhase(theme, stage) {
+    const columns = [state.assessItems.slice(0, 5), state.assessItems.slice(5, 10)];
+    const gameBadges = document.querySelector('.game-badges');
+    renderChallengeVisual(theme, { term: { emoji: getThemeMatchSignalEmoji(theme.id) } }, false);
+    elements.challengeTypeLabel.textContent = t('assessTitle');
+    elements.challengePrompt.textContent = t('assessText');
+    elements.challengeHint.textContent = t('assessPrompt');
+    elements.challengeExample.textContent = stage.focus;
+    elements.questionCounter.hidden = true;
+    elements.questionCounter.style.display = 'none';
+    elements.timerBadge.hidden = true;
+    elements.timerBadge.style.display = 'none';
+    elements.streakBadge.hidden = true;
+    elements.streakBadge.style.display = 'none';
+    if (gameBadges) gameBadges.style.display = 'none';
+    elements.progressBar.style.width = '100%';
+    setFeedback('idle', t('assessTitle'), t('assessPrompt'));
+    elements.nextQuestionButton.hidden = true;
+    document.querySelector('.game-footer__stats')?.removeAttribute('hidden');
+    elements.choiceGrid.classList.remove('choice-grid--match');
+    elements.choiceGrid.classList.remove('choice-grid--learn');
+    elements.choiceGrid.classList.add('choice-grid--assess');
+
+    elements.choiceGrid.innerHTML = `
+        <div class="assess-flow">
+            <section class="assess-bank" aria-label="${t('assessAnswers')}">
+                <div class="assess-bank__chips">
+                    ${state.assessBank.map((word) => `<span class="assess-bank__chip">${word}</span>`).join('')}
+                </div>
+            </section>
+            <div class="assess-grid">
+                ${columns.map((column, columnIndex) => `
+                    <div class="assess-column" data-column="${columnIndex}">
+                        ${column.map((item, itemIndex) => {
+                            const absoluteIndex = columnIndex * 5 + itemIndex;
+                            return `
+                                <label class="assess-item" for="assessInput${absoluteIndex}">
+                                    <span class="assess-item__emoji">${item.emoji}</span>
+                                    <span class="assess-item__copy">
+                                        <strong>${item.es}</strong>
+                                        <span>${item.hint}</span>
+                                    </span>
+                                    <input class="assess-item__input" id="assessInput${absoluteIndex}" type="text" placeholder="${t('assessPlaceholder')}">
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="assess-flow__actions">
+                <button class="surface-button surface-button--ghost" data-assess-action="retry" type="button">${t('assessRetry')}</button>
+                <button class="surface-button surface-button--primary" data-assess-action="check" type="button">${t('assessCheck')}</button>
+            </div>
+        </div>
+    `;
+
+    elements.choiceGrid.querySelector('[data-assess-action="retry"]')?.addEventListener('click', () => startAssessPhase());
+    elements.choiceGrid.querySelector('[data-assess-action="check"]')?.addEventListener('click', submitAssessment);
 }
 
 function updateSidebarSupport() {
@@ -1763,11 +5734,11 @@ function applyStaticTranslations() {
     document.querySelector('.profile-meta .meta-chip:nth-child(2) span')?.replaceChildren(t('wins'));
     document.querySelector('.profile-meta .meta-chip:nth-child(3) span')?.replaceChildren(t('losses'));
     document.querySelector('.profile-meta .meta-chip:nth-child(4) span')?.replaceChildren(t('time'));
-    document.querySelector('.stage-card .panel-badge')?.replaceChildren(t('stageRoutes'));
+    document.querySelector('.stage-journey .panel-badge')?.replaceChildren(t('stageRoutes'));
     document.querySelector('.game-card .panel-badge')?.replaceChildren(t('themeChallenge'));
     document.querySelector('#stageToggle strong')?.replaceChildren(t('stageRouteBoard'));
     document.querySelector('#stageToggle .panel-toggle__copy span')?.replaceChildren(t('stageRouteBoardText'));
-    const stageGuideSteps = document.querySelectorAll('.stage-card .section-guide .section-guide__step');
+    const stageGuideSteps = document.querySelectorAll('.stage-journey .section-guide .section-guide__step');
     if (stageGuideSteps[0]) stageGuideSteps[0].textContent = t('stageStep1');
     if (stageGuideSteps[1]) stageGuideSteps[1].textContent = t('stageStep2');
     if (stageGuideSteps[2]) stageGuideSteps[2].textContent = t('stageStep3');
@@ -1855,15 +5826,84 @@ function renderStageList() {
     const theme = localizeTheme(getTheme());
     if (!theme) return;
     const results = state.progress.stageResults[theme.id] || {};
+    const highestUnlocked = getHighestUnlockedStageId(theme.id);
+    if (!isStageUnlocked(theme.id, state.activeStageId)) {
+        state.activeStageId = highestUnlocked;
+    }
     elements.stageSectionTitle.textContent = t('themeStagesTitle', { theme: theme.title });
     elements.stageThemeFocus.textContent = theme.summary;
-    elements.stageList.innerHTML = theme.stages.map((stage) => {
+    const stagePositions = [
+        { x: 50, y: 16 },
+        { x: 22, y: 64 },
+        { x: 78, y: 64 },
+        { x: 37, y: 88 },
+        { x: 63, y: 88 }
+    ];
+    elements.stageList.innerHTML = `
+        <div class="stage-tree">
+            ${theme.stages.map((stage, index) => {
         const stageProgress = results[stage.id] || { attempts: 0, clears: 0, bestAccuracy: 0 };
+        const unlocked = isStageUnlocked(theme.id, stage.id);
         const active = stage.id === state.activeStageId;
-        return `<article class="stage-item ${active ? 'is-active' : ''}"><div class="stage-item__topline"><h4>${stage.name}</h4><span class="panel-badge stage-item__badge">${t('stageBadge', { stage: stage.id })}</span></div><p>${stage.focus}</p><div class="stage-item__badges"><span class="stage-badge">${t('pointsBadge', { points: stage.points })}</span><span class="stage-badge">${t('stageBest', { value: stageProgress.bestAccuracy || 0 })}</span><span class="stage-badge">${t('stageClears', { value: stageProgress.clears || 0 })}</span></div><div class="stage-item__footer"><button class="surface-button surface-button--ghost" data-select-stage="${stage.id}" type="button">${t('select')}</button><button class="surface-button surface-button--primary" data-play-stage="${stage.id}" type="button">${t('play')}</button></div></article>`;
-    }).join('');
-    elements.stageList.querySelectorAll('[data-select-stage]').forEach((button) => button.addEventListener('click', () => { state.activeStageId = Number(button.dataset.selectStage); renderStageList(); renderGame(); }));
-    elements.stageList.querySelectorAll('[data-play-stage]').forEach((button) => button.addEventListener('click', () => { state.activeStageId = Number(button.dataset.playStage); startStage(); }));
+        const point = stagePositions[index] || { x: 50, y: 10 + (index * 16) };
+        const stagePointLabel = '15 max points';
+        return `
+            <article class="stage-orb ${active ? 'is-active' : ''} ${unlocked ? 'is-unlocked' : 'is-locked'}" data-stage-orb="${stage.id}" style="left:${point.x}%;top:${point.y}%;">
+                <button class="stage-orb__button" data-stage-node="${stage.id}" type="button" ${unlocked ? '' : 'aria-disabled="true"'}>
+                    <span class="stage-orb__badge">${unlocked ? stage.id : '🔒'}</span>
+                    <span class="stage-orb__name">${stage.name}</span>
+                </button>
+                <div class="stage-orb__tooltip" role="presentation">
+                    <strong>${stage.name}</strong>
+                    <div class="stage-orb__stats">
+                        <span class="stage-orb__stat">${stagePointLabel}</span>
+                        <span class="stage-orb__stat">${t('stageBest', { value: stageProgress.bestAccuracy || 0 })}</span>
+                        <span class="stage-orb__stat">${t('stageClears', { value: stageProgress.clears || 0 })}</span>
+                    </div>
+                    ${unlocked ? '' : `<span class="stage-orb__lock-note">Clear Stage ${Math.max(1, stage.id - 1)} to unlock this route.</span>`}
+                </div>
+            </article>
+        `;
+    }).join('')}
+        </div>
+    `;
+    elements.stageList.querySelectorAll('[data-stage-node]').forEach((button) => button.addEventListener('click', () => {
+        const stageId = Number(button.dataset.stageNode);
+        if (!isStageUnlocked(theme.id, stageId)) {
+            flashStageRequirement(stageId);
+            pushToast(randomFrom(EVEREST_LINES.info), `Complete stage ${stageId - 1} first to unlock this climb.`, 'info');
+            return;
+        }
+        const now = Date.now();
+        const touchLikeDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+        state.activeStageId = stageId;
+        renderStageList();
+        renderGame();
+        if (touchLikeDevice) {
+            const orb = elements.stageList?.querySelector(`[data-stage-orb="${stageId}"]`);
+            const tooltip = orb?.querySelector('.stage-orb__tooltip');
+            elements.stageList?.querySelectorAll('.stage-orb__tooltip[data-force-open]').forEach((node) => {
+                if (node !== tooltip) delete node.dataset.forceOpen;
+            });
+            if (state.stageTapMeta.id === stageId && now - state.stageTapMeta.time < 420) {
+                state.stageTapMeta = { id: 0, time: 0 };
+                if (tooltip) delete tooltip.dataset.forceOpen;
+                startLearnPhase();
+                return;
+            }
+            if (tooltip) {
+                tooltip.dataset.forceOpen = 'true';
+            }
+            state.stageTapMeta = { id: stageId, time: now };
+            return;
+        }
+        if (state.stageTapMeta.id === stageId && now - state.stageTapMeta.time < 360) {
+            state.stageTapMeta = { id: 0, time: 0 };
+            startLearnPhase();
+            return;
+        }
+        state.stageTapMeta = { id: stageId, time: now };
+    }));
 }
 
 function renderHero() {
@@ -1872,14 +5912,16 @@ function renderHero() {
     elements.welcomeSubtitle.textContent = t('subtitle');
     elements.activeThemeName.textContent = theme ? theme.title : 'Everest';
     elements.activeModeLabel.textContent = getGameModeLabel();
-    elements.heroStartButton.textContent = t('startStage');
-    elements.heroExploreButton.textContent = t('openLibrary');
-    elements.scrollThemeIntoViewButton.textContent = t('focusRoute');
-    const nextThemeLabel = state.settings.themeMode === 'light' ? t('darkMode') : t('lightMode');
-    const nextThemeSymbol = state.settings.themeMode === 'light' ? '\uD83C\uDF19' : '\u2600\uFE0F';
-    elements.themeModeQuickToggle.innerHTML = `<span class="mini-theme-toggle__symbol" aria-hidden="true">${nextThemeSymbol}</span>`;
-    elements.themeModeQuickToggle.setAttribute('aria-label', nextThemeLabel);
-    elements.themeModeQuickToggle.setAttribute('title', nextThemeLabel);
+    if (elements.heroLearnButton) elements.heroLearnButton.textContent = t('learn');
+    if (elements.heroStartButton) elements.heroStartButton.textContent = t('startStageShort');
+    if (elements.heroAssessButton) elements.heroAssessButton.textContent = t('assess');
+    if (elements.themeModeQuickToggle) {
+        const nextThemeLabel = state.settings.themeMode === 'light' ? t('darkMode') : t('lightMode');
+        const nextThemeSymbol = state.settings.themeMode === 'light' ? '\uD83C\uDF19' : '\u2600\uFE0F';
+        elements.themeModeQuickToggle.innerHTML = `<span class="mini-theme-toggle__symbol" aria-hidden="true">${nextThemeSymbol}</span>`;
+        elements.themeModeQuickToggle.setAttribute('aria-label', nextThemeLabel);
+        elements.themeModeQuickToggle.setAttribute('title', nextThemeLabel);
+    }
 }
 
 function renderProfile() {
@@ -1936,6 +5978,7 @@ function renderChallengeVisual(theme, question, matchMode) {
 function resetActiveChallenge() {
     stopTimer();
     state.stageLive = false;
+    state.challengePhase = 'idle';
     state.currentQuestion = null;
     state.questions = [];
     state.questionIndex = 0;
@@ -1948,11 +5991,16 @@ function resetActiveChallenge() {
     state.questionResolved = false;
     state.matchSelection = { signal: '', emoji: '' };
     state.lastResolvedAnswer = '';
+    state.learnDeck = [];
+    state.learnIndex = 0;
+    state.assessItems = [];
+    state.assessBank = [];
+    state.assessAnswers = {};
+    state.assessChecked = false;
+    state.pendingResultSummary = null;
 }
 
 function toggleGameModeVisibility() {
-    const typingMode = state.settings.gameMode === 'typing';
-    elements.typingForm.classList.toggle('is-hidden-for-mode', !typingMode);
     elements.choiceGrid.classList.toggle('is-hidden-for-mode', false);
 }
 
@@ -1960,24 +6008,48 @@ function renderGame() {
     const theme = localizeTheme(getTheme());
     const stage = localizeStage(state.activeThemeId, getStage());
     if (!theme || !stage) return;
-    const matchMode = state.settings.gameMode === 'match';
-    const contextMode = state.settings.gameMode === 'context';
-    const typingMode = state.settings.gameMode === 'typing';
     const gameText = t;
+    const gameLayout = document.querySelector('.game-layout');
+    const gameFeedback = document.getElementById('gameFeedback');
+    const gameFooterStats = document.querySelector('.game-footer__stats');
+    const gameBadges = document.querySelector('.game-badges');
     state.progress.lastPlayedTheme = theme.id;
-    elements.gameCard?.classList.toggle('is-match-mode', matchMode);
-    elements.gameCard?.classList.toggle('is-context-mode', contextMode);
-    elements.challengeVisual.classList.toggle('is-hidden-for-mode', matchMode);
+    elements.gameCard?.classList.add('is-match-mode');
+    elements.gameCard?.classList.remove('is-context-mode');
+    elements.challengeVisual.classList.toggle('is-hidden-for-mode', false);
+    if (elements.stageJourney) {
+        elements.stageJourney.hidden = state.challengePhase !== 'idle' || state.stageLive;
+        elements.stageJourney.style.display = state.challengePhase === 'idle' && !state.stageLive ? '' : 'none';
+    }
+    elements.timerBadge.hidden = false;
+    if (gameBadges) gameBadges.style.display = '';
+    gameFooterStats?.removeAttribute('hidden');
+    if (gameLayout) gameLayout.style.display = '';
+    if (gameFeedback) gameFeedback.style.display = '';
     elements.gameThemeTitle.textContent = `${theme.title} - ${stage.name}`;
     elements.gameThemeDescription.textContent = stage.focus;
     elements.stagePointsLabel.textContent = `${gameText('stagePoints')}: ${state.stagePoints}`;
     elements.stageAccuracyLabel.textContent = `${gameText('accuracy')}: ${state.latestAccuracy}%`;
-    elements.typingSubmitButton.textContent = gameText('checkAnswer');
-    elements.typingInput.placeholder = gameText('typePlaceholder');
     elements.nextQuestionButton.textContent = gameText('nextChallenge');
     elements.resetStageButton.textContent = gameText('replay');
 
+    if (state.challengePhase === 'learn') {
+        if (gameLayout) gameLayout.style.display = 'none';
+        if (gameFeedback) gameFeedback.style.display = 'none';
+        renderLearnPhase(theme, stage);
+        return;
+    }
+
+    if (state.challengePhase === 'assess') {
+        renderAssessPhase(theme, stage);
+        return;
+    }
+
     if (!state.stageLive || !state.currentQuestion) {
+        if (gameLayout) gameLayout.style.display = 'none';
+        if (gameFeedback) gameFeedback.style.display = 'none';
+        gameFooterStats?.setAttribute('hidden', 'hidden');
+        elements.timerBadge.hidden = true;
         renderChallengeVisual(theme, null, false);
         elements.challengeTypeLabel.textContent = gameText('routeFocus');
         elements.challengePrompt.textContent = stage.focus;
@@ -1985,12 +6057,16 @@ function renderGame() {
         elements.challengeExample.textContent = `${theme.summary} ${randomFrom(EVEREST_LINES.info)}`;
         elements.choiceGrid.innerHTML = '';
         elements.choiceGrid.classList.remove('choice-grid--match');
-        elements.typingInput.value = '';
-        elements.typingInput.disabled = true;
-        elements.typingSubmitButton.disabled = true;
+        elements.choiceGrid.classList.remove('choice-grid--learn');
+        elements.choiceGrid.classList.remove('choice-grid--assess');
         elements.nextQuestionButton.hidden = true;
+        elements.questionCounter.hidden = false;
+        elements.questionCounter.style.display = '';
+        elements.streakBadge.hidden = false;
+        elements.streakBadge.style.display = '';
         elements.questionCounter.textContent = '0 / 0';
         elements.timerBadge.textContent = '15s';
+        elements.timerBadge.style.display = 'none';
         elements.streakBadge.textContent = 'Streak 0';
         elements.progressBar.style.width = '0%';
         setFeedback('idle', gameText('idleTitle'), gameText('idleText'));
@@ -1999,110 +6075,61 @@ function renderGame() {
     }
 
     const question = state.currentQuestion;
-    const resolvedNormalized = normalizeWord(state.lastResolvedAnswer || '');
-    const targetNormalized = normalizeWord(question.term.en);
-    const contextAnsweredCorrect = contextMode && state.questionResolved && resolvedNormalized === targetNormalized;
-    const contextAnsweredWrong = contextMode && state.questionResolved && resolvedNormalized !== targetNormalized;
-    const contextSentenceHtml = contextMode
-        ? question.sentence.replace(
-            '____',
-            contextAnsweredCorrect
-                ? `<span class="context-card__solved">${question.term.en}</span>`
-                : `<span class="context-card__blank ${contextAnsweredWrong ? 'is-wrong' : ''}">${gameText('contextBlank')}</span>`
-        )
-        : '';
-    if (!matchMode) {
-        renderChallengeVisual(theme, question, false);
-    }
-    const selectedEmojiOption = matchMode ? question.emojiChoices.find((option) => normalizeWord(option.en) === state.matchSelection.emoji) : null;
+    renderChallengeVisual(theme, question, false);
+    if (gameLayout) gameLayout.style.display = '';
+    if (gameFeedback) gameFeedback.style.display = '';
+    gameFooterStats?.removeAttribute('hidden');
+    elements.timerBadge.hidden = false;
+    elements.timerBadge.style.display = '';
+    elements.questionCounter.hidden = false;
+    elements.questionCounter.style.display = '';
+    elements.streakBadge.hidden = false;
+    elements.streakBadge.style.display = '';
+    const selectedEmojiOption = question.emojiChoices.find((option) => normalizeWord(option.en) === state.matchSelection.emoji) || null;
     elements.challengeTypeLabel.textContent = getGameModeLabel();
-    elements.challengePrompt.textContent = matchMode
-        ? gameText('matchPairPrompt', { word: question.term.en })
-        : (contextMode ? gameText('contextPrompt') : (typingMode ? gameText('typeEnglish', { word: question.term.es }) : gameText('chooseEnglish', { word: question.term.es })));
-    elements.challengeHint.textContent = matchMode
-        ? `${gameText('hintPrefix')}: ${question.term.es} · ${question.term.hint}`
-        : (contextMode ? `${gameText('contextClueLabel')}: ${question.contextClue}` : `${gameText('hintPrefix')}: ${question.term.hint}`);
-    elements.challengeExample.textContent = matchMode
-        ? `${gameText('matchPairHelp')} ${selectedEmojiOption ? `${gameText('matchSelectionEmoji')}: ${selectedEmojiOption.emoji} ${selectedEmojiOption.es}` : gameText('matchSelectionIdle')}`
-        : (contextMode ? gameText('contextHelp') : `${gameText('examplePrefix')}: ${theme.summary}`);
+    elements.challengePrompt.textContent = gameText('matchPairPrompt', { word: question.term.en });
+    elements.challengeHint.textContent = `${gameText('hintPrefix')}: ${question.term.hint}`;
+    elements.challengeExample.textContent = `${gameText('matchPairHelp')} ${selectedEmojiOption ? `${gameText('matchSelectionEmoji')}: ${selectedEmojiOption.emoji} ${selectedEmojiOption.es}` : gameText('matchSelectionIdle')}`;
     elements.questionCounter.textContent = `${state.questionIndex + 1} / ${state.questions.length}`;
     elements.timerBadge.textContent = `${state.secondsLeft}s`;
     elements.streakBadge.textContent = `Streak ${state.streak}`;
     elements.progressBar.style.width = `${(state.questionIndex / state.questions.length) * 100}%`;
-    elements.typingInput.disabled = !typingMode || state.questionResolved;
-    elements.typingSubmitButton.disabled = !typingMode || state.questionResolved;
-    elements.typingInput.value = '';
     elements.nextQuestionButton.hidden = !state.questionResolved;
     toggleGameModeVisibility();
 
-    if (matchMode) {
-        elements.choiceGrid.classList.add('choice-grid--match');
-        elements.choiceGrid.innerHTML = `
-            <div class="match-summit">
-                <div class="match-summit__intro">
-                    <span class="match-summit__eyebrow">${gameText('summitMatch')}</span>
-                    <p class="match-summit__guide">${gameText('matchPairHelp')}</p>
-                </div>
-                <div class="match-board">
-                    <section class="match-center match-center--left" aria-label="${question.term.en}">
-                        <div class="match-center__pulse"></div>
-                        <span class="match-center__badge">${gameText('summitMatch')}</span>
-                        <span class="match-center__mini">${gameText('matchSelectionIdle')}</span>
-                        <div class="match-center__core">
-                            <span class="match-center__word-label">${gameText('challengeWord')}</span>
-                            <strong class="match-center__word">${question.term.en}</strong>
-                            <span class="match-center__meaning">${question.term.es}</span>
-                            <span class="match-center__hint-line">${question.term.hint}</span>
-                        </div>
-                        <div class="match-center__status">
-                            <span class="match-center__status-pill is-filled">${getThemeMatchSignalEmoji(question.themeId)} ${localizeTheme(getTheme(question.themeId))?.title || gameText('matchSignalLabel')}</span>
-                            <span class="match-center__status-pill ${selectedEmojiOption ? 'is-filled' : ''}">${selectedEmojiOption ? `${selectedEmojiOption.emoji} ${selectedEmojiOption.es}` : gameText('matchMeaningPending')}</span>
-                        </div>
-                    </section>
-                    <section class="match-lane match-lane--emoji" aria-label="${gameText('matchEmojiLabel')}">
-                        <span class="match-lane__label">${gameText('matchEmojiStep')}</span>
-                        <div class="match-column__list">
-                            ${question.emojiChoices.map((option) => `<button class="choice-button choice-button--match ${normalizeWord(option.en) === state.matchSelection.emoji ? 'is-selected' : ''}" data-match-side="emoji" data-match-value="${option.en}" type="button" style="display:grid !important;grid-template-columns:auto minmax(0,1fr) !important;align-items:center !important;column-gap:1.04rem !important;padding:.7rem .84rem !important;"><span class="choice-button__media" style="display:grid !important;justify-items:center !important;align-content:center !important;gap:.1rem !important;"><span class="choice-button__kicker" style="display:inline-flex !important;align-items:center !important;justify-content:center !important;min-width:2rem !important;min-height:1.18rem !important;padding:0 .35rem !important;">${option.laneLabel}</span><span class="choice-button__emoji" style="font-size:1.58rem !important;line-height:1 !important;">${option.emoji}</span></span><span class="choice-button__copy" style="display:flex !important;flex-direction:column !important;justify-content:center !important;align-items:flex-start !important;min-width:0 !important;"><span class="choice-button__title" style="display:block !important;font-size:1.3rem !important;line-height:1.14 !important;font-weight:800 !important;">${option.es}</span><span class="choice-button__detail" style="display:block !important;margin-top:.08rem !important;font-size:.82rem !important;line-height:1.16 !important;font-weight:700 !important;">${option.hint}</span></span></button>`).join('')}
-                        </div>
-                    </section>
-                </div>
+    elements.choiceGrid.classList.add('choice-grid--match');
+    elements.choiceGrid.classList.remove('choice-grid--learn');
+    elements.choiceGrid.classList.remove('choice-grid--assess');
+    elements.choiceGrid.innerHTML = `
+        <div class="match-summit">
+            <div class="match-summit__intro">
+                <span class="match-summit__eyebrow">${gameText('summitMatch')}</span>
+                <p class="match-summit__guide">${gameText('matchPairHelp')}</p>
             </div>
-        `;
-        elements.choiceGrid.querySelectorAll('[data-match-side]').forEach((button) => button.addEventListener('click', () => handleMatchChoice(button.dataset.matchSide, button.dataset.matchValue)));
-    } else if (contextMode) {
-        elements.choiceGrid.classList.remove('choice-grid--match');
-        elements.choiceGrid.classList.add('choice-grid--context');
-        elements.choiceGrid.innerHTML = `
-            <div class="context-trail">
-                <section class="context-card" aria-label="${gameText('summitContext')}">
-                    <span class="context-card__badge">${gameText('contextBadge')}</span>
-                    <div class="context-card__sentence">
-                        ${contextSentenceHtml}
+            <div class="match-board">
+                <section class="match-center match-center--left" aria-label="${question.term.en}">
+                    <div class="match-center__pulse"></div>
+                    <span class="match-center__badge">${gameText('summitMatch')}</span>
+                    <span class="match-center__mini">${gameText('matchSelectionIdle')}</span>
+                    <div class="match-center__core">
+                        <span class="match-center__word-label">${gameText('challengeWord')}</span>
+                        <strong class="match-center__word">${question.term.en}</strong>
                     </div>
-                    <div class="context-card__meta">
-                        <span class="context-card__hint">${question.contextClue}</span>
+                    <div class="match-center__status">
+                        <span class="match-center__status-pill is-filled">${getThemeMatchSignalEmoji(question.themeId)} ${localizeTheme(getTheme(question.themeId))?.title || gameText('matchSignalLabel')}</span>
+                        <span class="match-center__status-pill ${selectedEmojiOption ? 'is-filled' : ''}">${selectedEmojiOption ? `${selectedEmojiOption.emoji} ${selectedEmojiOption.es}` : gameText('matchMeaningPending')}</span>
                     </div>
                 </section>
-                <section class="context-options" aria-label="${gameText('contextChoiceStep')}">
-                    <span class="context-options__label">${gameText('contextChoiceStep')}</span>
-                    <div class="context-options__grid">
-                        ${question.options.map((option, index) => `<button class="choice-button choice-button--context" data-choice="${option.en}" type="button"><span class="choice-button__kicker">${index + 1}</span><span class="choice-button__copy"><span class="choice-button__title">${option.en}</span><span class="choice-button__detail">${option.es}</span></span></button>`).join('')}
+                <section class="match-lane match-lane--emoji" aria-label="${gameText('matchEmojiLabel')}">
+                    <span class="match-lane__label">${gameText('matchEmojiStep')}</span>
+                    <div class="match-column__list">
+                        ${question.emojiChoices.map((option) => `<button class="choice-button choice-button--match ${normalizeWord(option.en) === state.matchSelection.emoji ? 'is-selected' : ''}" data-match-side="emoji" data-match-value="${option.en}" type="button"><span class="choice-button__media"><span class="choice-button__kicker">${option.laneLabel}</span><span class="choice-button__emoji">${option.emoji}</span></span><span class="choice-button__copy"><span class="choice-button__title">${option.es}</span><span class="choice-button__detail">${option.hint}</span></span></button>`).join('')}
                     </div>
                 </section>
             </div>
-        `;
-        elements.choiceGrid.querySelectorAll('[data-choice]').forEach((button) => button.addEventListener('click', () => submitAnswer(button.dataset.choice)));
-    } else if (!typingMode) {
-        elements.choiceGrid.classList.remove('choice-grid--match');
-        elements.choiceGrid.classList.remove('choice-grid--context');
-        elements.choiceGrid.innerHTML = question.options.map((option) => `<button class="choice-button" data-choice="${option.en}" type="button">${option.en}</button>`).join('');
-        elements.choiceGrid.querySelectorAll('[data-choice]').forEach((button) => button.addEventListener('click', () => submitAnswer(button.dataset.choice)));
-    } else {
-        elements.choiceGrid.classList.remove('choice-grid--match');
-        elements.choiceGrid.classList.remove('choice-grid--context');
-        elements.choiceGrid.innerHTML = '';
-        setTimeout(() => elements.typingInput.focus(), 30);
-    }
+        </div>
+    `;
+    elements.choiceGrid.querySelectorAll('[data-match-side]').forEach((button) => button.addEventListener('click', () => handleMatchChoice(button.dataset.matchSide, button.dataset.matchValue)));
 }
 
 function startTimer() {
@@ -2157,6 +6184,7 @@ function playTone(type) {
 function startStage() {
     const stage = getStage();
     if (!stage) return;
+    state.challengePhase = 'play';
     state.stageLive = true;
     state.questions = buildQuestions(stage);
     state.questionIndex = 0;
@@ -2179,6 +6207,7 @@ function loadQuestion() {
     state.secondsLeft = 15;
     state.matchSelection = { signal: '', emoji: '' };
     state.lastResolvedAnswer = '';
+    state.challengePhase = 'play';
     renderGame();
     if (state.currentQuestion) {
         startTimer();
@@ -2187,7 +6216,7 @@ function loadQuestion() {
 }
 
 function handleMatchChoice(side, value) {
-    if (state.questionResolved || !state.currentQuestion || state.settings.gameMode !== 'match') return;
+    if (state.questionResolved || !state.currentQuestion || state.challengePhase !== 'play') return;
 
     if (side === 'emoji') {
         state.matchSelection.emoji = normalizeWord(value);
@@ -2260,14 +6289,14 @@ function resolveAnswer(answer, timedOut) {
     const correct = !timedOut && normalizeWord(answer) === normalizeWord(state.currentQuestion.term.en);
 
     if (correct) {
-        const earned = 90 + Math.min((state.streak + 1) * 10, 50);
+        const earned = 1;
         state.stageCorrect += 1;
         state.streak += 1;
         state.bestStreak = Math.max(state.bestStreak, state.streak);
         state.stagePoints += earned;
         playTone('success');
         setFeedback('correct', t('correctTitle'), randomFrom(EVEREST_LINES.success));
-        pushToast(randomFrom(EVEREST_LINES.success), `${state.currentQuestion.term.en} +${earned} pts`, 'success');
+        pushToast(randomFrom(EVEREST_LINES.success), `${state.currentQuestion.term.en} +${earned} pt`, 'success');
     } else {
         state.stageWrong += 1;
         state.streak = 0;
@@ -2280,53 +6309,19 @@ function resolveAnswer(answer, timedOut) {
     elements.stagePointsLabel.textContent = `${tg('stagePoints')}: ${state.stagePoints}`;
     elements.stageAccuracyLabel.textContent = `${tg('accuracy')}: ${state.latestAccuracy}%`;
     elements.nextQuestionButton.hidden = false;
-    elements.typingInput.disabled = true;
-    elements.typingSubmitButton.disabled = true;
+    elements.choiceGrid.querySelectorAll('[data-match-side]').forEach((button) => {
+        button.disabled = true;
+        const value = button.dataset.matchValue || '';
+        const normalizedValue = normalizeWord(value);
+        const targetValue = normalizeWord(state.currentQuestion.term.en);
+        const selectedValue = state.matchSelection.emoji;
 
-    if (state.settings.gameMode === 'multiple') {
-        elements.choiceGrid.querySelectorAll('[data-choice]').forEach((button) => {
-            button.disabled = true;
-            const value = button.dataset.choice;
-            if (normalizeWord(value) === normalizeWord(state.currentQuestion.term.en)) {
-                button.classList.add('is-correct');
-            } else if (!correct && normalizeWord(value) === normalizeWord(answer)) {
-                button.classList.add('is-wrong');
-            }
-        });
-    } else if (state.settings.gameMode === 'match') {
-        elements.choiceGrid.querySelectorAll('[data-match-side]').forEach((button) => {
-            button.disabled = true;
-            const side = button.dataset.matchSide;
-            const value = button.dataset.matchValue || '';
-            const normalizedValue = normalizeWord(value);
-            const targetValue = normalizeWord(state.currentQuestion.term.en);
-            const selectedValue = state.matchSelection.emoji;
-
-            if (side === 'emoji' && normalizedValue === targetValue) {
-                applyMatchResultState(button, 'correct');
-            } else if (side === 'emoji' && !correct && normalizedValue === selectedValue) {
-                applyMatchResultState(button, 'wrong');
-            }
-        });
-    } else if (state.settings.gameMode === 'context') {
-        const sentence = elements.choiceGrid.querySelector('.context-card__sentence');
-        const blankMarkup = correct
-            ? `<span class="context-card__solved">${state.currentQuestion.term.en}</span>`
-            : `<span class="context-card__blank is-wrong">${tg('contextBlank')}</span>`;
-        if (sentence) {
-            sentence.innerHTML = state.currentQuestion.sentence.replace('____', blankMarkup);
+        if (normalizedValue === targetValue) {
+            applyMatchResultState(button, 'correct');
+        } else if (!correct && normalizedValue === selectedValue) {
+            applyMatchResultState(button, 'wrong');
         }
-
-        elements.choiceGrid.querySelectorAll('[data-choice]').forEach((button) => {
-            button.disabled = true;
-            const value = button.dataset.choice;
-            if (normalizeWord(value) === normalizeWord(state.currentQuestion.term.en)) {
-                button.classList.add('is-correct');
-            } else if (!correct && normalizeWord(value) === normalizeWord(answer)) {
-                button.classList.add('is-wrong');
-            }
-        });
-    }
+    });
 }
 
 function advanceQuestion() {
@@ -2346,9 +6341,6 @@ function finishStage() {
     const theme = getTheme();
     const accuracy = Math.round((state.stageCorrect / state.questions.length) * 100);
     const win = accuracy >= 80;
-    const clearBonus = win ? stage.points : 0;
-    const totalEarned = state.stagePoints + clearBonus;
-    state.progress.points += totalEarned;
     state.progress.totalPlayMs += Date.now() - state.stageStartedAt;
     state.progress[win ? 'wins' : 'losses'] += 1;
     state.progress.lastPlayedTheme = theme.id;
@@ -2360,16 +6352,17 @@ function finishStage() {
         bestAccuracy: Math.max(existing.bestAccuracy, accuracy)
     };
     saveProgress();
+    state.pendingResultSummary = { win, accuracy, totalEarned: state.stagePoints };
     renderAll();
-    openResultModal(win, accuracy, totalEarned, clearBonus);
+    startAssessPhase();
 }
 
-function openResultModal(win, accuracy, totalEarned, clearBonus) {
+function openResultModal(win, accuracy, totalEarned, assessPoints) {
     elements.resultIcon.textContent = win ? '\u26F0\uFE0F' : '\uD83E\uDDD7';
     elements.resultBadge.textContent = win ? t('stageClear') : t('stageRetry');
     elements.resultTitle.textContent = win ? getStage().name : `${getStage().name} again`;
     elements.resultSubtitle.textContent = win ? t('resultWinText') : t('resultLoseText');
-    elements.resultStats.innerHTML = `<div class="result-stat"><span>${t('accuracy')}</span><strong>${accuracy}%</strong></div><div class="result-stat"><span>${t('points')}</span><strong>${totalEarned}</strong></div><div class="result-stat"><span>${t('wins')}</span><strong>${state.stageCorrect}/${state.questions.length}</strong></div><div class="result-stat"><span>${t('clearBonus')}</span><strong>${clearBonus}</strong></div>`;
+    elements.resultStats.innerHTML = `<div class="result-stat"><span>${t('accuracy')}</span><strong>${accuracy}%</strong></div><div class="result-stat"><span>${t('points')}</span><strong>${totalEarned}</strong></div><div class="result-stat"><span>${t('wins')}</span><strong>${state.stageCorrect}/${state.questions.length}</strong></div><div class="result-stat"><span>${t('assessTitle')}</span><strong>${assessPoints}/10</strong></div>`;
     openModal('resultModal');
 }
 
@@ -2469,8 +6462,7 @@ function selectExplorerTheme(value) {
         filterExplorerThemeOptions('');
     }
     setExplorerThemeDropdownState(false);
-    renderExplorerThemeSelect();
-    renderExplorer();
+        renderExplorer();
 }
 
 function setupExplorerThemeSelect() {
@@ -2502,7 +6494,7 @@ function setupExplorerThemeSelect() {
 function getDefaultControlWordDraft() {
     return {
         wordId: '',
-        theme: state.activeThemeId || state.themes[0]?.id || '',
+        theme: '',
         term: '',
         type: '',
         meaning: '',
@@ -2513,115 +6505,55 @@ function getDefaultControlWordDraft() {
 }
 
 function getControlWordDraft() {
-    return {
-        ...getDefaultControlWordDraft(),
-        ...(state.controlWordDraft || {})
-    };
+    return getDefaultControlWordDraft();
 }
 
-function saveControlWordDraft(draft = {}) {
-    state.controlWordDraft = {
-        ...getControlWordDraft(),
-        ...draft
-    };
-    writeStorage(STORAGE_KEYS.controlWordDraft, state.controlWordDraft);
+function saveControlWordDraft() {
+    return;
 }
 
 function clearControlWordDraft() {
     state.controlWordDraft = getDefaultControlWordDraft();
-    localStorage.removeItem(STORAGE_KEYS.controlWordDraft);
 }
 
 function getControlWordPayloadFromInputs() {
-    return {
-        wordId: document.getElementById('controlWordPickerInput')?.value || '',
-        theme: document.getElementById('controlWordThemeInput')?.value || '',
-        term: (document.getElementById('controlWordTermInput')?.value || '').trim(),
-        type: (document.getElementById('controlWordTypeInput')?.value || '').trim(),
-        meaning: (document.getElementById('controlWordMeaningInput')?.value || '').trim(),
-        example: (document.getElementById('controlWordExampleInput')?.value || '').trim(),
-        tip: (document.getElementById('controlWordTipInput')?.value || '').trim(),
-        emoji: (document.getElementById('controlWordEmojiInput')?.value || '\uD83D\uDCD8').trim()
-    };
+    return getDefaultControlWordDraft();
 }
 
-function persistControlModeChanges({ lockMode = false } = {}) {
-    const selectedUserIds = getControlTargetUserIds();
-    if (selectedUserIds.length) {
-        selectedUserIds.forEach((userId) => applyControlStats(userId, {
-            points: document.getElementById('controlPointsInput')?.value,
-            wins: document.getElementById('controlWinsInput')?.value,
-            losses: document.getElementById('controlLossesInput')?.value,
-            sessionMinutes: document.getElementById('controlSessionMinutesInput')?.value
-        }));
-    }
-
-    const payload = getControlWordPayloadFromInputs();
-    const hasWordContent = [payload.theme, payload.term, payload.type, payload.meaning, payload.example, payload.tip, payload.emoji].some((value) => `${value || ''}`.trim());
-    const wordComplete = !!(payload.theme && payload.term && payload.type && payload.meaning && payload.example && payload.tip);
-    let wordAction = '';
-
-    if (wordComplete) {
-        if (payload.wordId) {
-            updateExplorerWord(payload);
-            wordAction = 'updated';
-        } else {
-            addExplorerWord(payload);
-            wordAction = 'added';
-        }
-        clearControlWordDraft();
-    } else if (hasWordContent || payload.wordId) {
-        saveControlWordDraft(payload);
-    } else {
-        clearControlWordDraft();
-    }
-
-    if (lockMode) {
-        state.controlModeUnlocked = false;
-        sessionStorage.removeItem(CONTROL_SESSION_KEY);
-    }
-
-    return { wordAction };
+function persistControlModeChanges() {
+    return { wordAction: '' };
 }
 
-function createControlSelectMarkup({ inputId, shellId, triggerId, labelId, dropdownId, searchId, optionsId, value, placeholder, searchPlaceholder, options }) {
-    const selected = options.find((option) => option.value === value);
-    const selectedLabel = selected ? selected.main : placeholder;
-
-    return `<input id="${inputId}" type="hidden" value="${value || ''}"><div class="course-select control-select" id="${shellId}"><button type="button" class="course-select-trigger control-select-trigger" id="${triggerId}" aria-expanded="false" aria-controls="${dropdownId}"><span class="course-trigger-label" id="${labelId}">${selectedLabel}</span><span class="course-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="course-trigger-svg"><path d="M7 10l5 5 5-5"></path></svg></span></button><div class="course-dropdown control-select-dropdown" id="${dropdownId}" hidden><div class="course-search-wrap"><input type="text" class="course-search" id="${searchId}" placeholder="${searchPlaceholder}" autocomplete="off"></div><div class="course-options control-select-options" id="${optionsId}" role="listbox">${options.map((option) => `<button type="button" class="course-option control-select-option ${option.value === value ? 'active' : ''}" data-value="${option.value}" data-search="${option.search.toLowerCase()}"><span class="course-option-main">${option.main}</span><span class="course-option-alt">${option.alt}</span></button>`).join('')}</div></div></div>`;
+async function removeControlUsersFromRanking() {
+    return;
 }
 
-function setControlSelectDropdownState(shell, trigger, dropdown, isOpen, searchInput) {
-    if (!shell || !trigger || !dropdown) return;
-
-    if (isOpen) {
-        dropdown.hidden = false;
-        trigger.setAttribute('aria-expanded', 'true');
-        window.requestAnimationFrame(() => {
-            window.requestAnimationFrame(() => shell.classList.add('open'));
-        });
-        if (searchInput) {
-            window.requestAnimationFrame(() => searchInput.focus());
-        }
-        return;
-    }
-
-    shell.classList.remove('open');
-    trigger.setAttribute('aria-expanded', 'false');
-    window.setTimeout(() => {
-        if (!shell.classList.contains('open')) {
-            dropdown.hidden = true;
-        }
-    }, 240);
+async function closeControlUserSessions() {
+    return;
 }
 
-function filterControlSelectOptions(optionsRoot, query) {
-    if (!optionsRoot) return;
-    const normalizedQuery = query.trim().toLowerCase();
-    optionsRoot.querySelectorAll('[data-value]').forEach((option) => {
-        const haystack = (option.dataset.search || option.dataset.value || '').toLowerCase();
-        option.classList.toggle('hidden', !haystack.includes(normalizedQuery));
-    });
+async function applyControlStatsChanges() {
+    return;
+}
+
+async function saveControlWord() {
+    return;
+}
+
+async function deleteControlWord() {
+    return;
+}
+
+function createControlSelectMarkup() {
+    return '';
+}
+
+function setControlSelectDropdownState() {
+    return;
+}
+
+function filterControlSelectOptions() {
+    return;
 }
 
 function setupControlSelect({ shellId, inputId, triggerId, labelId, dropdownId, searchId, optionsId, onSelect }) {
@@ -2698,15 +6630,20 @@ function setupSearchClearButton(input, button) {
 function renderExplorer() {
     const theme = getTheme();
     const featured = state.library.filter((entry) => entry.theme === theme.id).slice(0, 3);
-    elements.explorerFeatured.innerHTML = featured.length ? featured.map((entry) => `<div class="explorer-featured__card"><span class="explorer-featured__emoji">${entry.emoji}</span><div><strong>${entry.term}</strong><p>${entry.meaning}</p></div></div>`).join('') : `<div class="explorer-featured__card"><div><strong>${t('noExplorer')}</strong></div></div>`;
+    if (elements.explorerFeatured) {
+        elements.explorerFeatured.innerHTML = featured.length
+            ? featured.map((entry) => `<div class="explorer-featured__card"><span class="explorer-featured__emoji">${entry.emoji}</span><div><strong>${entry.term}</strong><p>${entry.meaning}</p></div></div>`).join('')
+            : `<div class="explorer-featured__card"><div><strong>${t('noExplorer')}</strong></div></div>`;
+    }
     const filtered = state.library.filter((entry) => (state.explorerTheme === 'all' || entry.theme === state.explorerTheme) && (!state.explorerSearch || normalizeWord(`${entry.term} ${entry.meaning} ${entry.tip} ${entry.example}`).includes(normalizeWord(state.explorerSearch))));
-    elements.explorerGrid.innerHTML = filtered.map((entry) => `<article class="explorer-entry"><span class="explorer-entry__emoji">${entry.emoji}</span><div class="explorer-entry__copy"><strong>${entry.term}</strong><p>${entry.meaning}</p><p>${entry.example}</p><div class="explorer-entry__meta"><span class="explorer-entry__chip">${entry.type}</span><span class="explorer-entry__chip">${entry.theme.replace(/-/g, ' ')}</span><span class="explorer-entry__chip">${entry.tip}</span></div></div></article>`).join('');
+    if (elements.explorerGrid) {
+        elements.explorerGrid.innerHTML = filtered.map((entry) => `<article class="explorer-entry"><span class="explorer-entry__emoji">${entry.emoji}</span><div class="explorer-entry__copy"><strong>${entry.term}</strong><p>${entry.meaning}</p><p>${entry.example}</p><div class="explorer-entry__meta"><span class="explorer-entry__chip">${entry.type}</span><span class="explorer-entry__chip">${entry.theme.replace(/-/g, ' ')}</span><span class="explorer-entry__chip">${entry.tip}</span></div></div></article>`).join('');
+    }
 }
 
 function renderQuickOptions() {
     const items = [
         { label: t('gameMode'), value: getGameModeLabel() },
-        { label: t('language'), value: state.settings.language.toUpperCase() },
         { label: t('animations'), value: state.settings.animationsOn ? t('statusOn') : t('statusOff') },
         { label: t('sound'), value: state.settings.soundOn ? t('statusOn') : t('statusOff') },
         { label: t('voice'), value: state.settings.voiceOn ? t('statusOn') : t('statusOff') }
@@ -2718,323 +6655,22 @@ function renderQuickOptions() {
 
 function renderOptionsModal() {
     const blocks = [
-        { title: t('modeBlockTitle'), text: t('modeBlockText'), buttons: [{ value: 'multiple', label: t('summitChoice'), active: state.settings.gameMode === 'multiple', action: 'mode' }, { value: 'typing', label: t('summitTyping'), active: state.settings.gameMode === 'typing', action: 'mode' }, { value: 'match', label: t('summitMatch'), active: state.settings.gameMode === 'match', action: 'mode' }, { value: 'context', label: t('summitContext'), active: state.settings.gameMode === 'context', action: 'mode' }] },
-        { title: t('language'), text: t('languageHelp'), buttons: [{ value: 'en', label: 'English', active: state.settings.language === 'en', action: 'language' }, { value: 'es', label: 'Espa\u00F1ol', active: state.settings.language === 'es', action: 'language' }] },
-        { title: t('animationBlockTitle'), text: t('animationBlockText'), buttons: [{ value: 'on', label: getOptionStatusMarkup(t('animations'), true), active: state.settings.animationsOn, action: 'motion' }, { value: 'off', label: getOptionStatusMarkup(t('animations'), false), active: !state.settings.animationsOn, action: 'motion' }] },
-        { title: t('themeBlockTitle'), text: t('themeBlockText'), buttons: [{ value: 'light', label: t('lightMode'), active: state.settings.themeMode === 'light', action: 'theme' }, { value: 'dark', label: t('darkMode'), active: state.settings.themeMode === 'dark', action: 'theme' }] },
-        { title: t('audioBlockTitle'), text: t('audioBlockText'), buttons: [{ value: 'sound', label: getOptionStatusMarkup(t('sound'), state.settings.soundOn), active: state.settings.soundOn, action: 'sound' }, { value: 'voice', label: getOptionStatusMarkup(t('voice'), state.settings.voiceOn), active: state.settings.voiceOn, action: 'voice' }] }
+        {
+            title: t('audioBlockTitle'),
+            text: t('audioBlockText'),
+            buttons: [
+                { value: 'sound', label: getOptionStatusMarkup(t('sound'), state.settings.soundOn), active: state.settings.soundOn, action: 'sound' },
+                { value: 'voice', label: getOptionStatusMarkup(t('voice'), state.settings.voiceOn), active: state.settings.voiceOn, action: 'voice' }
+            ]
+        }
     ];
-
-    const managedUsers = syncControlManagedSelectionState();
-    if (!state.controlManagedSelectionTouched && !state.controlManageAllUsers && !state.controlManagedUserIds.length && managedUsers[0]) {
-        setControlManagedSelection([getUserId(managedUsers[0])], { touched: false });
-    }
-
-    const managedUser = getControlManagedReferenceUser() || state.user;
-    const currentMinutes = Math.max(1, Math.ceil(Math.max(0, (managedUser.expiresAt || Date.now()) - Date.now()) / 60000));
-    const draft = getControlWordDraft();
-    const selectedUsers = getControlSelectedUsers();
-    const managedSelectionTags = state.controlManageAllUsers
-        ? `<button type="button" class="control-selection-tag control-selection-tag--all" data-control-remove-all="true">${tc('allManagedUsers')}</button>`
-        : (selectedUsers.length
-            ? selectedUsers.map((user) => `<button type="button" class="control-selection-tag" data-control-remove-user="${getUserId(user)}">${user.profileEmoji || '\uD83E\uDDE0'} ${user.username}</button>`).join('')
-            : `<span class="control-selection-empty">${tc('selectedUsersEmpty')}</span>`);
     const blockHtml = blocks.map((block) => `<article class="option-block"><h4>${block.title}</h4><p>${block.text}</p><div class="option-block__actions">${block.buttons.map((button) => {
         const pulseKey = `${button.action}:${button.value}`;
         return `<button class="toggle-pill ${button.active ? 'is-active' : ''} ${state.optionPulseKey === pulseKey ? 'is-pulsing' : ''}" type="button" data-option-action="${button.action}" data-option-value="${button.value}">${button.label}</button>`;
     }).join('')}</div></article>`).join('');
-
-    const managedUserSelect = createControlSelectMarkup({
-        inputId: 'controlManagedUserSelect',
-        shellId: 'controlManagedUserShell',
-        triggerId: 'controlManagedUserTrigger',
-        labelId: 'controlManagedUserTriggerLabel',
-        dropdownId: 'controlManagedUserDropdown',
-        searchId: 'controlManagedUserSearch',
-        optionsId: 'controlManagedUserOptions',
-        value: state.controlManageAllUsers ? '__all__' : (state.controlManagedUserIds[0] || ''),
-        placeholder: tc('userSelect'),
-        searchPlaceholder: tc('managedSearchPlaceholder'),
-        options: [
-            {
-                value: '__all__',
-                main: tc('allManagedUsers'),
-                alt: `${managedUsers.length} ${t('activeClimber').toLowerCase()}`,
-                search: `${tc('allManagedUsers')} ${managedUsers.map((user) => `${user.username} ${user.course || ''}`).join(' ')}`
-            },
-            ...managedUsers.map((user) => ({
-                value: getUserId(user),
-                main: `${user.profileEmoji || '\uD83E\uDDE0'} ${user.username}`,
-                alt: user.course || t('routePending'),
-                search: `${user.username} ${user.course || t('routePending')}`
-            }))
-        ]
-    });
-
-    const wordPickerSelect = createControlSelectMarkup({
-        inputId: 'controlWordPickerInput',
-        shellId: 'controlWordPickerShell',
-        triggerId: 'controlWordPickerTrigger',
-        labelId: 'controlWordPickerTriggerLabel',
-        dropdownId: 'controlWordPickerDropdown',
-        searchId: 'controlWordPickerSearch',
-        optionsId: 'controlWordPickerOptions',
-        value: draft.wordId,
-        placeholder: tc('wordPickerPlaceholder'),
-        searchPlaceholder: tc('wordPickerSearch'),
-        options: state.library.slice().sort((a, b) => a.term.localeCompare(b.term)).map((entry) => ({
-            value: getExplorerWordId(entry),
-            main: `${entry.emoji || '\uD83D\uDCD8'} ${entry.term}`,
-            alt: localizeTheme(getTheme(entry.theme))?.title || entry.theme,
-            search: `${entry.term} ${entry.meaning} ${entry.example} ${entry.tip} ${localizeTheme(getTheme(entry.theme))?.title || entry.theme}`
-        }))
-    });
-
-    const wordThemeSelect = createControlSelectMarkup({
-        inputId: 'controlWordThemeInput',
-        shellId: 'controlWordThemeShell',
-        triggerId: 'controlWordThemeTrigger',
-        labelId: 'controlWordThemeTriggerLabel',
-        dropdownId: 'controlWordThemeDropdown',
-        searchId: 'controlWordThemeSearch',
-        optionsId: 'controlWordThemeOptions',
-        value: draft.theme,
-        placeholder: tc('wordThemePlaceholder'),
-        searchPlaceholder: tc('themeSearchPlaceholder'),
-        options: state.themes.map((theme) => localizeTheme(theme)).map((theme) => ({
-            value: theme.id,
-            main: theme.title,
-            alt: theme.id === state.activeThemeId ? tc('currentStageTag') : '',
-            search: `${theme.title} ${theme.summary}`
-        }))
-    });
-
-    const emojiGrid = CONTROL_FORGE_EMOJI_CATEGORIES.map((category, index) => `<details class="control-emoji-category" ${index === 0 ? 'open' : ''}><summary class="control-emoji-category__summary"><span>${category.title}</span><strong>${category.emojis.length}</strong></summary><div class="control-emoji-grid">${category.emojis.map((emoji) => `<button class="control-emoji-choice ${emoji === draft.emoji ? 'is-selected' : ''}" type="button" data-control-emoji="${emoji}" aria-label="${emoji}">${emoji}</button>`).join('')}</div></details>`).join('');
-
-    const saveButtonLabel = draft.wordId ? tc('saveWord') : tc('addWord');
-    const deleteButtonDisabled = draft.wordId ? '' : ' disabled';
-    const buildControlStepperField = (id, label, min, value) => `<label class="custom-field"><span>${label}</span><div class="control-stepper"><input id="${id}" type="number" min="${min}" value="${value}"><div class="control-stepper__buttons"><button class="control-stepper__button control-stepper__button--up" type="button" data-stepper-target="${id}" data-stepper-direction="up" aria-label="Increase ${label}"><span aria-hidden="true"></span></button><button class="control-stepper__button control-stepper__button--down" type="button" data-stepper-target="${id}" data-stepper-direction="down" aria-label="Decrease ${label}"><span aria-hidden="true"></span></button></div></div></label>`;
-
-    const controlHtml = !state.controlModeUnlocked
-        ? `<article class="option-block option-block--control"><div class="control-heading"><div><h4>${tc('title')}</h4><p>${tc('subtitle')}</p></div><span class="control-note">${tc('lockedHint')}</span></div><div class="control-key-row"><label class="custom-field custom-field--full"><span>${tc('unlockLabel')}</span><input id="controlKeyInput" type="password" placeholder="${tc('unlockPlaceholder')}" autocomplete="off"></label><button class="surface-button surface-button--primary" id="controlUnlockButton" type="button">${tc('unlockButton')}</button></div></article>`
-        : `<article class="option-block option-block--control"><div class="control-heading"><div><h4>${tc('title')}</h4><p>${tc('subtitle')}</p></div><div class="control-heading__actions"><span class="control-badge">${tc('unlockedBadge')}</span><button class="surface-button surface-button--ghost control-lock-button control-button--danger" id="controlDeactivateButton" type="button">${tc('deactivateButton')}</button></div></div><div class="control-section"><button class="panel-toggle panel-toggle--soft is-open" id="controlUserToggle" type="button" aria-expanded="true"><span class="panel-toggle__copy"><strong>${tc('managedUser')}</strong><span>${tc('managedUserText')}</span></span><span class="panel-toggle__icon" aria-hidden="true"></span></button><div class="panel-collapsible" id="controlUserBody"><div class="control-grid"><label class="custom-field custom-field--full"><span>${tc('managedUser')}</span>${managedUserSelect}<div class="control-selection-summary"><span class="control-selection-summary__label">${tc('selectedUsersLabel')}</span><div class="control-selection-tags" id="controlManagedUserTags">${managedSelectionTags}</div></div></label>${buildControlStepperField('controlPointsInput', t('points'), 0, Number(managedUser.points || 0))}${buildControlStepperField('controlWinsInput', t('wins'), 0, Number(managedUser.wins || 0))}${buildControlStepperField('controlLossesInput', t('losses'), 0, Number(managedUser.losses || 0))}${buildControlStepperField('controlSessionMinutesInput', tc('sessionMinutes'), 1, currentMinutes)}</div><div class="control-actions"><button class="surface-button surface-button--ghost control-button--danger" id="controlRemoveRankingButton" type="button">${tc('removeRanking')}</button><button class="surface-button surface-button--ghost control-button--danger" id="controlCloseSessionButton" type="button">${tc('closeSession')}</button><button class="surface-button surface-button--primary" id="controlApplyStatsButton" type="button">${tc('applyStats')}</button></div></div></div><div class="control-section"><button class="panel-toggle panel-toggle--soft ${state.controlWordPanelOpen ? 'is-open' : ''}" id="controlWordToggle" type="button" aria-expanded="${state.controlWordPanelOpen ? 'true' : 'false'}"><span class="panel-toggle__copy"><strong>${tc('explorerTools')}</strong><span>${tc('explorerToolsText')}</span></span><span class="panel-toggle__icon" aria-hidden="true"></span></button><div class="panel-collapsible ${state.controlWordPanelOpen ? '' : 'panel-collapsible--collapsed'}" id="controlWordBody"><div class="control-grid"><label class="custom-field custom-field--full"><span>${tc('wordPicker')}</span>${wordPickerSelect}</label><div class="control-helper custom-field--full">${tc('wordPickerText')}</div><label class="custom-field custom-field--full"><span>${tc('wordTheme')}</span>${wordThemeSelect}</label><label class="custom-field custom-field--full"><span>${tc('wordEmoji')}</span><input id="controlWordEmojiInput" type="hidden" value="${draft.emoji}"><details class="control-emoji-master ${state.controlEmojiPanelOpen ? 'is-open' : ''}" id="controlEmojiMaster" ${state.controlEmojiPanelOpen ? 'open' : ''}><summary class="control-emoji-master__summary"><span class="control-emoji-master__copy"><strong>${tc('wordEmoji')}</strong><span>${tc('emojiGridHint')}</span></span><strong class="control-emoji-master__preview" id="controlWordEmojiPreview">${draft.emoji}</strong><span class="control-emoji-master__arrow" aria-hidden="true"></span></summary><div class="control-emoji-picker"><div class="control-emoji-groups">${emojiGrid}</div></div></details></label><label class="custom-field"><span>${tc('wordTerm')}</span><input id="controlWordTermInput" type="text" maxlength="80" placeholder="${t('wordTermPlaceholder')}" value="${draft.term || ''}"></label><label class="custom-field"><span>${tc('wordType')}</span><input id="controlWordTypeInput" type="text" maxlength="40" placeholder="${t('wordTypePlaceholder')}" value="${draft.type || ''}"></label><label class="custom-field custom-field--full"><span>${tc('wordMeaning')}</span><input id="controlWordMeaningInput" type="text" maxlength="140" placeholder="${t('wordMeaningPlaceholder')}" value="${draft.meaning || ''}"></label><label class="custom-field custom-field--full"><span>${tc('wordExample')}</span><input id="controlWordExampleInput" type="text" maxlength="180" placeholder="${t('wordExamplePlaceholder')}" value="${draft.example || ''}"></label><label class="custom-field custom-field--full"><span>${tc('wordTip')}</span><input id="controlWordTipInput" type="text" maxlength="120" placeholder="${t('wordTipPlaceholder')}" value="${draft.tip || ''}"></label></div><div class="control-actions"><button class="surface-button surface-button--ghost" id="controlClearWordButton" type="button">${tc('clearWord')}</button><button class="surface-button surface-button--ghost control-button--danger" id="controlDeleteWordButton" type="button"${deleteButtonDisabled}>${tc('deleteWord')}</button><button class="surface-button surface-button--primary" id="controlSaveWordButton" type="button">${saveButtonLabel}</button></div></div></div></article>`;
-
-    elements.optionsSections.innerHTML = `${blockHtml}${controlHtml}`;
+    if (!elements.optionsSections) return;
+    elements.optionsSections.innerHTML = blockHtml;
     elements.optionsSections.querySelectorAll('[data-option-action]').forEach((button) => button.addEventListener('click', () => handleOptionChange(button.dataset.optionAction, button.dataset.optionValue)));
-
-    const unlockButton = document.getElementById('controlUnlockButton');
-    const keyInput = document.getElementById('controlKeyInput');
-    if (unlockButton && keyInput) {
-        unlockButton.addEventListener('click', async () => {
-            const unlocked = await unlockControlMode(keyInput.value);
-            if (!unlocked) {
-                pushToast(randomFrom(EVEREST_LINES.error), tc('unlockFail'), 'danger');
-                keyInput.focus();
-                keyInput.select();
-                return;
-            }
-            pushToast(randomFrom(EVEREST_LINES.success), tc('unlockSuccess'), 'success');
-            renderOptionsModal();
-        });
-        keyInput.addEventListener('keydown', async (event) => {
-            if (event.key !== 'Enter') return;
-            event.preventDefault();
-            unlockButton.click();
-        });
-    }
-
-    const removeRankingButton = document.getElementById('controlRemoveRankingButton');
-    const closeSessionButton = document.getElementById('controlCloseSessionButton');
-    const applyStatsButton = document.getElementById('controlApplyStatsButton');
-    const saveWordButton = document.getElementById('controlSaveWordButton');
-    const clearWordButton = document.getElementById('controlClearWordButton');
-    const deleteWordButton = document.getElementById('controlDeleteWordButton');
-    const deactivateButton = document.getElementById('controlDeactivateButton');
-    const emojiPreview = document.getElementById('controlWordEmojiPreview');
-
-    setupManagedUserMultiSelect();
-    refreshManagedUserPanel();
-
-    setupControlSelect({
-        shellId: 'controlWordPickerShell',
-        inputId: 'controlWordPickerInput',
-        triggerId: 'controlWordPickerTrigger',
-        labelId: 'controlWordPickerTriggerLabel',
-        dropdownId: 'controlWordPickerDropdown',
-        searchId: 'controlWordPickerSearch',
-        optionsId: 'controlWordPickerOptions',
-        onSelect: (value) => {
-            const entry = getExplorerWordById(value);
-            if (!entry) {
-                clearControlWordDraft();
-                state.controlWordPanelOpen = true;
-                renderOptionsModal();
-                return;
-            }
-            saveControlWordDraft({
-                wordId: getExplorerWordId(entry),
-                theme: entry.theme,
-                term: entry.term,
-                type: entry.type,
-                meaning: entry.meaning,
-                example: entry.example,
-                tip: entry.tip,
-                emoji: entry.emoji || '\uD83D\uDCD8'
-            });
-            state.controlWordPanelOpen = true;
-            pushToast(randomFrom(EVEREST_LINES.info), tc('wordLoaded'), 'info');
-            renderOptionsModal();
-        }
-    });
-
-    setupControlSelect({
-        shellId: 'controlWordThemeShell',
-        inputId: 'controlWordThemeInput',
-        triggerId: 'controlWordThemeTrigger',
-        labelId: 'controlWordThemeTriggerLabel',
-        dropdownId: 'controlWordThemeDropdown',
-        searchId: 'controlWordThemeSearch',
-        optionsId: 'controlWordThemeOptions',
-        onSelect: (value) => {
-            saveControlWordDraft({ ...getControlWordPayloadFromInputs(), theme: value });
-        }
-    });
-
-    document.querySelectorAll('[data-control-emoji]').forEach((button) => {
-        button.addEventListener('click', () => {
-            const emoji = button.dataset.controlEmoji || '\uD83D\uDCD8';
-            const input = document.getElementById('controlWordEmojiInput');
-            if (input) input.value = emoji;
-            if (emojiPreview) emojiPreview.textContent = emoji;
-            document.querySelectorAll('[data-control-emoji]').forEach((choice) => choice.classList.toggle('is-selected', choice === button));
-            saveControlWordDraft({ ...getControlWordPayloadFromInputs(), emoji });
-        });
-    });
-
-    document.querySelectorAll('[data-stepper-target]').forEach((button) => {
-        button.addEventListener('click', () => {
-            const target = document.getElementById(button.dataset.stepperTarget || '');
-            if (!target) return;
-            if (button.dataset.stepperDirection === 'down') {
-                target.stepDown();
-            } else {
-                target.stepUp();
-            }
-            target.dispatchEvent(new Event('input', { bubbles: true }));
-            target.dispatchEvent(new Event('change', { bubbles: true }));
-            target.focus();
-        });
-    });
-
-    ['controlWordTermInput', 'controlWordTypeInput', 'controlWordMeaningInput', 'controlWordExampleInput', 'controlWordTipInput'].forEach((id) => {
-        document.getElementById(id)?.addEventListener('input', () => {
-            saveControlWordDraft(getControlWordPayloadFromInputs());
-        });
-    });
-
-    removeRankingButton?.addEventListener('click', () => {
-        const targetIds = getControlTargetUserIds();
-        if (!targetIds.length) {
-            pushToast(randomFrom(EVEREST_LINES.error), tc('noManagedUser'), 'danger');
-            return;
-        }
-        targetIds.forEach((userId) => removeUserFromRanking(userId));
-        pushToast(randomFrom(EVEREST_LINES.info), targetIds.length > 1 ? tc('usersRemoved') : tc('userRemoved'), 'info');
-        renderAll();
-    });
-
-    closeSessionButton?.addEventListener('click', async () => {
-        const targetIds = getControlTargetUserIds();
-        if (!targetIds.length) {
-            pushToast(randomFrom(EVEREST_LINES.error), tc('noManagedUser'), 'danger');
-            return;
-        }
-        const selfId = getUserId(state.user);
-        const sortedIds = targetIds.slice().sort((a, b) => (a === selfId ? 1 : 0) - (b === selfId ? 1 : 0));
-        let closedSelf = false;
-        for (const userId of sortedIds) {
-            closedSelf = (await closeManagedSession(userId)) || closedSelf;
-        }
-        if (closedSelf) return;
-        pushToast(randomFrom(EVEREST_LINES.info), targetIds.length > 1 ? tc('sessionsClosed') : tc('sessionClosed'), 'info');
-        bootstrapUser();
-        renderAll();
-    });
-
-    applyStatsButton?.addEventListener('click', () => {
-        const targetIds = getControlTargetUserIds();
-        if (!targetIds.length) {
-            pushToast(randomFrom(EVEREST_LINES.error), tc('noManagedUser'), 'danger');
-            return;
-        }
-        targetIds.forEach((userId) => applyControlStats(userId, {
-            points: document.getElementById('controlPointsInput')?.value,
-            wins: document.getElementById('controlWinsInput')?.value,
-            losses: document.getElementById('controlLossesInput')?.value,
-            sessionMinutes: document.getElementById('controlSessionMinutesInput')?.value
-        }));
-        pushToast(randomFrom(EVEREST_LINES.success), targetIds.length > 1 ? tc('statsAppliedMany') : tc('statsApplied'), 'success');
-        renderAll();
-    });
-
-    document.getElementById('controlUserToggle')?.addEventListener('click', () => togglePanel(document.getElementById('controlUserToggle'), document.getElementById('controlUserBody')));
-    document.getElementById('controlWordToggle')?.addEventListener('click', () => {
-        state.controlWordPanelOpen = !state.controlWordPanelOpen;
-        togglePanel(document.getElementById('controlWordToggle'), document.getElementById('controlWordBody'));
-    });
-
-    saveWordButton?.addEventListener('click', () => {
-        const payload = getControlWordPayloadFromInputs();
-        if (!payload.theme || !payload.term || !payload.type || !payload.meaning || !payload.example || !payload.tip) {
-            pushToast(randomFrom(EVEREST_LINES.error), tc('wordIncomplete'), 'danger');
-            return;
-        }
-
-        if (payload.wordId) {
-            updateExplorerWord(payload);
-            pushToast(randomFrom(EVEREST_LINES.success), tc('wordUpdated'), 'success');
-        } else {
-            addExplorerWord(payload);
-            pushToast(randomFrom(EVEREST_LINES.success), tc('wordAdded'), 'success');
-        }
-
-        clearControlWordDraft();
-        renderAll();
-        document.getElementById('controlWordTermInput')?.focus();
-    });
-
-    clearWordButton?.addEventListener('click', () => {
-        clearControlWordDraft();
-        renderOptionsModal();
-        document.getElementById('controlWordTermInput')?.focus();
-    });
-
-    deleteWordButton?.addEventListener('click', () => {
-        const payload = getControlWordPayloadFromInputs();
-        if (!payload.wordId) {
-            pushToast(randomFrom(EVEREST_LINES.error), tc('wordNeedSelection'), 'danger');
-            return;
-        }
-        deleteExplorerWord(payload.wordId);
-        clearControlWordDraft();
-        pushToast(randomFrom(EVEREST_LINES.info), tc('wordDeleted'), 'info');
-        renderAll();
-    });
-
-    document.getElementById('controlEmojiMaster')?.addEventListener('toggle', (event) => {
-        state.controlEmojiPanelOpen = event.currentTarget.open;
-    });
-
-    deactivateButton?.addEventListener('click', () => {
-        const { wordAction } = persistControlModeChanges({ lockMode: true });
-        if (wordAction === 'added') {
-            pushToast(randomFrom(EVEREST_LINES.success), tc('wordAdded'), 'success');
-        } else if (wordAction === 'updated') {
-            pushToast(randomFrom(EVEREST_LINES.success), tc('wordUpdated'), 'success');
-        }
-        pushToast(randomFrom(EVEREST_LINES.info), tc('deactivateSuccess'), 'info');
-        renderAll();
-    });
 }
 
 function clearOptionPulse() {
@@ -3049,21 +6685,11 @@ function clearOptionPulse() {
     }
 }
 
-function handleOptionChange
-(action, value) {
+function handleOptionChange(action, value) {
     state.optionPulseKey = `${action}:${value}`;
     if (state.optionPulseTimer) {
         window.clearTimeout(state.optionPulseTimer);
     }
-    if (action === 'mode') {
-        if (state.settings.gameMode !== value) {
-            state.settings.gameMode = value;
-            resetActiveChallenge();
-        }
-    }
-    if (action === 'language') state.settings.language = value;
-    if (action === 'motion') state.settings.animationsOn = value === 'on';
-    if (action === 'theme') state.settings.themeMode = value;
     if (action === 'sound') state.settings.soundOn = !state.settings.soundOn;
     if (action === 'voice') state.settings.voiceOn = !state.settings.voiceOn;
     saveSettings();
@@ -3120,35 +6746,70 @@ function renderAll() {
     renderHero();
     renderProfile();
     renderSidebar();
-    renderThemeGrid();
     renderStageList();
     renderGame();
     renderLeaderboard();
-    renderExplorerThemeSelect();
-    renderExplorer();
-    renderQuickOptions();
+        renderExplorer();
     renderOptionsModal();
-    updateSidebarSupport();
 }
 
+function capitalizeEmbeddedWord(value) {
+    const text = String(value || '').trim();
+    return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : '';
+}
+
+function normalizeEmbeddedThemeData(themeData) {
+    return {
+        ...themeData,
+        themes: (themeData?.themes || []).map((theme) => ({
+            ...theme,
+            stages: (theme.stages || []).map((stage) => ({
+                ...stage,
+                terms: (stage.terms || []).map((term) => {
+                    if (!Array.isArray(term)) return term;
+                    const next = [...term];
+                    if (typeof next[0] === 'string') next[0] = capitalizeEmbeddedWord(next[0]);
+                    if (typeof next[1] === 'string') next[1] = capitalizeEmbeddedWord(next[1]);
+                    return next;
+                }),
+                extraTerms: (stage.extraTerms || []).map((term) => {
+                    if (!Array.isArray(term)) return term;
+                    const next = [...term];
+                    if (typeof next[0] === 'string') next[0] = capitalizeEmbeddedWord(next[0]);
+                    if (typeof next[1] === 'string') next[1] = capitalizeEmbeddedWord(next[1]);
+                    return next;
+                })
+            }))
+        }))
+    };
+}
+
+function normalizeEmbeddedLibraryData(libraryData) {
+    return {
+        ...libraryData,
+        entries: (libraryData?.entries || []).map((entry) => ({
+            ...entry,
+            term: capitalizeEmbeddedWord(entry.term),
+            meaning: capitalizeEmbeddedWord(entry.meaning)
+        }))
+    };
+}
 function loadData() {
-    return Promise.all([
-        fetch('words_by_level.json').then((response) => response.json()),
-        fetch('words.json').then((response) => response.json())
-    ]).then(([themeData, libraryData]) => {
-        state.themes = themeData.themes;
-        state.baseLibrary = libraryData.entries;
-        refreshLibraryFromStorage();
-        const defaultThemeId = state.themes.some((theme) => theme.id === 'basic-communication')
-            ? 'basic-communication'
-            : state.themes[0].id;
-        const persistedThemeId = state.progress.lastPlayedTheme;
-        state.activeThemeId = state.themes.some((theme) => theme.id === persistedThemeId)
-            ? persistedThemeId
-            : defaultThemeId;
-        state.progress.lastPlayedTheme = state.activeThemeId;
-        saveProgress();
-    });
+    const themeData = normalizeEmbeddedThemeData(window.__EVEREST_THEME_DATA__);
+    const libraryData = normalizeEmbeddedLibraryData(window.__EVEREST_LIBRARY_DATA__);
+    state.themes = themeData.themes;
+    state.baseLibrary = libraryData.entries;
+    refreshLibraryFromStorage();
+    const defaultThemeId = state.themes.some((theme) => theme.id === 'basic-communication')
+        ? 'basic-communication'
+        : state.themes[0].id;
+    const persistedThemeId = state.progress.lastPlayedTheme;
+    state.activeThemeId = state.themes.some((theme) => theme.id === persistedThemeId)
+        ? persistedThemeId
+        : defaultThemeId;
+    state.progress.lastPlayedTheme = state.activeThemeId;
+    saveProgress();
+    return Promise.resolve();
 }
 
 function logoutUser(shouldRedirect) {
@@ -3184,7 +6845,7 @@ function bindEvents() {
         });
     }
 
-    elements.sidebarToggle.addEventListener('click', () => {
+    elements.sidebarToggle?.addEventListener('click', () => {
         if (window.innerWidth <= 1080) {
             elements.appShell.classList.toggle('sidebar-open');
         } else {
@@ -3197,58 +6858,46 @@ function bindEvents() {
     elements.themeSearchInput.placeholder = t('searchThemes');
     elements.explorerSearchInput.placeholder = t('searchLibrary');
 
-    elements.themeSearchInput.addEventListener('input', (event) => {
+    elements.themeSearchInput?.addEventListener('input', (event) => {
         state.searchTerm = event.target.value;
         renderSidebar();
     });
 
-    elements.heroStartButton.addEventListener('click', startStage);
-    elements.heroExploreButton.addEventListener('click', () => openModal('explorerModal'));
-    elements.scrollThemeIntoViewButton.addEventListener('click', () => {
-        document.querySelector(`[data-theme-card="${state.activeThemeId}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-    elements.themeDeckToggle?.addEventListener('click', () => {
-        const deckCard = getThemeDeckCard();
-        if (!deckCard) return;
-        const isCollapsed = deckCard.classList.contains('compact-collapsed');
-        setThemeDeckCollapsed(!isCollapsed);
-    });
+    elements.heroLearnButton?.addEventListener('click', startLearnPhase);
+    elements.heroStartButton?.addEventListener('click', startLearnPhase);
+    elements.heroAssessButton?.addEventListener('click', startAssessPhase);
     elements.stageToggle?.addEventListener('click', () => togglePanel(elements.stageToggle, elements.stageBody));
     elements.explorerToggle?.addEventListener('click', () => togglePanel(elements.explorerToggle, elements.explorerBody));
     elements.optionsToggle?.addEventListener('click', () => togglePanel(elements.optionsToggle, elements.optionsBody));
-    elements.themeModeQuickToggle.addEventListener('click', () => {
+    elements.themeModeQuickToggle?.addEventListener('click', () => {
         state.settings.themeMode = state.settings.themeMode === 'light' ? 'dark' : 'light';
         saveSettings();
         renderAll();
     });
 
-    elements.openExplorerInlineButton.addEventListener('click', () => openModal('explorerModal'));
-    elements.explorerButton.addEventListener('click', () => openModal('explorerModal'));
-    elements.openLeaderboardInlineButton.addEventListener('click', () => openModal('leaderboardModal'));
-    elements.leaderboardButton.addEventListener('click', () => openModal('leaderboardModal'));
-    elements.optionsButton.addEventListener('click', () => openModal('optionsModal'));
-    elements.logoutButton.addEventListener('click', () => logoutUser(true));
+    elements.openExplorerInlineButton?.addEventListener('click', () => openModal('explorerModal'));
+    elements.explorerButton?.addEventListener('click', () => openModal('explorerModal'));
+    elements.openLeaderboardInlineButton?.addEventListener('click', () => openModal('leaderboardModal'));
+    elements.leaderboardButton?.addEventListener('click', () => openModal('leaderboardModal'));
+    elements.optionsButton?.addEventListener('click', () => openModal('optionsModal'));
+    elements.logoutButton?.addEventListener('click', () => logoutUser(true));
 
-    elements.explorerSearchInput.addEventListener('input', (event) => {
+    elements.explorerSearchInput?.addEventListener('input', (event) => {
         state.explorerSearch = event.target.value;
         renderExplorer();
     });
-    elements.typingForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        submitAnswer(elements.typingInput.value.trim());
-    });
 
-    elements.nextQuestionButton.addEventListener('click', advanceQuestion);
-    elements.resetStageButton.addEventListener('click', () => {
+    elements.nextQuestionButton?.addEventListener('click', advanceQuestion);
+    elements.resetStageButton?.addEventListener('click', () => {
         resetActiveChallenge();
         renderGame();
     });
 
-    elements.resultReplayButton.addEventListener('click', () => {
+    elements.resultReplayButton?.addEventListener('click', () => {
         closeModal('resultModal');
-        startStage();
+        startLearnPhase();
     });
-    elements.resultContinueButton.addEventListener('click', () => {
+    elements.resultContinueButton?.addEventListener('click', () => {
         closeModal('resultModal');
         const theme = getTheme();
         const nextStage = theme.stages.find((stage) => stage.id === state.activeStageId + 1);
@@ -3292,126 +6941,11 @@ function updateRecurringUi() {
 }
 
 function setupManagedUserMultiSelect() {
-    const shell = document.getElementById('controlManagedUserShell');
-    const hiddenInput = document.getElementById('controlManagedUserSelect');
-    const trigger = document.getElementById('controlManagedUserTrigger');
-    const dropdown = document.getElementById('controlManagedUserDropdown');
-    const searchInput = document.getElementById('controlManagedUserSearch');
-    const optionsRoot = document.getElementById('controlManagedUserOptions');
-    const tagsRoot = document.getElementById('controlManagedUserTags');
-
-    if (!shell || !hiddenInput || !trigger || !dropdown || !optionsRoot || !tagsRoot) return;
-
-    trigger.addEventListener('click', () => {
-        const willOpen = dropdown.hidden;
-        setControlSelectDropdownState(shell, trigger, dropdown, willOpen, searchInput);
-    });
-
-    searchInput?.addEventListener('input', () => {
-        filterControlSelectOptions(optionsRoot, searchInput.value);
-    });
-
-    optionsRoot.addEventListener('click', (event) => {
-        const button = event.target.closest('[data-value]');
-        if (!button) return;
-        const value = button.dataset.value || '';
-        persistControlModeChanges();
-        if (value === '__all__') {
-            setControlManagedSelection([], { selectAll: !state.controlManageAllUsers, touched: true });
-        } else if (state.controlManageAllUsers) {
-            setControlManagedSelection([value], { selectAll: false, touched: true });
-        } else {
-            toggleControlManagedUser(value);
-        }
-        refreshManagedUserPanel();
-    });
-
-    tagsRoot.addEventListener('click', (event) => {
-        const removeAllButton = event.target.closest('[data-control-remove-all]');
-        if (removeAllButton) {
-            event.preventDefault();
-            setControlManagedSelection([], { selectAll: false, touched: true });
-            refreshManagedUserPanel();
-            return;
-        }
-        const removeUserButton = event.target.closest('[data-control-remove-user]');
-        if (!removeUserButton) return;
-        event.preventDefault();
-        toggleControlManagedUser(removeUserButton.dataset.controlRemoveUser || '');
-        refreshManagedUserPanel();
-    });
-
-    shell.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-            setControlSelectDropdownState(shell, trigger, dropdown, false, searchInput);
-            trigger.focus();
-        }
-    });
-
-    shell.addEventListener('focusout', (event) => {
-        if (!shell.contains(event.relatedTarget)) {
-            setControlSelectDropdownState(shell, trigger, dropdown, false, searchInput);
-        }
-    });
+    return;
 }
 
 function refreshManagedUserPanel() {
-    if (elements.optionsModal.hidden || !state.controlModeUnlocked) return;
-
-    const managedUsers = syncControlManagedSelectionState();
-    const hiddenInput = document.getElementById('controlManagedUserSelect');
-    const triggerLabel = document.getElementById('controlManagedUserTriggerLabel');
-    const optionsRoot = document.getElementById('controlManagedUserOptions');
-    const tagsRoot = document.getElementById('controlManagedUserTags');
-    const pointsInput = document.getElementById('controlPointsInput');
-    const winsInput = document.getElementById('controlWinsInput');
-    const lossesInput = document.getElementById('controlLossesInput');
-    const sessionMinutesInput = document.getElementById('controlSessionMinutesInput');
-
-    if (!hiddenInput || !triggerLabel || !optionsRoot || !tagsRoot || !pointsInput || !winsInput || !lossesInput || !sessionMinutesInput) {
-        return;
-    }
-
-    const selectedUsers = getControlSelectedUsers();
-    const selectedIds = new Set(state.controlManagedUserIds || []);
-    const referenceUser = getControlManagedReferenceUser();
-    hiddenInput.value = state.controlManageAllUsers ? '__all__' : state.controlManagedUserIds.join(',');
-    triggerLabel.textContent = getControlManagedSelectionLabel();
-
-    const searchInput = document.getElementById('controlManagedUserSearch');
-    const normalizedQuery = (searchInput?.value || '').trim().toLowerCase();
-    const options = [
-        {
-            value: '__all__',
-            main: tc('allManagedUsers'),
-            alt: `${managedUsers.length} ${t('activeClimber').toLowerCase()}`,
-            search: `${tc('allManagedUsers')} ${managedUsers.map((user) => `${user.username} ${user.course || ''}`).join(' ')}`
-        },
-        ...managedUsers.map((user) => ({
-            value: getUserId(user),
-            main: `${user.profileEmoji || '\uD83E\uDDE0'} ${user.username}`,
-            alt: user.course || t('routePending'),
-            search: `${user.username} ${user.course || t('routePending')}`
-        }))
-    ];
-    optionsRoot.innerHTML = options.map((option) => {
-        const hidden = normalizedQuery && !option.search.toLowerCase().includes(normalizedQuery);
-        const active = option.value === '__all__' ? state.controlManageAllUsers : selectedIds.has(option.value);
-        return `<button type="button" class="course-option control-select-option ${active ? 'active' : ''} ${hidden ? 'hidden' : ''}" data-value="${option.value}" data-search="${option.search.toLowerCase()}"><span class="course-option-main">${option.main}</span><span class="course-option-alt">${option.alt}</span></button>`;
-    }).join('');
-
-    tagsRoot.innerHTML = state.controlManageAllUsers
-        ? `<button type="button" class="control-selection-tag control-selection-tag--all" data-control-remove-all="true">${tc('allManagedUsers')}</button>`
-        : (selectedUsers.length
-            ? selectedUsers.map((user) => `<button type="button" class="control-selection-tag" data-control-remove-user="${getUserId(user)}">${user.profileEmoji || '\uD83E\uDDE0'} ${user.username}</button>`).join('')
-            : `<span class="control-selection-empty">${tc('selectedUsersEmpty')}</span>`);
-
-    if (referenceUser) {
-        pointsInput.value = Number(referenceUser.points || 0);
-        winsInput.value = Number(referenceUser.wins || 0);
-        lossesInput.value = Number(referenceUser.losses || 0);
-        sessionMinutesInput.value = Math.max(1, Math.ceil(Math.max(0, (referenceUser.expiresAt || Date.now()) - Date.now()) / 60000));
-    }
+    return;
 }
 
 function getThemeDeckCard() {
@@ -3470,8 +7004,7 @@ function init() {
     loadData()
         .then(() => {
             bindEvents();
-            setupExplorerThemeSelect();
-            setupSearchClearButton(elements.themeSearchInput, elements.themeSearchClear);
+                    setupSearchClearButton(elements.themeSearchInput, elements.themeSearchClear);
             setupSearchClearButton(elements.explorerSearchInput, elements.explorerSearchClear);
             syncThemeDeckState(true);
             togglePanel(elements.stageToggle, elements.stageBody, false);
@@ -3487,26 +7020,11 @@ function init() {
         })
         .catch((error) => {
             console.error(error);
-            elements.loadingMessage.textContent = 'The ridge hit a little ice. Refresh the page and Everest will rebuild the route.';
+            if (elements.loadingMessage) {
+                elements.loadingMessage.textContent = 'The ridge hit a little ice. Refresh the page and Everest will rebuild the route.';
+            }
+            hideLoader();
         });
 }
 
 init();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
